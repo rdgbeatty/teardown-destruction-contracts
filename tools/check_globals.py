@@ -42,7 +42,8 @@ import tdlua  # noqa: E402
 # functions the engine calls in version-1 scripts and screen scripts.
 MODULE_EXPORTS = {"Contracts", "CareerRecord", "OfficeUi", "DebugLog", "Objectives",
                   "Transition", "Supplies", "Crew", "Valuables", "Office", "Job", "Hud",
-                  "ProbeLog", "IncludeTarget"}  # the last two: engine probes in the Autorun mod
+                  # Engine probes in the Autorun mod (tools/autorun):
+                  "ProbeLog", "IncludeTarget", "NestedOuter", "NestedInner"}
 V1_CALLBACKS = {"init", "tick", "update", "draw", "handleCommand"}
 
 # The Lua 5.1 base library that Teardown scripts can use (assumption A6). io,
@@ -202,6 +203,8 @@ def main():
                 continue
             uses.append((path, found))
             defined |= {name for kind, name, _ in found if kind == "set"}
+            # SetValue("name", ...) animates the global `name` (stock UI idiom).
+            defined |= set(re.findall(r'SetValue\(\s*"([A-Za-z_][A-Za-z0-9_]*)"', source))
         for path, found in uses:
             if not tdlua.is_mod_file(path):
                 continue

@@ -1,76 +1,111 @@
-# Handoff: state as of 2026-11-30
+# Handoff: state as of 2026-11-30 (architecture pass)
 
 Read this first, then `docs/ASSUMPTIONS.md`. The mission specs are in
 `docs/MISSION_CATALOG.md` and the milestone plan is in `docs/PLAN.md`.
 
 ## Where things stand
 
+- **Repository:** git, `main` at https://github.com/rdgbeatty/teardown-destruction-contracts
+  (public). Map content copied from Tuxedo Labs' official maps (`maps/`, the
+  generated scene files such as `marina.xml`) is not committed. Rebuild it with
+  `python3 tools/career_scene.py --import`.
 - **Playable contracts:** `marinaclearance` (job 1, `marina.xml` +
   `marina-yard.xml`) and `beachshade` (job 2, `beach.xml` + `beach-shade.xml`).
-  Jobs 3 to 20 are catalog stubs in `scripts/contracts.lua` (mail only, no scene).
-- **Condition kinds implemented** (`career.lua` `loaders`/`evaluators`): `height`,
-  `lane`, `seal`, `fire`. Supplies cabinets, the crew locker and the rank kit
-  exist and are covered by the harness.
-- **HQ computer:** fixed 2026-11-30. `terminal.lua` failed to load because screen
-  scripts have no `server`/`client` tables (A5). It is now a version 1 screen
-  script (`draw()`) that writes requests to `level.democareer.office.request`,
-  and `career.lua` validates and applies them. In game, the HQ loads, the
-  terminal draws, and focusing works (run 20261130-133120).
-- **Not yet confirmed in game:** a real E press on the computer, then clicking
-  Accept and launching job 2, through the full UI. The autorun focused the
-  screen with `SetPlayerScreen`. Ask the user to check it by hand, or automate
-  it (see "Next test ideas").
+  Jobs 3 to 20 are catalog stubs (mail only, no scene).
+- **Confirmed by the user by hand (2026-11-30):** E on the HQ computer, Accept,
+  playing jobs 1 and 2, and contract completion all work in single player.
+  The jobs are fun but short. Size later jobs larger, especially as stronger
+  tools and explosives unlock.
+- **Condition kinds:** `height`, `lane`, `seal`, `fire`. `footprint` and
+  `deliver` are empty files waiting for the job 4 and job 5 work.
 - **Co-op:** only mocked. Never run in game.
 
-## Module pattern (A2/A3, verified in game)
+## Code layout (module pattern, A2/A3/A14)
 
 Teardown runs each `#include` as its own chunk; chunks share only globals. A
 shared file keeps its internals `local` and exports **one** global table at the
-bottom (`Contracts`, `CareerRecord`, `OfficeUi`, `DebugLog`). Consumers import
-what they use into locals at the top. New exported tables must be added to
-`MODULE_EXPORTS` in `tools/check_globals.py`. Includes are paths relative to
-the including file (never `MOD/`).
+bottom. Consumers import what they use into locals at the top and `assert`
+their dependencies. New exported tables go in `MODULE_EXPORTS` in
+`tools/check_globals.py`. Includes are paths relative to the including file
+(never `MOD/`). A script includes each file once (A15, enforced).
+
+| File | Exports | Responsibility |
+| --- | --- | --- |
+| `scripts/career.lua` | callbacks | Composition root: wires `server.*`/`client.*` to the modules. HQ when no `scene` param, job site otherwise. |
+| `scripts/contracts.lua` | `Contracts` | Career order (`contractOrder`), office constants, starter kit, `Contracts.add`, budget helpers |
+| `scripts/missions.lua` | — | Manifest: includes `missions/<id>.lua` for all 20 contracts |
+| `scripts/missions/<id>.lua` | — | One contract's data: `Contracts.add("<id>", { ... })` |
+| `scripts/objectives.lua` | `Objectives` | Condition-kind registry, `load`/`tick`/`sample` of a contract's conditions, shared helpers |
+| `scripts/conditions.lua` | — | Manifest: includes `conditions/<kind>.lua` |
+| `scripts/conditions/<kind>.lua` | — | One kind: `Objectives.register(kind, { load, evaluate, summary, tick?, permanentLoss? })` |
+| `scripts/record.lua` | `CareerRecord` | Career save record |
+| `scripts/office.lua` | `Office` | HQ inbox: publish, read/launch validation, solo terminal, pause inbox, co-op inbox |
+| `scripts/office-ui.lua` | `OfficeUi` | Inbox drawing, shared by the HQ HUD and the terminal screen |
+| `scripts/terminal.lua` | `draw()` | Version 1 screen script (A5 false): writes requests to `level.democareer.office.request` |
+| `scripts/job.lua` | `Job` | Job site flow: load objectives, 5 s sampling, handoff, abort, interactions, result |
+| `scripts/hud.lua` | `Hud` | Job checklist, world markers, result card, respawn countdown |
+| `scripts/supplies.lua` | `Supplies` | Career kit, crew locker, supply cabinets |
+| `scripts/crew.lua` | `Crew` | Player join, death, respawn, leave |
+| `scripts/valuables.lua` | `Valuables` | Stock collectibles, once per career |
+| `scripts/transition.lua` | `Transition` | Every scene change |
+| `scripts/debuglog.lua` | `DebugLog` | `level.dcdebug.*` lines for the autorun collector |
+
+**Adding a mission** touches only files it owns: `scripts/missions/<id>.lua`
+(already present as a stub for every job), its job layer `<id>-site.xml`, its
+scene spec `tools/scenes/<id>.py` (starter specs exist for jobs 3 to 6), its
+tests `tools/tests/test_<id>.py`, and its probes. **Adding a condition kind**
+means writing `scripts/conditions/<kind>.lua` plus one include line in
+`conditions.lua` (already added for `footprint` and `deliver`).
+
+Scene naming for new jobs: the career scene is `<id>.xml` (generated, git
+ignored) and the job layer is `<id>-site.xml` (committed). Jobs 1 and 2 keep
+their original names.
 
 ## Tooling
 
-All tools run from WSL in the mod folder and need `lupa`. The previous
-session's venv was in a scratch folder and is gone; recreate it, for example
-`python3 -m venv <scratch>/venv && <scratch>/venv/bin/pip install lupa`.
+All tools run from WSL in the mod folder and need `lupa`:
+`python3 -m venv <dir> && <dir>/bin/pip install lupa`.
 
 | Tool | What it does |
 | --- | --- |
 | `tools/tdlua.py` | Engine loading rules shared by all tools (install path, include resolution, chunk splitting) |
-| `tools/test_career.py` | Mocked-engine harness. Loads chunks like the engine; `Engine(..., screen=True)` models screen scripts. 50 checks. |
-| `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads GETGLOBAL/SETGLOBAL from the bytecode: undefined globals, accidental globals, broken includes, missing scene script paths. `--mod <folder>` checks the Probe or Autorun mod. |
+| `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` models only verified behaviour; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
+| `tools/test_career.py` | Core career tests, scene-spec checks, then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
+| `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads globals from the bytecode: undefined or accidental globals, broken includes, duplicate includes, missing scene script paths. `--mod tools/autorun` checks the autorun mod |
 | `tools/test_autorun.py` | Offline test of the autorun state machine |
+| `tools/import_map.py` | Copies an official map into `maps/<namespace>/` with namespaced `MOD/` paths. Editor metadata (`name="instance=..."`) is ignored |
+| `tools/career_scene.py` | Builds each career scene from `tools/scenes/<scene>.py` (removals, then the arrival spawn, job layer and controller). `--import` imports missing maps; `--check` writes nothing |
 | `tools/run_ingame.py` | In-game runner (below) |
-| `scripts/debuglog.lua` | `DebugLog.line(source, text)` writes `level.dcdebug.*` lines. `DebugLog.wrap(name, server/client)` and `DebugLog.guard` record exact error text. |
+| `tools/autorun/` | Source of the Demolition Career Autorun mod (deployed by the runner) |
+
+The three offline checks are `check_globals.py` (plus `--mod tools/autorun`),
+`test_career.py` and `test_autorun.py`. Keep them green after every step.
 
 ### In-game runner
 
-`python3 tools/run_ingame.py assumptions|hq|all|boot` and `--collect`.
+`python3 tools/run_ingame.py boot|assumptions|hq|smoke|all` and `--collect`.
+`--probes a,b` selects probe scenes for `assumptions` and `smoke`.
 
-1. Runs the three offline checks and stops on any failure.
-2. Writes `../Demolition Career Autorun/plan.lua`.
+1. Runs the offline checks and stops on any failure.
+2. Deploys `tools/autorun/` to `../Demolition Career Autorun/` and writes its `plan.lua`.
 3. Starts the game through Steam (`steam://rungameid/1167630`).
 4. Sends a guarded Left Shift at the flashing-lights warning: only while
    `teardown.exe` owns the foreground window.
 5. **The user presses Play on the mod the runner names.** This is the one
    manual step: global mods do not run in the menu, and nothing can switch mods
    from a level.
-6. The Autorun global mod takes over in that level and loads its own scenes
-   with `StartLevel` (`MOD/` = the autorun folder). It runs actions and checks,
-   writes PASS/FAIL lines to its save data, and quits the game.
-7. The runner reads `savegame.xml` (under
-   `savegame/mod/local-demolition-career-autorun/dcautorun/out`) and log.txt
-   errors, and archives the log under `tools/runs/`.
+6. The Autorun global mod takes over: checks in place, or loads its own probe
+   scenes with `StartLevel` (`MOD/` = the autorun folder). It writes PASS/FAIL
+   lines to its save data and quits the game.
+7. The runner reads `savegame.xml` and log.txt errors, and archives the log
+   under `tools/runs/`.
 
+- Only the lead session runs the game, one launch at a time, and tells the
+  user beforehand which mod to press Play on. Sub-agents never launch it.
 - The runner refuses to start while Teardown is running.
-- Tell the user beforehand which mod to press Play on.
 - `log.txt` (`%LOCALAPPDATA%/Teardown`) is only written when the game quits.
 - A killed game loses its save output.
-- Engine probes live in `Demolition Career Autorun/assumptions.xml` and
-  `scripts/assume/`. Check kinds are in its `main.lua` (`line`, `noerror`,
+- Plan check kinds are in `tools/autorun/main.lua` (`line`, `noerror`,
   `nofail`, `body`, `screen`, `bodytag`, `registry`, `focused`); the only
   action kind is `focus`.
 
@@ -82,41 +117,22 @@ session's venv was in a scratch folder and is gone; recreate it, for example
   `job init, error nil` is logged. This writes the user's **real career
   record**, so first give the runner a byte-exact backup and restore of
   `savegame.xml`. Read the results before restoring; the game must be closed.
+  Marina's assets moved to `maps/westpointmarina/` in the architecture pass, so
+  launch job 1 at least once.
 - **Local co-op:** the menu's "test with 2/4 players" (`mods.testplay`) uses
   `teardown_modtest.exe -mod_test_host/-mod_test_client`. Unexplored.
 
 ## Open issues and risks
 
 - **Workshop save split (A9):** the local mod (`local-demolition-career`) and the
-  Workshop copy (`steam-3848676905`) keep separate career saves. Decide whether
-  that matters.
+  Workshop copy (`steam-3848676905`) keep separate career saves.
 - **A13:** version 2 scripts run top-level code twice (server and client). Keep
-  top-level code free of side effects.
+  top-level code free of side effects; `Contracts.add` and
+  `Objectives.register` are idempotent for this reason.
 - **A6 unverified:** the Lua library allowlist in `check_globals.py`.
-- **Not a git repository.** Parallel sub-agents editing the same files is risky.
-  Recommend `git init` (with the user's OK) before delegating, then worktrees or
-  strictly disjoint files per agent.
-
-## Architecture review agenda (before delegating missions)
-
-1. **`career.lua` is about 1,130 lines** and does everything: HQ inbox, job
-   runtime, kit and stock, objective loaders and evaluators, HUD, co-op player
-   upkeep. Split it along those seams into modules following the pattern above.
-   For example `objectives.lua` (registry of condition kinds: one
-   `loaders[kind]`/`evaluators[kind]` pair per kind), `supplies.lua`, `hud.lua`,
-   `office.lua`. The goal is that adding a condition kind or a mission touches
-   new files, not shared ones (open/closed). This lets sub-agents work in
-   parallel without editing the same file.
-2. **`contracts.lua` mixes catalog data and helpers.** Consider one data file
-   per mission (included by the catalog) so each mission agent owns its file.
-   Keep the ordered `contractOrder` in one place.
-3. **New condition kinds needed by jobs 3 to 6:** `footprint` (jobs 4, 5) and
-   `deliver`/park (job 5's cart). Jobs 7 and later add drive/checkpoints and
-   phases. Each kind gets harness tests, plus in-game checks once a scene exists.
-4. **Map import:** `tools/import_map.py` and `tools/career_scene.py` built Marina
-   and Muratori Beach. Lee Chemicals, Villa Gordon, Evertides Mall and
-   Cullington are next (jobs 3 to 6). Confirm that the scripts generalize
-   before handing a map to an agent.
-5. Keep the offline checks green after every refactor step. Run
-   `run_ingame.py hq` after the refactor (the user presses Play on Demolition
-   Career).
+- **Marina keeps the stock `multiplayer` group** (ammo pickups, deathmatch
+  spawns), unlike Beach. That reproduces the original hand-made copy; review it
+  when co-op is tested.
+- **Objective sampling is synchronous** (one full sample every 5 s and on
+  submit). The catalog asks for multi-tick surveys with two passing sweeps for
+  large footprints; add that to `objectives.lua` if a kind's cost requires it.

@@ -1,0 +1,18 @@
+<scene version="2.0.0">
+	<!-- Core engine assumption probes (docs/ASSUMPTIONS.md in Demolition Career).
+	     expect: A2 A3 A4a A4b A5a A5b A5c
+	     Each probes/*.xml file is one probe scene. The autorun main.lua loads it with
+	     StartLevel("dcautorunN", "MOD/probes/<name>.xml") from any level (M9), and
+	     tools/run_ingame.py checks for a "PASS <id> " line per expected ID. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<script file="MOD/scripts/assume/include.lua"/>
+	<script file="MOD/scripts/assume/player.lua"/>
+	<body tags="unbreakable">
+		<voxbox pos="-0.6 0 -0.4" size="12 14 4" template="metal">
+			<screen tags="probe_screen" pos="0.6 1.05 0.01" size="1 0.55" resolution="640 352"
+					script="MOD/scripts/assume/screen.lua" enabled="true" interactive="true"/>
+		</voxbox>
+	</body>
+</scene>

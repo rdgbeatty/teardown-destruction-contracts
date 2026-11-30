@@ -11,3 +11,9 @@ assets/
 marina.xml
 beach.xml
 .venv/
+
+# Generated career scenes (tools/career_scene.py)
+/leeboatslot.xml
+/villaglass.xml
+/mallaisle.xml
+/cullbus.xml

@@ -10,11 +10,19 @@ engine beliefs that the mock engine shared and the real engine did not:
 
 1. Before building on a new engine behaviour, add it here as **Unverified**.
 2. Write a probe that prints `PASS <id>` or `FAIL <id>`. Engine probes are
-   scenes of the autorun mod (`Demolition Career Autorun/assumptions.xml`,
-   `scripts/assume/`). Mod smoke tests are plan steps in `tools/run_ingame.py`.
-3. Run it with `python3 tools/run_ingame.py <plan>` and press Play on the mod
-   the runner names. Record the result, date and run ID.
-4. Only then model the behaviour in the offline tools.
+   scenes of the autorun mod, whose source is `tools/autorun/` (the runner
+   deploys it to `../Demolition Career Autorun/`). One scene per probe:
+   `tools/autorun/probes/<name>.xml` with an `expect: <ids>` comment, scripts
+   under `tools/autorun/scripts/assume/`, and `ProbeLog.result(source, id,
+   passed, detail)` for each result. New probes are found automatically.
+   Mod smoke tests are plan steps in `tools/run_ingame.py`.
+3. Run it with `python3 tools/run_ingame.py assumptions --probes <name>` and
+   press Play on the mod the runner names. Record the result, date and run ID.
+   Only the lead session runs the game; sub-agents add the row and the probe
+   and leave the status Unverified.
+4. Only then model the behaviour in the offline tools (`tools/harness.py`
+   `ENGINE`). Until then a test may stub the call locally with
+   `Engine(..., extra_lua=...)`, naming the assumption ID in a comment.
 
 Status values: **Verified** (seen in game), **False** (seen in game not to
 hold), **Supported** (stock code or documentation agrees, not yet seen in
@@ -30,6 +38,8 @@ game), **Unverified**.
 | A6 | Scripts can use the Lua 5.1 base library, string, table, math and coroutine. They cannot use io, os, debug, package, require or loadstring. | Unverified | none | `check_globals.py` (`KNOWN_LUA`) | everything |
 | A7 | A scene `<script file="x.lua">` without `MOD/` loads the stock `data/script/x.lua`. | Verified 2026-11-29 | Probe `main.xml` used `terminal.lua` and `demolish.lua`. | `check_globals.py` resolves it | Probe |
 | A8 | `MOD/` in scene XML attributes (`<script file>`, `<screen script>`) resolves to the mod folder. | Verified 2026-11-30 | log.txt shows `career.lua` loading from `MOD/scripts/career.lua`. | `check_globals.py` reports missing paths | every scene |
+| A14 | An included file's own `#include` lines resolve relative to that file and run before its body (nested includes). | Supported | Stock `game.lua` includes `activities.lua`; menu avatarui files include `../avatarui_common.lua`. | probe `A14` (`probes/include_nested.xml`) | `missions.lua` and `conditions.lua` manifests |
+| A15 | Whether a file included twice in one script runs once or twice. | Unknown, avoided | none | `check_globals.py` rejects a second include of a mod file in one script | nothing |
 | A13 | A `#version 2` level script runs its top-level code twice, once for the server and once for the client context. | Observed 2026-11-30 | `career: loaded` and the include probes each log twice | none | top-level code must be side-effect free (logging is fine) |
 
 ## Players, screens and the registry
@@ -62,3 +72,29 @@ game), **Unverified**.
 
 The runner therefore needs one manual input per run: Play on the mod it names.
 Everything else is automatic: the warning keystroke, scene loads, checks, quit and report.
+
+## Mission jobs 3 to 6
+
+New engine behaviour that a job relies on goes in its own section, with IDs
+from its reserved range, so parallel work does not collide. Status starts as
+**Unverified**; the lead session runs the probes.
+
+### Job 3 · leeboatslot (A30 to A39)
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |
+
+### Job 4 · villaglass and the footprint kind (A40 to A49)
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |
+
+### Job 5 · mallaisle and the deliver kind (A50 to A59)
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |
+
+### Job 6 · cullbus (A60 to A69)
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |

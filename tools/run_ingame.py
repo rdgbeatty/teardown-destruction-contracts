@@ -21,8 +21,10 @@ game you are playing.
 
 Usage (from WSL, with lupa installed for the offline checks):
     python3 tools/run_ingame.py boot          # does the autorun mod take over? (any mod)
-    python3 tools/run_ingame.py assumptions   # engine assumption probes (any mod)
+    python3 tools/run_ingame.py assumptions   # every engine probe scene (any mod)
+    python3 tools/run_ingame.py assumptions --probes include_nested   # selected probes
     python3 tools/run_ingame.py hq            # career HQ smoke test (Play Demolition Career)
+    python3 tools/run_ingame.py smoke         # hq, then every probe, in one launch (Play Demolition Career)
     python3 tools/run_ingame.py all           # assumptions, then hq: two launches
     python3 tools/run_ingame.py --collect     # debug lines from the last level played by hand
 """
@@ -30,6 +32,7 @@ Usage (from WSL, with lupa installed for the offline checks):
 import argparse
 import datetime
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -42,8 +45,13 @@ import tdlua  # noqa: E402
 STEAM_APP = "1167630"
 CAREER = "local-demolition-career"
 PROBE = "local-demolition-career-probe"
+# The autorun mod's source is tools/autorun in this repository. Each run deploys
+# it to its folder next to this mod, where Teardown finds it (enabled once in
+# the mod manager, M5).
+AUTORUN_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "autorun")
 AUTORUN_DIR = os.path.join(os.path.dirname(tdlua.ROOT), "Demolition Career Autorun")
 PLAN_FILE = os.path.join(AUTORUN_DIR, "plan.lua")
+PROBES = os.path.join(AUTORUN_SRC, "probes")
 IDLE_PLAN = ("-- Written by tools/run_ingame.py before each run and reset afterwards.\n"
              "-- Plan = nil means the autorun mod only collects debug lines from levels\n"
              "-- played by hand.\nPlan = nil\n")
@@ -54,12 +62,30 @@ def line(contains):
 
 
 BOOT = [{"kind": "boot"}]
-ASSUMPTIONS = [{
-    "kind": "play", "path": "MOD/assumptions.xml", "wait": 6,  # the autorun mod's own scene
-    "checks": [line("PASS A2 "), line("PASS A3 "), line("PASS A4a "), line("PASS A4b "),
-               line("PASS A5a "), line("PASS A5b "), line("PASS A5c "),
-               {"kind": "nofail"}, {"kind": "noerror"}],
-}]
+
+
+def probe_names():
+    return sorted(os.path.splitext(n)[0] for n in os.listdir(PROBES) if n.endswith(".xml"))
+
+
+def probe_steps(names=None):
+    """One play step per probe scene (tools/autorun/probes/<name>.xml). Each scene
+    lists the assumption IDs it reports in an "expect: A1 A2" comment line; the
+    step passes when each has a "PASS <id> " line and nothing failed."""
+    steps = []
+    for name in names or probe_names():
+        path = os.path.join(PROBES, name + ".xml")
+        if not os.path.isfile(path):
+            sys.exit(f"no probe scene {name} (probes: {', '.join(probe_names())})")
+        expected = re.search(r"expect:\s*([A-Za-z0-9 ]+)", tdlua.read(path))
+        if not expected:
+            sys.exit(f"probes/{name}.xml has no 'expect: <ids>' comment")
+        checks = [line(f"PASS {i} ") for i in expected.group(1).split()]
+        steps.append({"kind": "play", "path": f"MOD/probes/{name}.xml", "wait": 6,  # the autorun mod's own scene
+                      "checks": checks + [{"kind": "nofail"}, {"kind": "noerror"}]})
+    return steps
+
+
 HQ = [{
     "kind": "play", "mod": CAREER, "wait": 6, "actAfter": 3,  # checks the HQ in place
     "actions": [{"kind": "focus", "screen": "career_terminal"}],
@@ -73,8 +99,11 @@ HQ = [{
 # Each plan runs inside one mod, which has to be started by hand (M1, M2).
 PLANS = {
     "boot": ("any mod", BOOT),
-    "assumptions": ("any mod", BOOT + ASSUMPTIONS),
+    "assumptions": ("any mod", None),  # BOOT + probe_steps(--probes)
     "hq": ("Demolition Career", BOOT + HQ),
+    # One launch: the HQ checks in place first, then every probe scene. Probe
+    # scenes belong to the autorun mod (M9), so nothing can come after them.
+    "smoke": ("Demolition Career", None),  # BOOT + HQ + probe_steps(--probes)
 }
 SEQUENCES = {"all": ["assumptions", "hq"]}
 
@@ -124,11 +153,12 @@ def wait_for(condition, timeout, interval=2):
 
 
 def offline_checks():
-    for script in ("check_globals.py", "test_career.py", "test_autorun.py"):
-        result = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), script)],
+    for script in (["check_globals.py"], ["check_globals.py", "--mod", AUTORUN_SRC],
+                   ["test_career.py"], ["test_autorun.py"]):
+        result = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), script[0])] + script[1:],
                                 capture_output=True, text=True)
         status = "ok" if result.returncode == 0 else "FAILED"
-        print(f"offline {script}: {status}")
+        print(f"offline {' '.join(script)}: {status}")
         if result.returncode != 0:
             print(result.stdout[-3000:] + result.stderr[-3000:])
             return False
@@ -188,9 +218,31 @@ def report(folder, run_id=None):
     return 0
 
 
-def run_plan(name, folder, timeout):
+def deploy_autorun():
+    """Mirror tools/autorun into the autorun mod folder Teardown loads."""
+    os.makedirs(AUTORUN_DIR, exist_ok=True)
+    wanted = set()
+    for folder, _, files in os.walk(AUTORUN_SRC):
+        for name in files:
+            relative = os.path.relpath(os.path.join(folder, name), AUTORUN_SRC)
+            wanted.add(relative)
+            target = os.path.join(AUTORUN_DIR, relative)
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(os.path.join(folder, name), target)
+    for folder, _, files in os.walk(AUTORUN_DIR):
+        for name in files:
+            if os.path.relpath(os.path.join(folder, name), AUTORUN_DIR) not in wanted:
+                os.remove(os.path.join(folder, name))
+
+
+def run_plan(name, folder, timeout, probes=None):
     """One launch: write the plan, run the game, reset the plan, report."""
     start_mod, steps = PLANS[name]
+    if name == "assumptions":
+        steps = BOOT + probe_steps(probes)
+    elif name == "smoke":
+        steps = BOOT + HQ + probe_steps(probes)
+    deploy_autorun()
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     plan = {"runId": run_id, "steps": steps}
     with open(PLAN_FILE, "w", encoding="utf-8", newline="\n") as handle:
@@ -223,6 +275,8 @@ def main():
     parser.add_argument("--collect", action="store_true", help="only report the saved output")
     parser.add_argument("--timeout", type=int, default=240, help="seconds before the game is closed")
     parser.add_argument("--skip-offline", action="store_true")
+    parser.add_argument("--probes", help="comma-separated probe scenes for the assumptions plan "
+                        "(default: every tools/autorun/probes/*.xml)")
     args = parser.parse_args()
     folder = appdata()
 
@@ -234,15 +288,14 @@ def main():
         parser.error("choose a plan or --collect")
     if game_running():
         sys.exit("Teardown is running. Close it first; the runner never touches a running game.")
-    if not os.path.isfile(os.path.join(AUTORUN_DIR, "main.lua")):
-        sys.exit("Autorun mod not found at " + AUTORUN_DIR)
     if not args.skip_offline and not offline_checks():
         return 1
     codes = []
     for name in SEQUENCES.get(args.plan, [args.plan]):
         if game_running() and not wait_for(lambda: not game_running(), 30):
             sys.exit("Teardown is still running after the previous plan")
-        codes.append(run_plan(name, folder, args.timeout))
+        codes.append(run_plan(name, folder, args.timeout,
+                              args.probes.split(",") if args.probes else None))
     return max(codes)
 
 

@@ -12,8 +12,13 @@ Example:
 
 The imported scene lands at maps/<namespace>/main.xml. It is an unmodified
 copy apart from the paths. Each career scene file (for example beach.xml)
-is generated from it by a per-map script that removes conflicting controllers
-and attaches the job layer.
+is generated from it by tools/career_scene.py, which removes conflicting
+controllers and attaches the job layer.
+
+Only MOD/ references are followed. BUILT-IN/ paths are the game's own assets
+and stay as they are. LEVEL/ appears in official maps only inside editor group
+names (name="instance=LEVEL/..."), which the engine does not load.
+Line endings are kept as in the original files.
 """
 
 import os
@@ -21,27 +26,19 @@ import re
 import shutil
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tdlua  # noqa: E402  (install path)
 
-
-def find_game():
-    """Teardown's Steam install. Set TEARDOWN_DIR to override."""
-    candidates = [os.environ.get("TEARDOWN_DIR"),
-                  r"C:\Program Files (x86)\Steam\steamapps\common\Teardown",
-                  "/mnt/c/Program Files (x86)/Steam/steamapps/common/Teardown"]
-    for path in candidates:
-        if path and os.path.isfile(os.path.join(path, "data", "game.lua")):
-            return path
-    sys.exit("Teardown install not found. Set TEARDOWN_DIR to the Steam install folder.")
-
-
-GAME = find_game()
+ROOT = tdlua.ROOT
+GAME = tdlua.GAME
 TEXT_EXTENSIONS = {".xml", ".lua", ".txt"}
 REFERENCE = re.compile(r"MOD/([A-Za-z0-9_\-./ ]+?\.[A-Za-z0-9]+)(?=[\"'<\s,;)]|$)")
+# Editor metadata: the name of an expanded instance group. Not loaded.
+EDITOR_NAME = re.compile(r'name="instance=[^"]*"')
 PREFIX = re.compile(r"MOD/([A-Za-z0-9_\-./]+/)(?=[\"'])")
 
 
-def import_map(source_name, namespace):
+def import_map(source_name, namespace, quiet=False):
     source = os.path.join(GAME, "mods", source_name)
     target = os.path.join(ROOT, "maps", namespace)
     if not os.path.isfile(os.path.join(source, "main.xml")):
@@ -69,10 +66,11 @@ def import_map(source_name, namespace):
         target_path = os.path.join(target, relative)
         os.makedirs(os.path.dirname(target_path), exist_ok=True)
         if os.path.splitext(relative)[1].lower() in TEXT_EXTENSIONS:
-            with open(source_path, encoding="utf-8") as handle:
+            with open(source_path, encoding="utf-8", newline="") as handle:
                 text = handle.read()
-            pending.extend(match.group(1) for match in REFERENCE.finditer(text))
-            pending.extend(match.group(1).rstrip("/") for match in PREFIX.finditer(text))
+            scanned = EDITOR_NAME.sub("", text)
+            pending.extend(match.group(1) for match in REFERENCE.finditer(scanned))
+            pending.extend(match.group(1).rstrip("/") for match in PREFIX.finditer(scanned))
             text = text.replace("MOD/", "MOD/maps/" + namespace + "/")
             with open(target_path, "w", encoding="utf-8", newline="") as handle:
                 handle.write(text)
@@ -82,9 +80,11 @@ def import_map(source_name, namespace):
     shutil.copyfile(os.path.join(source, "info.txt"), os.path.join(target, "info.txt"))
     files = [name for name in copied if os.path.isfile(os.path.join(source, name))]
     size = sum(os.path.getsize(os.path.join(source, name)) for name in files)
-    print("Copied %d files (%.1f MB) to %s" % (len(files), size / 1e6, os.path.relpath(target, ROOT)))
+    if not quiet or missing:
+        print("Copied %d files (%.1f MB) to %s" % (len(files), size / 1e6, os.path.relpath(target, ROOT)))
     for name in sorted(missing):
         print("Missing reference: MOD/" + name)
+    return sorted(missing)
 
 
 if __name__ == "__main__":

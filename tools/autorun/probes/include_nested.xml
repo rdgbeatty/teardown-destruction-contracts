@@ -1,0 +1,9 @@
+<scene version="2.0.0">
+	<!-- A14: an included file's own #include lines resolve relative to that file and
+	     run before its body.
+	     expect: A14 -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<script file="MOD/scripts/assume/nested.lua"/>
+</scene>

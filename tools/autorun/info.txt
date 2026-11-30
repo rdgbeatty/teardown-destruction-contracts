@@ -1,0 +1,4 @@
+name = Demolition Career Autorun
+author = Demolition Career
+description = Development only. Runs in-game smoke tests for Demolition Career unattended and collects its debug lines. Inert unless tools/run_ingame.py has written a test plan.
+tags = Global

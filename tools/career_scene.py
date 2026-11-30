@@ -1,69 +1,188 @@
 """Build career scene files from imported official maps.
 
-Run tools/import_map.py first. Each entry below names the imported map, the
-stock controllers and multiplayer markers to drop from the career copy, and
-the job layer and controller to attach.
+Each career scene (for example beach.xml) is generated from an imported copy
+of an official editable map (maps/<namespace>/main.xml, see import_map.py).
+The generated scene files and maps/ are Tuxedo Labs content, so they are not
+committed; this script rebuilds them.
+
+One spec file per career scene lives in tools/scenes/<scene>.py, so adding a
+job adds a file. A spec defines SCENE:
+
+    SCENE = {
+        "file": "lee.xml",             # career scene written to the mod root
+        "map": "leechemicals",          # official map folder under Teardown/mods
+        "namespace": "leechemicals",    # maps/<namespace>/ (defaults to "map")
+        "edits": [ ... ],               # applied in order, see below
+    }
+
+Edits. Patterns are Python regular expressions searched in each line (without
+its line ending). Every edit must match the number of lines it expects, so a
+game update that moves things fails loudly instead of silently.
+
+    {"remove_line": pattern, "count": 1}
+    {"remove_block": pattern, "count": 1}   # the element opening on the matched
+        line through its closing tag at the same indent; "count": "all" removes
+        every match (at least one)
+    {"replace": pattern, "with": text, "count": 1}   # re.sub on matching lines
+    {"insert_before": pattern, "lines": [...], "offset": 0}   # one match; the
+        lines go before the matched line, or `offset` lines above it (-1 =
+        before the line preceding the match). Write indentation with tabs.
+    {"append": [...]}                       # before </scene>, indented one tab
+
+Remove the stock controllers that conflict with the career (sandbox.lua, the
+map's main.lua, alarms, ammo pickups and deathmatch spawns in the
+"multiplayer" group), then append the arrival spawn point, the job layer
+instance and the career controller:
+    <script file="MOD/scripts/career.lua" param0="scene=<contract id>"/>
 
 Usage:
-    python3 tools/career_scene.py [scene file ...]
+    python3 tools/career_scene.py                 # every scene whose map is imported
+    python3 tools/career_scene.py --import        # import missing maps first
+    python3 tools/career_scene.py beach.xml ...   # selected scenes
+    python3 tools/career_scene.py --check         # verify the specs still apply, write nothing
 """
 
+import glob
+import importlib.util
 import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import import_map  # noqa: E402
+import tdlua  # noqa: E402
 
-SCENES = {
-    "beach.xml": {
-        "map": "muratoribeach",
-        # Stock sandbox controllers and the sandbox spawn point.
-        "remove_lines": [
-            r'<script file="sandbox\.lua"/>',
-            r'<script [^>]*file="main\.lua"/>',
-            r'<spawnpoint pos="-47\.5 5\.3 16\.8" rot="0\.0 -70\.0 0\.0"/>',
-        ],
-        # Multiplayer ammo pickups and deathmatch spawns.
-        "remove_blocks": [r'<group name="multiplayer">'],
-        "append": [
-            '<spawnpoint name="Jetty arrival" pos="67.9 4.2 46.3" rot="0 0 0"/>',
-            '<instance file="MOD/beach-shade.xml"/>',
-            '<script file="MOD/scripts/career.lua" param0="scene=beachshade"/>',
-        ],
-    },
-}
+ROOT = tdlua.ROOT
+SPECS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scenes")
 
 
-def remove_block(lines, pattern):
-    for start, line in enumerate(lines):
-        if re.search(pattern, line):
-            indent = line[: len(line) - len(line.lstrip())]
-            for end in range(start + 1, len(lines)):
-                if lines[end] == indent + "</group>":
-                    return lines[:start] + lines[end + 1:]
-            sys.exit("Unclosed block: " + pattern)
-    sys.exit("Block not found: " + pattern)
+class SpecError(Exception):
+    pass
 
 
-def build(name):
-    config = SCENES[name]
-    source = os.path.join(ROOT, "maps", config["map"], "main.xml")
-    with open(source, encoding="utf-8") as handle:
-        lines = handle.read().split("\n")
-    for pattern in config["remove_lines"]:
-        matches = [line for line in lines if re.search(pattern, line)]
-        if len(matches) != 1:
-            sys.exit("Expected one line for %s, found %d" % (pattern, len(matches)))
-        lines.remove(matches[0])
-    for pattern in config["remove_blocks"]:
-        lines = remove_block(lines, pattern)
-    end = lines.index("</scene>")
-    lines[end:end] = ["\t" + line for line in config["append"]]
-    with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="") as handle:
-        handle.write("\n".join(lines))
-    print("Wrote " + name)
+def load_specs():
+    specs = {}
+    for path in sorted(glob.glob(os.path.join(SPECS, "*.py"))):
+        name = os.path.splitext(os.path.basename(path))[0]
+        if name.startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location("scene_" + name, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        scene = dict(module.SCENE)
+        scene.setdefault("namespace", scene["map"])
+        scene["spec"] = os.path.relpath(path, ROOT)
+        if scene["file"] in specs:
+            raise SpecError("two specs write " + scene["file"])
+        specs[scene["file"]] = scene
+    return specs
+
+
+def matches(lines, pattern):
+    regex = re.compile(pattern)
+    return [index for index, line in enumerate(lines) if regex.search(line)]
+
+
+def expect(found, count, edit):
+    if count == "all":
+        if not found:
+            raise SpecError("no line matches %r" % (edit,))
+    elif len(found) != count:
+        raise SpecError("expected %s match(es), found %d: %r" % (count, len(found), edit))
+
+
+def block_end(lines, start):
+    """Index of the line closing the element opened on lines[start]."""
+    line = lines[start]
+    tag = re.match(r"\s*<([A-Za-z_][\w-]*)", line)
+    if not tag:
+        raise SpecError("no element opens on line %d: %s" % (start + 1, line.strip()))
+    if line.rstrip().endswith("/>"):
+        return start
+    indent = line[: len(line) - len(line.lstrip())]
+    closing = indent + "</" + tag.group(1) + ">"
+    for end in range(start + 1, len(lines)):
+        if lines[end].rstrip() == closing:
+            return end
+    raise SpecError("unclosed <%s> on line %d" % (tag.group(1), start + 1))
+
+
+def apply_edit(lines, edit):
+    if "remove_line" in edit:
+        found = matches(lines, edit["remove_line"])
+        expect(found, edit.get("count", 1), edit)
+        return [line for index, line in enumerate(lines) if index not in set(found)]
+    if "remove_block" in edit:
+        found = matches(lines, edit["remove_block"])
+        expect(found, edit.get("count", 1), edit)
+        removed = set()
+        for start in found:
+            if start not in removed:
+                removed.update(range(start, block_end(lines, start) + 1))
+        return [line for index, line in enumerate(lines) if index not in removed]
+    if "replace" in edit:
+        found = matches(lines, edit["replace"])
+        expect(found, edit.get("count", 1), edit)
+        result = list(lines)
+        for index in found:
+            result[index] = re.sub(edit["replace"], edit["with"], result[index])
+        return result
+    if "insert_before" in edit:
+        found = matches(lines, edit["insert_before"])
+        expect(found, 1, edit)
+        at = found[0] + edit.get("offset", 0)
+        return lines[:at] + list(edit["lines"]) + lines[at:]
+    if "append" in edit:
+        found = matches(lines, r"^</scene>\s*$")
+        expect(found, 1, edit)
+        return lines[:found[0]] + ["\t" + line for line in edit["append"]] + lines[found[0]:]
+    raise SpecError("unknown edit %r" % (edit,))
+
+
+def build(scene, write=True):
+    source = os.path.join(ROOT, "maps", scene["namespace"], "main.xml")
+    if not os.path.isfile(source):
+        raise SpecError("map not imported: run with --import (maps/%s)" % scene["namespace"])
+    with open(source, encoding="utf-8", newline="") as handle:
+        text = handle.read()
+    newline = "\r\n" if "\r\n" in text else "\n"
+    lines = text.split(newline)
+    for edit in scene["edits"]:
+        lines = apply_edit(lines, edit)
+    if write:
+        with open(os.path.join(ROOT, scene["file"]), "w", encoding="utf-8", newline="") as handle:
+            handle.write(newline.join(lines))
+    return lines
+
+
+def main(args):
+    do_import = "--import" in args
+    check_only = "--check" in args
+    names = [a for a in args if not a.startswith("--")]
+    specs = load_specs()
+    unknown = [n for n in names if n not in specs]
+    if unknown:
+        sys.exit("No spec for %s (specs: %s)" % (", ".join(unknown), ", ".join(sorted(specs))))
+    failed = 0
+    for name in names or sorted(specs):
+        scene = specs[name]
+        imported = os.path.isfile(os.path.join(ROOT, "maps", scene["namespace"], "main.xml"))
+        if not imported and do_import:
+            missing = import_map.import_map(scene["map"], scene["namespace"])
+            if missing:
+                print("  %s: %d missing reference(s) in the official map" % (scene["map"], len(missing)))
+            imported = True
+        if not imported:
+            print("skip %s: maps/%s not imported (use --import)" % (name, scene["namespace"]))
+            continue
+        try:
+            build(scene, write=not check_only)
+            print(("ok   " if check_only else "Wrote ") + name + "  (" + scene["spec"] + ")")
+        except SpecError as error:
+            failed += 1
+            print("FAIL %s (%s): %s" % (name, scene["spec"], error))
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    for scene in sys.argv[1:] or SCENES:
-        build(scene)
+    sys.exit(main(sys.argv[1:]))

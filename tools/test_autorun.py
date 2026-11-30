@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_ingame  # noqa: E402
 import tdlua  # noqa: E402
 
-MAIN = os.path.join(run_ingame.AUTORUN_DIR, "main.lua")
+MAIN = os.path.join(run_ingame.AUTORUN_SRC, "main.lua")
 
 FAKE = """
 local E = engine
@@ -132,7 +132,7 @@ def test_full_run():
 
 def test_failed_launch():
     print("Autorun plan: StartLevel never changes the level")
-    game = Game({"runId": "r2", "steps": run_ingame.ASSUMPTIONS})
+    game = Game({"runId": "r2", "steps": run_ingame.probe_steps(["core"])})
     game.load_level("LOADING", "main")
     game.tick(1)
     commands = game.tick(30)
@@ -148,7 +148,7 @@ def test_wrong_mod_and_level():
     check(game.tick(2) == [["game.quit"]], "a step in the wrong mod ends the run")
     check(any(t.startswith("FAIL step 1 play: needs mod " + run_ingame.CAREER) for t in game.out()),
           "and says which mod to start")
-    game = Game({"runId": "r4", "steps": run_ingame.ASSUMPTIONS})
+    game = Game({"runId": "r4", "steps": run_ingame.probe_steps(["core"])})
     game.load_level("LOADING", "main")
     game.tick(2)
     game.load_level("LOADING", "dcprobeyard")
