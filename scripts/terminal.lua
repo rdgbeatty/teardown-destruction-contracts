@@ -5,9 +5,12 @@
 -- player's choice to the level registry. career.lua reads it, checks that the
 -- player is focused on this screen, and applies it.
 
-#include "contracts.lua"
-#include "office-ui.lua"
 #include "debuglog.lua"
+#include "contracts.lua"
+#include "missions.lua"
+#include "objectives.lua"
+#include "conditions.lua"
+#include "office-ui.lua"
 
 local officeKey = Contracts.officeKey
 local contracts = Contracts.catalog

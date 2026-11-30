@@ -1,12 +1,12 @@
 -- Dispatch inbox drawing, shared by the HQ HUD and the terminal screen.
--- Requires contracts.lua to be included first.
-assert(Contracts, "office-ui.lua: include contracts.lua first")
+-- Requires contracts.lua and objectives.lua to be included first.
+assert(Contracts and Objectives, "office-ui.lua: include contracts.lua and objectives.lua first")
 local officeKey = Contracts.officeKey
 local contracts = Contracts.catalog
 local contractPlayable = Contracts.playable
 local contractPoints = Contracts.points
 local contractBudget = Contracts.budget
-local conditionSummary = Contracts.conditionSummary
+local conditionSummary = Objectives.summary
 
 local inboxPageSize = 6
 
@@ -198,7 +198,7 @@ local function drawInbox(selectedId, interactive, briefingHint, page)
 	return action, argument
 end
 
--- Public interface (see contracts.lua for why this is a global table).
+-- Public interface (module pattern: see contracts.lua).
 OfficeUi = {
 	pageSize = inboxPageSize,
 	text = officeText,

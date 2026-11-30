@@ -1,0 +1,4 @@
+-- deliver: park a named, tagged item inside a destination.
+-- Owned by the job 5 (mallaisle) agent.
+-- Not implemented yet: a contract that uses this kind fails to load with
+-- "Unknown objective type". See docs/MISSION_CATALOG.md, objective rules.

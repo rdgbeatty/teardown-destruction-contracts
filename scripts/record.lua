@@ -60,7 +60,7 @@ local function valuableRecordKey(valuableId)
 	return "valuable." .. encodedId
 end
 
--- Public interface (see contracts.lua for why this is a global table).
+-- Public interface (module pattern: see contracts.lua).
 CareerRecord = {
 	read = readCareerRecord,
 	write = writeCareerRecord,

@@ -1,0 +1,54 @@
+-- height: lower everything in a zone to a limit above a marked ground point.
+--   zone    trigger tag; keep retained scenery and seals outside it
+--   ground  location tag inside the zone's footprint, at the local floor
+--   limit   metres above ground; the zone must reach above the limit
+-- Uses the stock demolition filter, IsTriggerEmpty(zone, true), as demolish.lua does.
+
+local function measureHeight(zone, groundY)
+	local empty, highest = IsTriggerEmpty(zone, true)
+	if empty then
+		return 0
+	end
+	return math.max(0, highest[2] - groundY)
+end
+
+local function heightIsClear(height, limit)
+	-- A voxel face at the authored limit can differ by a float rounding step.
+	return height <= limit + 0.0001
+end
+
+local function load(condition)
+	local zone = FindTrigger(condition.zone, true)
+	local ground = FindLocation(condition.ground, true)
+	if zone == 0 or ground == 0 or condition.limit <= 0 then
+		return nil, "Check the trigger, ground marker, and height limit for " .. condition.name .. "."
+	end
+	local origin = GetLocationTransform(ground).pos
+	local lower, upper = GetTriggerBounds(zone)
+	local limitY = origin[2] + condition.limit
+	if origin[1] < lower[1] or origin[1] > upper[1]
+			or origin[3] < lower[3] or origin[3] > upper[3]
+			or limitY < lower[2] or limitY >= upper[2] then
+		return nil, "The clearance limit is outside the zone for " .. condition.name .. "."
+	end
+	if heightIsClear(measureHeight(zone, origin[2]), condition.limit) then
+		return nil, "No material above the starting limit for " .. condition.name .. "."
+	end
+	return { zone = zone, origin = origin }
+end
+
+local function evaluate(condition, target)
+	local height = measureHeight(target.zone, target.origin[2])
+	local clear = heightIsClear(height, condition.limit)
+	local shown = math.ceil(height * 10 - 0.0001) / 10
+	local text = string.format("%s / %.1f m limit", clear and "Clear" or string.format("%.1f m high", shown), condition.limit)
+	local marker = { pos = VecAdd(target.origin, Vec(0, math.max(height, condition.limit) + 0.55, 0)),
+		text = condition.name, pass = clear }
+	return clear, text, { marker }
+end
+
+local function summary(condition)
+	return string.format("Lower %s to %.1f m", condition.name, condition.limit)
+end
+
+Objectives.register("height", { load = load, evaluate = evaluate, summary = summary })

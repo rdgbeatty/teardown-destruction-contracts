@@ -1,0 +1,9 @@
+-- Condition kind manifest: one file per kind. Requires objectives.lua to be
+-- included first. See objectives.lua for the kind interface.
+
+#include "conditions/height.lua"
+#include "conditions/lane.lua"
+#include "conditions/seal.lua"
+#include "conditions/fire.lua"
+#include "conditions/footprint.lua"
+#include "conditions/deliver.lua"

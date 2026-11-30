@@ -50,7 +50,7 @@ local function wrap(source, callbacks)
 	end
 end
 
--- Public interface (see contracts.lua for why this is a global table).
+-- Public interface (module pattern: see contracts.lua).
 DebugLog = {
 	line = line,
 	guard = guard,

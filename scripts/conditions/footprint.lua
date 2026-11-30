@@ -1,0 +1,4 @@
+-- footprint: clear a share of a marked floor area's originally occupied columns.
+-- Owned by the job 4 (villaglass) agent; also used by job 5 (mallaisle).
+-- Not implemented yet: a contract that uses this kind fails to load with
+-- "Unknown objective type". See docs/MISSION_CATALOG.md, objective rules.

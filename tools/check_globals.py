@@ -40,7 +40,8 @@ import tdlua  # noqa: E402
 # usually a missing `local`. Module tables are the shared interfaces between
 # included files (see scripts/contracts.lua). The callbacks are the global
 # functions the engine calls in version-1 scripts and screen scripts.
-MODULE_EXPORTS = {"Contracts", "CareerRecord", "OfficeUi", "DebugLog",
+MODULE_EXPORTS = {"Contracts", "CareerRecord", "OfficeUi", "DebugLog", "Objectives",
+                  "Transition", "Supplies", "Crew", "Valuables", "Office", "Job", "Hud",
                   "ProbeLog", "IncludeTarget"}  # the last two: engine probes in the Autorun mod
 V1_CALLBACKS = {"init", "tick", "update", "draw", "handleCommand"}
 
@@ -182,6 +183,15 @@ def main():
         except tdlua.IncludeError as error:
             problems.append(str(error))
             continue
+        # Whether the engine runs a file included twice once or twice is not
+        # known, so a script may include each file only once.
+        counts = {}
+        for path, _ in chunks:
+            counts[path] = counts.get(path, 0) + 1
+        for path, count in counts.items():
+            if count > 1 and tdlua.is_mod_file(path):
+                problems.append(f"{os.path.relpath(entry, tdlua.ROOT)}: includes "
+                                f"{os.path.relpath(path, tdlua.ROOT)} {count} times")
         uses = []
         defined = set()
         for path, source in chunks:
