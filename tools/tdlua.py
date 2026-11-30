@@ -42,17 +42,24 @@ def include_name(line):
     return match.group(1)
 
 
-def resolve_include(name, including_path):
-    """A1: relative to the including file, then the game's data folder.
-    MOD/ is not expanded in includes."""
+def resolve_include(name, including_path, entry_path=None):
+    """A1 (revised 2026-11-30): an include resolves relative to the script's own
+    (entry) folder first, then the including file's folder, then the game's
+    data folder. So a mod file next to the script shadows a same-named stock
+    include, even inside a stock file: data/game.lua's #include "missions.lua"
+    loaded the mod's scripts/missions.lua. MOD/ is not expanded in includes."""
     if name.startswith("MOD/"):
         raise IncludeError(f'#include "{name}" fails in game (MOD/ is not expanded in '
                            "includes); use a path relative to the including file")
-    for base in (os.path.dirname(including_path), DATA):
+    bases = [os.path.dirname(entry_path or including_path), os.path.dirname(including_path), DATA]
+    for base in bases:
         path = os.path.normpath(os.path.join(base, name))
         if os.path.isfile(path):
+            if is_mod_file(path) and not is_mod_file(including_path):
+                raise IncludeError(f'{os.path.relpath(path, ROOT)} shadows the stock include "{name}" in '
+                                   f"{os.path.relpath(including_path, GAME)} (A1); rename the mod file")
             return path
-    raise IncludeError(f'#include "{name}" not found next to the script or in the game data folder')
+    raise IncludeError(f'#include "{name}" not found next to the script, the including file or in the game data folder')
 
 
 def is_mod_file(path):
@@ -82,22 +89,21 @@ def split_chunks(path):
     Returns [(path, source)] in depth-first order. #version and #include lines
     become blank lines so line numbers in errors still match the file.
 
-    The real engine may run a nested include (depth 2 or more) before its
-    includer's earlier siblings (A16), so files at that depth must not depend
-    on other chunks at their top level; check_globals.py enforces this.
+    Nested includes run in source order (A16, verified).
     """
     return [(chunk_path, source) for chunk_path, source, _ in split_chunks_with_depth(path)]
 
 
-def split_chunks_with_depth(path, depth=0):
+def split_chunks_with_depth(path, depth=0, entry=None):
     """Like split_chunks, with each chunk's include depth (the script is 0)."""
+    entry = entry or path
     result = []
     body = []
     for line in read(path).split("\n"):
         name = include_name(line)
         if name is not None:
             try:
-                result.extend(split_chunks_with_depth(resolve_include(name, path), depth + 1))
+                result.extend(split_chunks_with_depth(resolve_include(name, path, entry), depth + 1, entry))
             except IncludeError as error:
                 raise IncludeError(f"{os.path.relpath(path, ROOT)}: {error}") from None
             body.append("")

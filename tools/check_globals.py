@@ -215,9 +215,10 @@ def main():
             allowed = set()
             for match in re.finditer(r"check_globals:\s*allow\s+([A-Za-z0-9_ ]+)", tdlua.read(path)):
                 allowed |= set(match.group(1).split())
-            # A16: a nested include may run before its includer's earlier
-            # siblings, so at its top level it may only read the engine API, the
-            # Lua library and globals it sets itself (a registry it adds to).
+            # Manifest members (mission and condition-kind files, depth 2) stand
+            # alone: at their top level they may only read the engine API, the
+            # Lua library and globals they set themselves (the registry they add
+            # to). That keeps each one independent of every other file.
             own = {name for kind, name, _, top in found if kind == "set"}
             if depth >= 2:
                 for kind, name, line, top in found:
@@ -226,8 +227,8 @@ def main():
                             and key not in checked):
                         checked.add(key)
                         problems.append(f"{rel}:{line}: reads '{name}' at the top level of a nested include"
-                                        f" (as part of {os.path.relpath(entry, tdlua.ROOT)}); nested includes"
-                                        " may run before their includer's siblings (A16). Read it inside a function.")
+                                        f" (as part of {os.path.relpath(entry, tdlua.ROOT)}); manifest members only add"
+                                        " to their registry at load. Read it inside a function.")
             for kind, name, line, _ in found:
                 key = (rel, kind, name, line)
                 if key in checked:

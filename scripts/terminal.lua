@@ -7,9 +7,9 @@
 
 #include "debuglog.lua"
 #include "contracts.lua"
-#include "missions.lua"
+#include "mission-files.lua"
 #include "objectives.lua"
-#include "conditions.lua"
+#include "condition-files.lua"
 #include "office-ui.lua"
 
 local officeKey = Contracts.officeKey

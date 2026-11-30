@@ -7,11 +7,10 @@
 -- tools/check_globals.py.
 --
 -- Mission data lives in scripts/missions/<id>.lua, one file per contract,
--- pulled in by scripts/missions.lua. Each mission file adds its entry to the
--- CareerCatalog registry global. A nested include may run before its
--- includer's earlier siblings (A16), so a mission file must not read
--- any other module at its top level. The registry is created by whichever file
--- runs first:
+-- pulled in by scripts/mission-files.lua. Each mission file adds its entry to the
+-- CareerCatalog registry global and reads no other module at its top level,
+-- so each mission file stands alone (check_globals.py enforces this for
+-- manifest members). The registry is created by whichever file runs first:
 --     CareerCatalog = CareerCatalog or {}
 --     CareerCatalog.<id> = { ... }
 
@@ -26,7 +25,7 @@ local starterKit = { sledge = true, spraycan = true, extinguisher = true }
 -- Mail order is career order. Each contract unlocks after the previous one is
 -- completed, which always records a best of at least its required points.
 -- Every ID here needs a scripts/missions/<id>.lua file and an include line in
--- scripts/missions.lua.
+-- scripts/mission-files.lua.
 local contractOrder = {
 	"marinaclearance", "beachshade", "leeboatslot", "villaglass", "mallaisle",
 	"cullbus", "marinaboatdoor", "rockfishline", "fruststage", "islatents",

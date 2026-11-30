@@ -54,10 +54,10 @@ def test_catalog():
     files = sorted(os.path.splitext(n)[0] for n in os.listdir(os.path.join(scripts, "missions")) if n.endswith(".lua"))
     order = sorted(engine.lua.eval("_T.contractOrder").values())
     check(files == order, "scripts/missions has exactly one file per contract in the order")
-    with open(os.path.join(scripts, "missions.lua"), encoding="utf-8") as handle:
+    with open(os.path.join(scripts, "mission-files.lua"), encoding="utf-8") as handle:
         manifest = handle.read()
     check(all('#include "missions/%s.lua"' % i for i in order) and
-          all(('#include "missions/%s.lua"' % i) in manifest for i in order), "missions.lua includes every mission file")
+          all(('#include "missions/%s.lua"' % i) in manifest for i in order), "mission-files.lua includes every mission file")
     missing = engine.lua.execute("""
 		local missing = {}
 		for _, id in ipairs(_T.contractOrder) do

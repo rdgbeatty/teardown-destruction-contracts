@@ -2,12 +2,12 @@
 --
 -- Each condition kind lives in its own file under scripts/conditions/, so
 -- adding a kind means adding a file and one include line in
--- scripts/conditions.lua. This core never names a kind.
+-- scripts/condition-files.lua. This core never names a kind.
 --
--- Kind files are nested includes, which may run before this file (A16). So a
--- kind file adds itself to the ObjectiveKinds registry global, created by
--- whichever file runs first, and reads Objectives.* helpers only inside its
--- functions, never at its top level:
+-- A kind file stands alone: it adds itself to the ObjectiveKinds registry
+-- global, created by whichever file runs first, and reads Objectives.* helpers
+-- only inside its functions, never at its top level (check_globals.py
+-- enforces this for manifest members):
 --
 --   ObjectiveKinds = ObjectiveKinds or {}
 --   ObjectiveKinds.<kind> = {

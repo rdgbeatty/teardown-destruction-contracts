@@ -33,10 +33,10 @@ their dependencies. New exported tables go in `MODULE_EXPORTS` in
 | --- | --- | --- |
 | `scripts/career.lua` | callbacks | Composition root: wires `server.*`/`client.*` to the modules. HQ when no `scene` param, job site otherwise. |
 | `scripts/contracts.lua` | `Contracts` | Career order (`contractOrder`), office constants, starter kit, `Contracts.add`, budget helpers |
-| `scripts/missions.lua` | — | Manifest: includes `missions/<id>.lua` for all 20 contracts |
+| `scripts/mission-files.lua` | — | Manifest: includes `missions/<id>.lua` for all 20 contracts |
 | `scripts/missions/<id>.lua` | — | One contract's data: `Contracts.add("<id>", { ... })` |
 | `scripts/objectives.lua` | `Objectives` | Condition-kind registry, `load`/`tick`/`sample` of a contract's conditions, shared helpers |
-| `scripts/conditions.lua` | — | Manifest: includes `conditions/<kind>.lua` |
+| `scripts/condition-files.lua` | — | Manifest: includes `conditions/<kind>.lua` |
 | `scripts/conditions/<kind>.lua` | — | One kind: `Objectives.register(kind, { load, evaluate, summary, tick?, permanentLoss? })` |
 | `scripts/record.lua` | `CareerRecord` | Career save record |
 | `scripts/office.lua` | `Office` | HQ inbox: publish, read/launch validation, solo terminal, pause inbox, co-op inbox |
@@ -55,7 +55,7 @@ their dependencies. New exported tables go in `MODULE_EXPORTS` in
 scene spec `tools/scenes/<id>.py` (starter specs exist for jobs 3 to 6), its
 tests `tools/tests/test_<id>.py`, and its probes. **Adding a condition kind**
 means writing `scripts/conditions/<kind>.lua` plus one include line in
-`conditions.lua` (already added for `footprint` and `deliver`).
+`condition-files.lua` (already added for `footprint` and `deliver`).
 
 Scene naming for new jobs: the career scene is `<id>.xml` (generated, git
 ignored) and the job layer is `<id>-site.xml` (committed). Jobs 1 and 2 keep
