@@ -25,6 +25,8 @@ Usage (from WSL, with lupa installed for the offline checks):
     python3 tools/run_ingame.py assumptions --probes include_nested   # selected probes
     python3 tools/run_ingame.py hq            # career HQ smoke test (Play Demolition Career)
     python3 tools/run_ingame.py smoke         # hq, then every probe, in one launch (Play Demolition Career)
+    python3 tools/run_ingame.py jobs          # launch every playable contract from the HQ terminal
+                                              # (Play Demolition Career; savegame.xml backed up and restored)
     python3 tools/run_ingame.py all           # assumptions, then hq: two launches
     python3 tools/run_ingame.py --collect     # debug lines from the last level played by hand
 """
@@ -96,6 +98,55 @@ HQ = [{
                {"kind": "focused", "screen": "career_terminal"},
                line("focused true"), {"kind": "noerror"}],
 }]
+
+
+def contract_order():
+    source = tdlua.read(os.path.join(tdlua.ROOT, "scripts", "contracts.lua"))
+    block = re.search(r"local contractOrder = \{(.*?)\}", source, re.S).group(1)
+    return re.findall(r'"([a-z0-9_]+)"', block)
+
+
+def playable_contracts():
+    """[(id, scene id)] for every contract whose mission file names a scene."""
+    found = []
+    for contract in contract_order():
+        source = tdlua.read(os.path.join(tdlua.ROOT, "scripts", "missions", contract + ".lua"))
+        scene = re.search(r'sceneId\s*=\s*"([^"]+)"', source)
+        if scene and re.search(r'\bfile\s*=\s*"MOD/', source) and "awards" in source:
+            found.append((contract, scene.group(1)))
+    return found
+
+
+def launch_steps(contracts=None):
+    """One launch step per contract: HQ terminal -> job scene -> abort -> HQ."""
+    playable = dict(playable_contracts())
+    steps = []
+    for contract in contracts or list(playable):
+        if contract not in playable:
+            sys.exit(f"{contract} is not a playable contract (playable: {', '.join(playable)})")
+        steps.append({"kind": "launch", "mod": CAREER, "contract": contract, "scene": playable[contract],
+                      "wait": 8, "checks": [line(f"career: loaded, scene {contract}"),
+                                            line("career: job init, error nil"), {"kind": "noerror"}]})
+    return steps
+
+
+# Minimum required points per job (MISSION_CATALOG.md); other jobs count 1.
+REQUIRED_POINTS = {"marinaclearance": 2, "beachshade": 3, "leeboatslot": 4, "villaglass": 4,
+                   "mallaisle": 5, "cullbus": 5}
+
+
+def fixture_record(contracts):
+    """A career record that unlocks every contract up to the last one launched,
+    with the earlier ones finished at their required points."""
+    order = contract_order()
+    last = max(order.index(c) for c in contracts)
+    entries = {}
+    for contract in order[:last]:
+        points = REQUIRED_POINTS.get(contract, 1)
+        entries.update({f"best.{contract}": points, f"latest.{contract}": points, f"mail.{contract}": 1})
+    return "1;" + ";".join(f"{k}={v}" for k, v in sorted(entries.items()))
+
+
 # Each plan runs inside one mod, which has to be started by hand (M1, M2).
 PLANS = {
     "boot": ("any mod", BOOT),
@@ -104,6 +155,9 @@ PLANS = {
     # One launch: the HQ checks in place first, then every probe scene. Probe
     # scenes belong to the autorun mod (M9), so nothing can come after them.
     "smoke": ("Demolition Career", None),  # BOOT + HQ + probe_steps(--probes)
+    # Launches each playable contract through the HQ terminal and back, with a
+    # fixture career record: savegame.xml is backed up and restored byte for byte.
+    "jobs": ("Demolition Career", None),  # BOOT + launch_steps(--jobs)
 }
 SEQUENCES = {"all": ["assumptions", "hq"]}
 
@@ -235,13 +289,71 @@ def deploy_autorun():
                 os.remove(os.path.join(folder, name))
 
 
-def run_plan(name, folder, timeout, probes=None):
+RECORD_PATTERN = re.compile(rb'(<local-demolition-career>\s*<demolitioncareer>\s*<record value=")([^"]*)(")')
+
+
+class SavegameGuard:
+    """Byte-exact backup of savegame.xml, an optional fixture career record, and
+    a verified restore. The backup is also kept under tools/runs/ in case the
+    runner itself dies. The game must be closed for both ends."""
+
+    def __init__(self, folder, run_id, record=None):
+        self.path = os.path.join(folder, "savegame.xml")
+        self.record = record
+        runs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs")
+        os.makedirs(runs, exist_ok=True)
+        self.backup_path = os.path.join(runs, f"{run_id}-savegame-backup.xml")
+
+    def __enter__(self):
+        with open(self.path, "rb") as handle:
+            self.original = handle.read()
+        with open(self.backup_path, "wb") as handle:
+            handle.write(self.original)
+        print(f"savegame.xml backed up ({len(self.original)} bytes, sha256 {self.digest(self.original)[:12]})"
+              f" to tools/runs/{os.path.basename(self.backup_path)}")
+        if self.record is not None:
+            patched, count = RECORD_PATTERN.subn(lambda m: m.group(1) + self.record.encode() + m.group(3),
+                                                 self.original)
+            if count != 1:
+                sys.exit("savegame.xml has no single Demolition Career record to replace; nothing changed")
+            with open(self.path, "wb") as handle:
+                handle.write(patched)
+            print("fixture career record: " + self.record)
+        return self
+
+    def restore(self):
+        if game_running() and not wait_for(lambda: not game_running(), 30):
+            print(f"WARNING: Teardown is still running; savegame.xml NOT restored. Backup: {self.backup_path}")
+            return False
+        with open(self.path, "wb") as handle:
+            handle.write(self.original)
+        with open(self.path, "rb") as handle:
+            ok = handle.read() == self.original
+        print("savegame.xml restored byte for byte" if ok else
+              f"WARNING: savegame.xml restore did not verify. Backup: {self.backup_path}")
+        return ok
+
+    def __exit__(self, *exc):
+        self.restore()
+
+    @staticmethod
+    def digest(data):
+        import hashlib
+        return hashlib.sha256(data).hexdigest()
+
+
+def run_plan(name, folder, timeout, probes=None, jobs=None):
     """One launch: write the plan, run the game, reset the plan, report."""
     start_mod, steps = PLANS[name]
+    guard = None
     if name == "assumptions":
         steps = BOOT + probe_steps(probes)
     elif name == "smoke":
         steps = BOOT + HQ + probe_steps(probes)
+    elif name == "jobs":
+        steps = BOOT + launch_steps(jobs)
+        guard = [s["contract"] for s in steps if s["kind"] == "launch"]
+        timeout = max(timeout, 90 + 40 * len(guard))
     deploy_autorun()
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     plan = {"runId": run_id, "steps": steps}
@@ -249,13 +361,25 @@ def run_plan(name, folder, timeout, probes=None):
         handle.write("-- Written by tools/run_ingame.py; reset after the run.\nPlan = "
                      + lua_value(plan) + "\n")
     print(f"\nrun {run_id}: plan '{name}', {len(steps)} step(s); starting Teardown")
+    saves = SavegameGuard(folder, run_id, fixture_record(guard)) if guard else None
     try:
-        timed_out = launch_and_wait(timeout, start_mod)
+        if saves:
+            saves.__enter__()
+        try:
+            timed_out = launch_and_wait(timeout, start_mod)
+        finally:
+            with open(PLAN_FILE, "w", encoding="utf-8", newline="\n") as handle:
+                handle.write(IDLE_PLAN)
+        if timed_out is None:
+            return 1
+        return finish_run(name, folder, run_id, timed_out)
     finally:
-        with open(PLAN_FILE, "w", encoding="utf-8", newline="\n") as handle:
-            handle.write(IDLE_PLAN)
-    if timed_out is None:
-        return 1
+        # Results are read from savegame.xml (in finish_run) before it is restored.
+        if saves:
+            saves.restore()
+
+
+def finish_run(name, folder, run_id, timed_out):
     # Keep this launch's log; the next launch overwrites log.txt.
     runs = os.path.join(os.path.dirname(os.path.abspath(__file__)), "runs")
     os.makedirs(runs, exist_ok=True)
@@ -264,6 +388,9 @@ def run_plan(name, folder, timeout, probes=None):
         shutil.copyfile(log, os.path.join(runs, f"{run_id}-{name}-log.txt"))
         print(f"log saved to tools/runs/{run_id}-{name}-log.txt")
     code = report(folder, run_id)
+    _, _, lines = read_results(folder)
+    with open(os.path.join(runs, f"{run_id}-{name}-output.txt"), "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines or []) + "\n")
     if timed_out:
         print("the game was closed by the runner, so the last lines may be missing")
     return code
@@ -275,6 +402,8 @@ def main():
     parser.add_argument("--collect", action="store_true", help="only report the saved output")
     parser.add_argument("--timeout", type=int, default=240, help="seconds before the game is closed")
     parser.add_argument("--skip-offline", action="store_true")
+    parser.add_argument("--jobs", help="comma-separated contract IDs for the jobs plan "
+                        "(default: every playable contract)")
     parser.add_argument("--probes", help="comma-separated probe scenes for the assumptions plan "
                         "(default: every tools/autorun/probes/*.xml)")
     args = parser.parse_args()
@@ -295,7 +424,8 @@ def main():
         if game_running() and not wait_for(lambda: not game_running(), 30):
             sys.exit("Teardown is still running after the previous plan")
         codes.append(run_plan(name, folder, args.timeout,
-                              args.probes.split(",") if args.probes else None))
+                              args.probes.split(",") if args.probes else None,
+                              args.jobs.split(",") if args.jobs else None))
     return max(codes)
 
 

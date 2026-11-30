@@ -202,6 +202,17 @@ def test_marina_regression():
     result = marina.lua.globals().shared.result
     check(result is not None and result.points == 2, "two required targets pay 2")
 
+    # The runner's abort request leaves a solo job like the pause menu does.
+    aborted = job({}, "marinaclearance", "marina-yard.xml")
+    for tag in ("dc_shed_zone", "dc_kiosk_zone", "dc_rack_zone"):
+        aborted.e.occupied[aborted.handle(tag)] = 9.0
+    start(aborted)
+    aborted.e.reg["level.democareer.job.request"] = "abort"
+    aborted.tick()
+    check(aborted.e.started is not None and aborted.e.started[1] == "demolitioncareerhq",
+          "an abort request returns a solo job to the HQ")
+    check(aborted.reg("level.democareer.job.request") == "", "the request is consumed")
+
 
 def test_coop_inbox():
     print("Co-op dispatch")

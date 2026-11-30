@@ -17,6 +17,10 @@ local canInteract = Crew.canInteract
 local sampleInterval = 5
 local hintDuration = 4
 local returnDelay = 4
+-- Solo requests from other scripts, like the terminal's office requests. The
+-- in-game runner (tools/run_ingame.py) writes "abort" here to leave a job site
+-- the way the pause menu's "Abandon job" does.
+local requestKey = "level.democareer.job.request"
 
 -- Measure every condition now and publish the complete snapshot.
 local function sampleObjectives()
@@ -96,6 +100,7 @@ local function init(contractId, contract, recordError)
 	end
 	server.sampleElapsed = 0
 	server.hintTime = 0
+	SetString(requestKey, "")
 	if not contractPlayable(contract) then
 		shared.jobError = "This contract has no job site yet."
 	else
@@ -135,7 +140,19 @@ local function handleInteractions()
 	end
 end
 
+local function handleRequest()
+	local request = GetString(requestKey)
+	if request ~= "" then
+		SetString(requestKey, "")
+		if request == "abort" and not IsMultiplayer() then
+			DebugLog.line("career", "job abort requested")
+			abort()
+		end
+	end
+end
+
 local function tick(dt)
+	handleRequest()
 	if shared.result then
 		server.returnTime = server.returnTime - dt
 		if server.returnTime <= 0 then

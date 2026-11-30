@@ -157,6 +157,80 @@ def test_wrong_mod_and_level():
           "arrival in a level the step did not start is a failure")
 
 
+def test_launch_path():
+    print("Autorun plan: HQ terminal -> job -> abort -> HQ, twice")
+    steps = [{"kind": "boot"}] + [
+        {"kind": "launch", "mod": run_ingame.CAREER, "contract": c, "scene": scene, "wait": 4,
+         "checks": [{"kind": "line", "contains": "career: job init, error nil"}, {"kind": "noerror"}]}
+        for c, scene in (("marinaclearance", "demolitioncareermarina"), ("beachshade", "demolitioncareerbeachshade"))]
+    game = Game({"runId": "r5", "steps": steps})
+    game.load_level("LOADING", "main")
+    game.tick(5)
+    check(game.lua.globals().engine.focus == 7, "the launch step focuses the dispatch terminal")
+    check(game.registry.get("level.democareer.office.request") == "launch:marinaclearance",
+          "it requests read, then launch, through the office request key")
+    game.tick(5)
+    check(not any(t.startswith("FAIL") for t in game.out()), "waiting for the level change is not a failure yet")
+    game.load_level("LOADING", "demolitioncareermarina",
+                    ["career: loaded, scene marinaclearance", "career: job init, error nil"])
+    game.tick(5)
+    out = game.out()
+    check(any(t.startswith("step 2 launch: arrived in level 'demolitioncareermarina'") for t in out), "arrival is recorded")
+    check(any(t.startswith("PASS step 2 a debug line contains 'career: job init") for t in out), "the job checks run")
+    check(game.registry.get("level.democareer.job.request") == "abort", "then it requests an abort")
+    game.load_level("LOADING", "demolitioncareerhq")
+    game.tick(1)
+    check(any(t == "step 2 launch: back in the HQ" for t in game.out()), "the return to the HQ ends the step")
+    game.tick(5)
+    check(game.registry.get("level.democareer.office.request") == "launch:beachshade", "the next contract launches")
+    game.load_level("LOADING", "demolitioncareerbeachshade", ["career: job init, error nil", "career: ERROR boom"])
+    game.tick(5)
+    check(any(t.startswith("FAIL step 3 no script reported an error") for t in game.out()), "a job error fails its step")
+    game.load_level("LOADING", "demolitioncareerhq")
+    commands = game.tick(2)
+    check(commands == [["game.quit"]], "the run quits after the last return (%s)" % commands)
+
+    print("Autorun plan: a launch that never leaves the HQ")
+    game = Game({"runId": "r6", "steps": steps[:2]})
+    game.load_level("LOADING", "main")
+    commands = game.tick(40)
+    check(any(t.startswith("FAIL step 2 launch: the career did not start") for t in game.out()),
+          "a launch request the career ignores is reported")
+    check(commands == [["game.quit"]], "and the run ends (%s)" % commands)
+
+
+def test_savegame_guard():
+    print("Runner: savegame.xml backup, fixture record and byte-exact restore")
+    import tempfile
+    folder = tempfile.mkdtemp()
+    original = (b'<registry version="2.2.0">\r\n\t<savegame>\n\t\t<mod>\n\t\t\t<local-demolition-career>\n'
+                b'\t\t\t\t<demolitioncareer>\n\t\t\t\t\t<record value="1;best.marinaclearance=3" />\n'
+                b'\t\t\t\t</demolitioncareer>\n\t\t\t</local-demolition-career>\n\t\t</mod>\n\t</savegame>\n</registry>')
+    path = os.path.join(folder, "savegame.xml")
+    with open(path, "wb") as handle:
+        handle.write(original)
+    record = run_ingame.fixture_record(["leeboatslot"])
+    check(record == "1;best.beachshade=3;best.marinaclearance=2;latest.beachshade=3;latest.marinaclearance=2;"
+                    "mail.beachshade=1;mail.marinaclearance=1", "the fixture unlocks job 3 (%s)" % record)
+    running = run_ingame.game_running
+    run_ingame.game_running = lambda: False
+    try:
+        guard = run_ingame.SavegameGuard(folder, "test-guard", record)
+        guard.backup_path = os.path.join(folder, "backup.xml")
+        guard.__enter__()
+        with open(path, "rb") as handle:
+            patched = handle.read()
+        check(b'value="' + record.encode() + b'"' in patched and patched.count(b"\r\n") == 1,
+              "only the record value changes")
+        with open(path, "wb") as handle:
+            handle.write(patched + b"<!-- the game wrote this -->")
+        guard.restore()
+        with open(path, "rb") as handle:
+            check(handle.read() == original, "the restore is byte for byte")
+    finally:
+        run_ingame.game_running = running
+
+
 def test_no_plan():
     print("Autorun without a plan")
     game = Game(None)
@@ -166,6 +240,8 @@ def test_no_plan():
 
 
 if __name__ == "__main__":
+    test_launch_path()
+    test_savegame_guard()
     test_full_run()
     test_failed_launch()
     test_wrong_mod_and_level()
