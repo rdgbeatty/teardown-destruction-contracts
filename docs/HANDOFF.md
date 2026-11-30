@@ -109,18 +109,25 @@ The three offline checks are `check_globals.py` (plus `--mod tools/autorun`),
   `nofail`, `body`, `screen`, `bodytag`, `registry`, `focused`); the only
   action kind is `focus`.
 
+### In-game results of the architecture pass
+
+- Run 20261130-140915 (`smoke`): HQ loads on the module architecture; probes
+  A2 to A5c, A14 and A16 pass.
+- Run 20261130-141806 (`jobs`): the real launch path works for jobs 1 and 2:
+  HQ terminal read and launch requests, job scene loads (`job init, error
+  nil`), abort request, back to the HQ, next job. Marina loads from its new
+  `maps/westpointmarina/` asset paths. `savegame.xml` restored byte for byte.
+
+`python3 tools/run_ingame.py jobs [--jobs id,id]` launches every playable
+contract (or the listed ones) this way in one game launch. It injects a fixture
+career record that unlocks them and restores `savegame.xml` afterwards.
+
 ### Next test ideas
 
-- **Drive the real launch path.** In the HQ, focus the terminal, write
-  `read:<id>` then `launch:<id>` to `level.democareer.office.request`, and let
-  `career.lua` start the job. Then check the job scene: the objectives load and
-  `job init, error nil` is logged. This writes the user's **real career
-  record**, so first give the runner a byte-exact backup and restore of
-  `savegame.xml`. Read the results before restoring; the game must be closed.
-  Marina's assets moved to `maps/westpointmarina/` in the architecture pass, so
-  launch job 1 at least once.
 - **Local co-op:** the menu's "test with 2/4 players" (`mods.testplay`) uses
   `teardown_modtest.exe -mod_test_host/-mod_test_client`. Unexplored.
+- **Objective checks in game:** a plan step that damages a target from script
+  (for example `MakeHole`) and checks the HUD status changes.
 
 ## Open issues and risks
 
