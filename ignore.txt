@@ -1,0 +1,7 @@
+# Development files kept with the mod but left out of Workshop uploads.
+docs/*
+tools/*
+.git/*
+.gitignore
+README.md
+.venv/*

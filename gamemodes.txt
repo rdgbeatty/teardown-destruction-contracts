@@ -1,0 +1,4 @@
+[Career Co-op]
+description = Run demolition contracts with a crew using the host's career.
+layers = careercoop
+mission = demolitioncareerhq

@@ -1,0 +1,6 @@
+name = Demolition Career
+author = Demolition Career
+description = Take demolition contracts from headquarters and work through a career solo or with a crew. West Point Marina and Muratori Beach maps by Tuxedo Labs.
+tags = Map, Gameplay
+version = 2
+preview = preview.jpg

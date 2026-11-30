@@ -1,0 +1,64 @@
+# Engine assumptions
+
+Everything the mod believes about Teardown's engine, with its evidence and the
+test that checks it. The offline tools (`tools/tdlua.py`, `test_career.py`,
+`check_globals.py`) model only the behaviour listed here. Three bugs came from
+engine beliefs that the mock engine shared and the real engine did not:
+`MOD/` includes, text-pasted includes, and version 2 screen scripts.
+
+## Workflow
+
+1. Before building on a new engine behaviour, add it here as **Unverified**.
+2. Write a probe that prints `PASS <id>` or `FAIL <id>`. Engine probes are
+   scenes of the autorun mod (`Demolition Career Autorun/assumptions.xml`,
+   `scripts/assume/`). Mod smoke tests are plan steps in `tools/run_ingame.py`.
+3. Run it with `python3 tools/run_ingame.py <plan>` and press Play on the mod
+   the runner names. Record the result, date and run ID.
+4. Only then model the behaviour in the offline tools.
+
+Status values: **Verified** (seen in game), **False** (seen in game not to
+hold), **Supported** (stock code or documentation agrees, not yet seen in
+game), **Unverified**.
+
+## Script loading
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |
+| A1 | `#include` resolves relative to the including file, then against the game's `data/` folder. `MOD/` is not expanded in includes. | Verified 2026-11-30 | log.txt: `Script not found: data/MOD/scripts/contracts.lua`. Relative includes then loaded. | `tdlua.resolve_include`, `check_globals.py` | every script |
+| A2 | Each included file runs as its own chunk. Chunks share globals only, so an included file's top-level `local`s are invisible to the includer. | Verified 2026-11-30 | run 20261130-132754, probe `A2` | probe `A2`; `test_career.py` loads chunks separately | module tables (`Contracts`, `CareerRecord`, `OfficeUi`, `DebugLog`) |
+| A3 | Included chunks run before the includer's top-level code. | Verified 2026-11-30 | run 20261130-132754, probe `A3` | probe `A3` | top-level imports in `career.lua` and `terminal.lua` |
+| A6 | Scripts can use the Lua 5.1 base library, string, table, math and coroutine. They cannot use io, os, debug, package, require or loadstring. | Unverified | none | `check_globals.py` (`KNOWN_LUA`) | everything |
+| A7 | A scene `<script file="x.lua">` without `MOD/` loads the stock `data/script/x.lua`. | Verified 2026-11-29 | Probe `main.xml` used `terminal.lua` and `demolish.lua`. | `check_globals.py` resolves it | Probe |
+| A8 | `MOD/` in scene XML attributes (`<script file>`, `<screen script>`) resolves to the mod folder. | Verified 2026-11-30 | log.txt shows `career.lua` loading from `MOD/scripts/career.lua`. | `check_globals.py` reports missing paths | every scene |
+| A13 | A `#version 2` level script runs its top-level code twice, once for the server and once for the client context. | Observed 2026-11-30 | `career: loaded` and the include probes each log twice | none | top-level code must be side-effect free (logging is fine) |
+
+## Players, screens and the registry
+
+| ID | Assumption | Status | Evidence | Test | Relied on by |
+| --- | --- | --- | --- | --- | --- |
+| A4 | In server code, player ID 0 (or no ID) means the host, for example `GetPlayerScreen()`, `InputPressed("interact")` and `SetPlayerScreen(s)`. In single player the host's ID is 1. | Verified 2026-11-30 | run 20261130-132754, probes `A4a`/`A4b` | probes `A4a`, `A4b` | `career.lua` solo inbox |
+| A5 | A `#version 2` screen script gets `server`/`client` callbacks and can `ServerCall`. | **False** 2026-11-30 | log.txt: `Error compiling` for `terminal.lua` and the probe. `server` is nil in screen scripts, as in every stock screen script. This was why the dispatch computer did nothing. | `test_career.py` screen mode (no `server`, `client` or `shared`) | `terminal.lua` now uses `draw()` and the registry |
+| A5a | A screen script's version 1 `draw()` runs. | Verified 2026-11-30 | run 20261130-133051 | probe `A5a`; `hq` plan (`terminal: draw`) | `terminal.lua` |
+| A5b | A screen script reads `level.*` keys written by level scripts. | Verified 2026-11-30 | run 20261130-133051 | probe `A5b` | `terminal.lua` reads the published inbox |
+| A5c | Level scripts read `level.*` keys a screen script writes. | Verified 2026-11-30 | run 20261130-133051 | probe `A5c` | terminal requests reach `career.lua` |
+| A9 | `savegame.mod.<key>` persists to `savegame.xml`, filed under the mod's ID (`savegame/mod/<mod id>/<key>`). | Verified 2026-11-29 | Probe counter in `savegame.xml` under `local-demolition-career-probe` | `run_ingame.py` reads it | career record. The local copy (`local-demolition-career`) and the Workshop copy have separate career saves. |
+| A10 | `DebugPrint` output does not reach `log.txt`. | Observed 2026-11-30 | the probe's `Phase 0` lines are missing from log.txt | none | the reason for `debuglog.lua`'s registry channel |
+| A11 | `log.txt` restarts on each launch, is written to disk only when the game quits, and records load and compile errors without the Lua error text. | Observed 2026-11-30 | `Error compiling: .../career.lua` with no message. The log was empty on disk while the game ran. | `run_ingame.py` archives each run's log under `tools/runs/` | runner error report |
+| A12 | `level.*` registry keys are shared by every script in a level, including client code, screens and global mods. | Verified 2026-11-30 | the autorun mod collects lines from career, terminal and probe scripts | `hq` and `assumptions` plans | `debuglog.lua`, autorun collector |
+
+## Unattended test runner
+
+| ID | Assumption | Status | Evidence |
+| --- | --- | --- | --- |
+| M1 | A global mod's script runs in the main menu. | **False** 2026-11-30 | The game sat in `MENU` for 67 s with the autorun mod active and recorded nothing. The script first ran when a level loaded. |
+| M2 | `Command("mods.play", ...)` from a level script starts another mod's level. | **False** 2026-11-30 | run 20261130-131616: no level change in 20 s |
+| M3 | Save keys set just before `Command("game.quit")` reach `savegame.xml`, and the quit is immediate. | Verified 2026-11-30 | every run. A runner-killed game loses that run's save data. |
+| M4 | `steam://rungameid/1167630` starts Teardown with no Steam prompt. | Verified 2026-11-30 | every run |
+| M5 | A local global mod is enabled once in the mod manager, and the setting persists. | Verified 2026-11-30 | log.txt: `Active mod: Demolition Career Autorun` |
+| M7 | `options.intent` in `options.xml` makes the menu start a stock sandbox at launch. | **False** 2026-11-30 | the menu stayed idle; the engine does not load `options.intent` from `options.xml`. The file was restored byte for byte. |
+| M8 | The flashing-lights warning can be skipped without input. | **False** | `data/ui/splash.lua` waits for `InputPressed("any")` after about 5 s. Game files are not modified. |
+| M8b | A Left Shift sent with `keybd_event`, only while `teardown.exe` owns the foreground window, passes the warning. | Verified 2026-11-30 | `SPLASH -> MENU_LOADING` at 8.3 s instead of 18 to 20 s by hand. The guard skipped Explorer, Bambu Studio and the terminal. |
+| M9 | `MOD/` in `StartLevel` called from a global mod's script is the level's mod. | **False**, useful | It is the calling script's mod: the autorun mod's own `assumptions.xml` loads, and the new level belongs to the autorun mod. Engine probes therefore live in the autorun mod and run from any mod's level. |
+
+The runner therefore needs one manual input per run: Play on the mod it names.
+Everything else is automatic: the warning keystroke, scene loads, checks, quit and report.

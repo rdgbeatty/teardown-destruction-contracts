@@ -1,0 +1,94 @@
+Demolition Career
+
+Install on Windows
+
+1. The mod lives in Documents\Teardown\mods\Demolition Career (enter
+   shell:Personal in the File Explorer address bar to open Documents; on this
+   PC, Documents is under OneDrive). Its info.txt and main.xml sit directly
+   inside that folder, alongside marina.xml, scripts and assets. This folder is
+   both the working copy and the installed mod, so edits take effect the next
+   time the mod loads.
+2. The docs and tools folders hold development files. ignore.txt keeps them
+   out of Workshop uploads.
+3. Start Teardown. Open Play, then Mods, then Local Files. Select Demolition
+   Career and press Play. Choose Career Co-op and the one-player option to
+   play solo or the four-player option for the local multiplayer test.
+
+Online lobby with friends
+
+Teardown's online sessions use published Steam Workshop mods. The four-player
+option in the Mod Manager is a local developer test.
+
+1. In Local Files, select the updated Demolition Career and choose Publish.
+   The folder already includes preview.jpg. Choose a visibility that lets
+   your testers access the Workshop item, such as Friends for Steam friends.
+2. Subscribe to the published item. In Play, then Multiplayer, create a
+   private session and invite two or three friends.
+3. Choose Custom, select the published Demolition Career map, choose
+   Career Co-op as the game mode and press Play. Use the same published
+   Workshop build throughout the lobby.
+
+Teardown multiplayer FAQ: https://teardowngame.com/faq.html
+
+Play
+
+In co-op, interact with the dispatch computer to open the inbox. Use the
+arrow keys to choose an email. The host interacts a second time while aiming
+at the computer to launch the whole crew into the selected contract. Guests
+can browse but cannot launch. Walk away from the desk to close the inbox. In
+solo play, operate the computer and select an email. If the monitor does not
+take input in solo play, use Open contract inbox from the pause menu.
+
+Each completed contract unlocks the next email. Emails for sites that are
+still being built can be read but not accepted.
+
+1. Make room at the dock (West Point Marina). Lower the service shed and dock
+   kiosk to the limits shown in the HUD. Clear the timber rack for a bonus.
+2. Last shade of summer (Muratori Beach). Bring the sunshade on the jetty pier
+   down below 0.8 m and open the 1.5 m walkway through the timber screen. The
+   walkway must be clear when you hand in, so move the canopy if it lands there.
+   Keep both yellow jetty rails intact for a bonus.
+
+Any crew member can submit at the green handoff post by the arrival point. The
+group returns to headquarters together. The host can use the red post to
+abandon the job. In solo play, use Abandon job and return to HQ from the pause
+menu.
+
+The crew uses the host's career. The first player to collect the Marina
+painting adds $35 to that career once. Replays increase the career score when
+the crew beats the host's saved best. From job 3, contracts enable every rank
+tool the host has earned and issue one crew-wide stock of ammo for each.
+
+Lobby test
+
+1. Ask a guest to use the computer, then leave and rejoin. The guest can read
+   the briefing and the host can still launch the job.
+2. Verify the crew spawns with the sledge, spray can and extinguisher. Have a
+   guest join mid-job and verify they see the same target status and receive
+   the same starter kit. Verify a player who dies respawns with that kit.
+3. On a career that still has the painting, have two players attempt pickup.
+   Confirm the host gains $35 once. Have two players use the handoff post and
+   verify that the crew returns to HQ with one result.
+4. Rehost with the same profile to check the saved best and cash. Rehost from
+   a guest profile to check that the guest's own career stayed independent.
+
+Build and validation
+
+This build uses the installed Teardown 2.2 scripting API and
+built-in assets. The editable West Point Marina and Muratori Beach map assets
+used by the contracts are included in the local mod folder (Muratori Beach
+under maps/muratoribeach). Keep the folder together when copying it.
+
+The tools folder next to mod is for development and is not part of the mod:
+import_map.py copies an official editable map with namespaced assets,
+career_scene.py builds the career scene from it, and test_career.py runs the
+scripts against a mocked engine (pip install lupa). check_globals.py compiles
+every script with Lua 5.1 and reports reads of undefined globals, broken
+includes and missing script paths. run_ingame.py runs in-game smoke tests
+unattended through the Demolition Career Autorun mod (enable it once in the
+mod manager). docs/ASSUMPTIONS.md lists the engine behaviour these tools rely
+on and which of it has been verified in game.
+
+Lua 5.1 syntax, XML asset references and mocked solo and multiplayer behavior
+were checked with tools/test_career.py. A Windows playthrough is needed to verify in-engine play and
+networked transitions and persistence.

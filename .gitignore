@@ -1,0 +1,13 @@
+# Python and runner output
+__pycache__/
+tools/runs/
+
+# Tuxedo Labs map content. These are copies of the official editable maps that
+# ship with Teardown. They are regenerated from the installed game, never committed:
+#   python3 tools/import_map.py <official map> <namespace>
+#   python3 tools/career_scene.py
+maps/
+assets/
+marina.xml
+beach.xml
+.venv/

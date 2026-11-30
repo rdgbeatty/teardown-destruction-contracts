@@ -1,0 +1,64 @@
+<prefab version="2.0.0">
+	<!-- Job 2 · Last shade of summer. World coordinates on Muratori Beach.
+	     A contractor pier extends south from the bungalow sun deck by the jetty.
+	     Deck top is y 4.2, matching the bungalow dock; water is at y 3.9.
+	     Box triggers are centred in X/Z and extend upward from their position. -->
+	<group name="Last shade of summer">
+		<group name="Contractor pier">
+			<voxbox pos="65.6 4.0 36.6" size="60 2 118" template="wood" color=".55 .42 .30" tags="unbreakable"/>
+			<voxbox pos="65.6 .3 36.6" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="71.3 .3 36.6" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="65.6 .3 42.4" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="71.3 .3 42.4" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="65.6 .3 48.1" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="71.3 .3 48.1" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<location tags="dc_beach_deck" pos="67.8 4.2 40.4"/>
+		</group>
+
+		<group name="Rails">
+			<voxbox name="South rail" pos="65.8 4.2 36.6" size="56 10 2" template="wood" color=".52 .38 .26"/>
+			<voxbox name="West rail" pos="65.6 4.2 36.8" size="2 10 80" template="wood" color=".52 .38 .26"/>
+			<voxbox name="Jetty rail seal A" pos="71.4 4.2 37.0" size="2 10 40" template="wood" color=".93 .78 .24" tags="dc_beach_rail"/>
+			<voxbox name="Jetty rail seal B" pos="71.4 4.2 41.2" size="2 10 40" template="wood" color=".93 .78 .24" tags="dc_beach_rail"/>
+			<voxbox name="North rail" pos="71.4 4.2 45.4" size="2 10 28" template="wood" color=".52 .38 .26"/>
+		</group>
+
+		<group name="Sunshade">
+			<trigger tags="dc_beach_shade_zone" pos="67.825 4.25 40.4" type="box" size="3.85 4.5 4.4"/>
+			<compound>
+				<voxbox pos="66.1 4.2 38.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
+				<voxbox pos="69.2 4.2 38.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
+				<voxbox pos="66.1 4.2 41.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
+				<voxbox pos="69.2 4.2 41.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
+				<voxbox pos="66.0 6.6 38.6" size="36 2 36" template="wood" color=".86 .40 .28"/>
+			</compound>
+		</group>
+
+		<group name="Timber screen and walkway">
+			<voxbox name="Timber screen" pos="65.8 4.2 45.0" size="56 18 2" template="wood" color=".62 .47 .30"/>
+			<trigger tags="dc_beach_lane=1" pos="70.55 4.3 38.3125" type="box" size="1.5 1.9 2.825"/>
+			<trigger tags="dc_beach_lane=2" pos="70.55 4.3 41.1375" type="box" size="1.5 1.9 2.825"/>
+			<trigger tags="dc_beach_lane=3" pos="70.55 4.3 43.9625" type="box" size="1.5 1.9 2.825"/>
+			<trigger tags="dc_beach_lane=4" pos="70.55 4.3 46.7875" type="box" size="1.5 1.9 2.825"/>
+		</group>
+
+		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="66.4 4.2 47.6">
+			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
+			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
+			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
+		</body>
+		<location tags="dc_handoff_marker" pos="66.4 6.3 47.6"/>
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="66.6 4.2 46.3" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="67.5 4.2 46.3" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="68.4 4.2 46.3" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="69.3 4.2 46.3" rot="0 0 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="67.6 4.2 47.6">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>
