@@ -5,3 +5,4 @@ tools/*
 .gitignore
 README.md
 .venv/*
+.claude/*

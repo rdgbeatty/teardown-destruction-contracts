@@ -17,3 +17,6 @@ beach.xml
 /villaglass.xml
 /mallaisle.xml
 /cullbus.xml
+
+# Claude Code agent worktrees
+.claude/
