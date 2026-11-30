@@ -1,5 +1,6 @@
 -- marinaclearance: see docs/MISSION_CATALOG.md.
-Contracts.add("marinaclearance", {
+CareerCatalog = CareerCatalog or {}
+CareerCatalog.marinaclearance = {
 	sceneId = "demolitioncareermarina",
 	file = "MOD/marina.xml",
 	title = "West Point Marina",
@@ -18,4 +19,4 @@ Contracts.add("marinaclearance", {
 			{ kind = "height", name = "Timber rack", zone = "dc_rack_zone", ground = "dc_rack_ground", limit = 0.6 },
 		} },
 	},
-})
+}

@@ -1,11 +1,9 @@
 -- fire: no active fire in the marked inspection boxes.
 --   zones   trigger tag on each non-overlapping inspection box
 
-local taggedTriggers = Objectives.taggedTriggers
-
 local function load(condition)
 	local boxes = {}
-	for _, trigger in ipairs(taggedTriggers(condition.zones)) do
+	for _, trigger in ipairs(Objectives.taggedTriggers(condition.zones)) do
 		local lower, upper = GetTriggerBounds(trigger)
 		boxes[#boxes + 1] = { lower = lower, upper = upper }
 	end
@@ -36,4 +34,9 @@ local function summary(condition)
 	return "Put out all fires: " .. condition.name
 end
 
-Objectives.register("fire", { load = load, evaluate = evaluate, summary = summary })
+ObjectiveKinds = ObjectiveKinds or {}
+ObjectiveKinds.fire = {
+	load = load,
+	evaluate = evaluate,
+	summary = summary,
+}

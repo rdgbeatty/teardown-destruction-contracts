@@ -40,10 +40,13 @@ import tdlua  # noqa: E402
 # usually a missing `local`. Module tables are the shared interfaces between
 # included files (see scripts/contracts.lua). The callbacks are the global
 # functions the engine calls in version-1 scripts and screen scripts.
+# CareerCatalog and ObjectiveKinds are registries that many files add to.
 MODULE_EXPORTS = {"Contracts", "CareerRecord", "OfficeUi", "DebugLog", "Objectives",
+                  "CareerCatalog", "ObjectiveKinds",
                   "Transition", "Supplies", "Crew", "Valuables", "Office", "Job", "Hud",
                   # Engine probes in the Autorun mod (tools/autorun):
-                  "ProbeLog", "IncludeTarget", "NestedOuter", "NestedInner"}
+                  "ProbeLog", "IncludeTarget", "NestedOuter", "NestedInner",
+                  "IncludeOrder", "OrderA", "OrderM1SawA"}
 V1_CALLBACKS = {"init", "tick", "update", "draw", "handleCommand"}
 
 # The Lua 5.1 base library that Teardown scripts can use (assumption A6). io,
@@ -92,7 +95,7 @@ class Reader:
         length = self.integer(self.size_t)
         return self.take(length)[:-1].decode("utf-8", "replace") if length else None
 
-    def function(self, found):
+    def function(self, found, top=True):
         self.string()  # source name
         self.int(), self.int()  # line defined, last line defined
         self.take(4)  # upvalues, params, vararg flag, max stack
@@ -109,7 +112,7 @@ class Reader:
             else:
                 constants.append(None)
         for _ in range(self.int()):
-            self.function(found)
+            self.function(found, top=False)
         lines = [self.int() for _ in range(self.int())]
         for _ in range(self.int()):  # local variable names
             self.string(), self.int(), self.int()
@@ -119,11 +122,11 @@ class Reader:
             opcode = instruction & 0x3F
             if opcode in (GETGLOBAL, SETGLOBAL):
                 name = constants[instruction >> 14]
-                found.append(("set" if opcode == SETGLOBAL else "get", name, lines[pc] if lines else 0))
+                found.append(("set" if opcode == SETGLOBAL else "get", name, lines[pc] if lines else 0, top))
 
 
 def globals_used(lua, path, source):
-    """[(kind, name, line)] for one chunk, compiled by real Lua 5.1."""
+    """[(kind, name, line, top level)] for one chunk, compiled by real Lua 5.1."""
     loaded = lua.globals().loadstring(source.encode("utf-8"), ("@" + path).encode("utf-8"))
     chunk = loaded[0] if isinstance(loaded, tuple) else loaded
     if chunk is None:
@@ -180,14 +183,14 @@ def main():
             continue
         seen_entries.add(entry)
         try:
-            chunks = tdlua.split_chunks(entry)
+            chunks = tdlua.split_chunks_with_depth(entry)
         except tdlua.IncludeError as error:
             problems.append(str(error))
             continue
         # Whether the engine runs a file included twice once or twice is not
         # known, so a script may include each file only once.
         counts = {}
-        for path, _ in chunks:
+        for path, _, _ in chunks:
             counts[path] = counts.get(path, 0) + 1
         for path, count in counts.items():
             if count > 1 and tdlua.is_mod_file(path):
@@ -195,24 +198,37 @@ def main():
                                 f"{os.path.relpath(path, tdlua.ROOT)} {count} times")
         uses = []
         defined = set()
-        for path, source in chunks:
+        for path, source, depth in chunks:
             try:
                 found = globals_used(lua, path, source)
             except SyntaxError as error:
                 problems.append(f"{os.path.relpath(path, tdlua.ROOT)}: {error}")
                 continue
-            uses.append((path, found))
-            defined |= {name for kind, name, _ in found if kind == "set"}
+            uses.append((path, found, depth))
+            defined |= {name for kind, name, _, _ in found if kind == "set"}
             # SetValue("name", ...) animates the global `name` (stock UI idiom).
             defined |= set(re.findall(r'SetValue\(\s*"([A-Za-z_][A-Za-z0-9_]*)"', source))
-        for path, found in uses:
+        for path, found, depth in uses:
             if not tdlua.is_mod_file(path):
                 continue
             rel = os.path.relpath(path, tdlua.ROOT)
             allowed = set()
             for match in re.finditer(r"check_globals:\s*allow\s+([A-Za-z0-9_ ]+)", tdlua.read(path)):
                 allowed |= set(match.group(1).split())
-            for kind, name, line in found:
+            # A16: a nested include may run before its includer's earlier
+            # siblings, so at its top level it may only read the engine API, the
+            # Lua library and globals it sets itself (a registry it adds to).
+            own = {name for kind, name, _, top in found if kind == "set"}
+            if depth >= 2:
+                for kind, name, line, top in found:
+                    key = (rel, "order", name, line)
+                    if (kind == "get" and top and name not in known | own | allowed
+                            and key not in checked):
+                        checked.add(key)
+                        problems.append(f"{rel}:{line}: reads '{name}' at the top level of a nested include"
+                                        f" (as part of {os.path.relpath(entry, tdlua.ROOT)}); nested includes"
+                                        " may run before their includer's siblings (A16). Read it inside a function.")
+            for kind, name, line, _ in found:
                 key = (rel, kind, name, line)
                 if key in checked:
                     continue

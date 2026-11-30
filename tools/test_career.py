@@ -62,7 +62,7 @@ def test_catalog():
 		local missing = {}
 		for _, id in ipairs(_T.contractOrder) do
 			local c = _T.contracts[id]
-			if not c or c.id ~= id then missing[#missing + 1] = id end
+			if not c or not c.title then missing[#missing + 1] = id end
 		end
 		return table.concat(missing, ",")
 	""")
@@ -79,6 +79,8 @@ def test_catalog():
 		return table.concat(unknown, ",")
 	""")
     check(unknown == "", "every condition of a playable contract has a registered kind (%s)" % unknown)
+    problems = engine.lua.execute("return table.concat(Objectives.validate(), '; ')")
+    check(problems == "", "every registered kind has load, evaluate and summary (%s)" % problems)
 
 
 def test_solo_loop():

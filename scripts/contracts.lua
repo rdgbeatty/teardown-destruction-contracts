@@ -6,9 +6,14 @@
 -- locals at the top. Register new exported tables in MODULE_EXPORTS in
 -- tools/check_globals.py.
 --
--- Mission data lives in scripts/missions/<id>.lua, one file per contract, and
--- is pulled in by scripts/missions.lua. Each file calls Contracts.add. Include
--- this file before missions.lua.
+-- Mission data lives in scripts/missions/<id>.lua, one file per contract,
+-- pulled in by scripts/missions.lua. Each mission file adds its entry to the
+-- CareerCatalog registry global. A nested include may run before its
+-- includer's earlier siblings (A16), so a mission file must not read
+-- any other module at its top level. The registry is created by whichever file
+-- runs first:
+--     CareerCatalog = CareerCatalog or {}
+--     CareerCatalog.<id> = { ... }
 
 local officeSceneId = "demolitioncareerhq"
 local officeFile = "MOD/main.xml"
@@ -38,14 +43,8 @@ local contractOrder = {
 --   required, bonus      point budget of a catalog stub that has no awards yet
 -- Each condition has a kind registered in scripts/objectives.lua (one file per
 -- kind under scripts/conditions/) and the fields that kind documents.
-local contracts = {}
-
--- Registration runs at the top level of a mission file. A13 runs top-level
--- code twice, so adding the same ID again replaces the entry.
-local function addContract(id, contract)
-	contract.id = id
-	contracts[id] = contract
-end
+local contracts = CareerCatalog or {}
+CareerCatalog = contracts
 
 local function contractIndex(id)
 	for index, candidate in ipairs(contractOrder) do
@@ -92,7 +91,6 @@ Contracts = {
 	starterKit = starterKit,
 	order = contractOrder,
 	catalog = contracts,
-	add = addContract,
 	index = contractIndex,
 	previous = previousContract,
 	playable = contractPlayable,

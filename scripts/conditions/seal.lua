@@ -6,8 +6,6 @@
 -- A seal is intact while its shape is valid, keeps 95% of its voxels, and stays
 -- within 0.25 m and 10 degrees of its starting pose.
 
-local quatAngle = Objectives.quatAngle
-
 local sealVoxelShare = 0.95
 local sealMaxOffset = 0.25
 local sealMaxAngle = 10
@@ -32,7 +30,7 @@ local function sealIntact(seal)
 	end
 	local transform = GetShapeWorldTransform(seal.shape)
 	return VecLength(VecSub(transform.pos, seal.transform.pos)) <= sealMaxOffset
-		and quatAngle(transform.rot, seal.transform.rot) <= sealMaxAngle
+		and Objectives.quatAngle(transform.rot, seal.transform.rot) <= sealMaxAngle
 end
 
 local function evaluate(condition, target)
@@ -56,4 +54,10 @@ local function summary(condition)
 	return string.format("Keep all %d %s intact", condition.count, condition.name)
 end
 
-Objectives.register("seal", { load = load, evaluate = evaluate, summary = summary, permanentLoss = true })
+ObjectiveKinds = ObjectiveKinds or {}
+ObjectiveKinds.seal = {
+	load = load,
+	evaluate = evaluate,
+	summary = summary,
+	permanentLoss = true,
+}

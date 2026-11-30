@@ -1,6 +1,7 @@
 -- marinaboatdoor: see docs/MISSION_CATALOG.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
-Contracts.add("marinaboatdoor", { title = "West Point Marina", sender = "Marina Operations", subject = "A boat needs daylight",
+CareerCatalog = CareerCatalog or {}
+CareerCatalog.marinaboatdoor = { title = "West Point Marina", sender = "Marina Operations", subject = "A boat needs daylight",
 	message = "Open the boathouse water door, lower the old cradle, and float our boat out to the berth. Its varnished trim is the owner's pride.",
-	required = 6, bonus = 2, earnedTools = true })
+	required = 6, bonus = 2, earnedTools = true }

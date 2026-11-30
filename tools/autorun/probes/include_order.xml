@@ -1,0 +1,13 @@
+<scene version="2.0.0">
+	<!-- A16: where a nested include runs relative to its includer's earlier sibling
+	     includes. Two scripts, each its own Lua state: order_plain.lua includes
+	     order/a.lua then order/manifest.lua (which includes m1.lua); order_stock.lua
+	     includes the stock game.lua (itself a nested include) first, as career.lua does.
+	     Each logs the full execution order, then PASS/FAIL for the assumption.
+	     expect: A16 A16b -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<script file="MOD/scripts/assume/order_plain.lua"/>
+	<script file="MOD/scripts/assume/order_stock.lua"/>
+</scene>

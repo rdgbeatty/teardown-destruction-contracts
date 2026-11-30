@@ -3,11 +3,8 @@
 --   width, headroom   metres, for the briefing (the cells carry the geometry)
 -- Each cell must pass the stock demolition filter, IsTriggerEmpty(cell, true).
 
-local triggerCenter = Objectives.triggerCenter
-local taggedTriggers = Objectives.taggedTriggers
-
 local function load(condition)
-	local cells = taggedTriggers(condition.cells)
+	local cells = Objectives.taggedTriggers(condition.cells)
 	if #cells == 0 then
 		return nil, "Missing the lane gauge for " .. condition.name .. "."
 	end
@@ -26,7 +23,7 @@ local function evaluate(condition, target)
 	local clear = blocked == 0
 	local text = clear and "Open" or string.format("%d of %d sections blocked", blocked, #target.cells)
 	local cell = firstBlocked or target.cells[math.ceil(#target.cells / 2)]
-	local marker = { pos = triggerCenter(cell), text = clear and condition.name or (condition.name .. " blocked"), pass = clear }
+	local marker = { pos = Objectives.triggerCenter(cell), text = clear and condition.name or (condition.name .. " blocked"), pass = clear }
 	return clear, text, { marker }
 end
 
@@ -34,4 +31,9 @@ local function summary(condition)
 	return string.format("Open %s %.1f × %.1f m", condition.name, condition.width, condition.headroom)
 end
 
-Objectives.register("lane", { load = load, evaluate = evaluate, summary = summary })
+ObjectiveKinds = ObjectiveKinds or {}
+ObjectiveKinds.lane = {
+	load = load,
+	evaluate = evaluate,
+	summary = summary,
+}

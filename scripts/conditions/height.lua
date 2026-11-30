@@ -51,4 +51,9 @@ local function summary(condition)
 	return string.format("Lower %s to %.1f m", condition.name, condition.limit)
 end
 
-Objectives.register("height", { load = load, evaluate = evaluate, summary = summary })
+ObjectiveKinds = ObjectiveKinds or {}
+ObjectiveKinds.height = {
+	load = load,
+	evaluate = evaluate,
+	summary = summary,
+}

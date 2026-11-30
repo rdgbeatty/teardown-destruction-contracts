@@ -1,5 +1,6 @@
 -- beachshade: see docs/MISSION_CATALOG.md.
-Contracts.add("beachshade", {
+CareerCatalog = CareerCatalog or {}
+CareerCatalog.beachshade = {
 	sceneId = "demolitioncareerbeachshade",
 	file = "MOD/beach.xml",
 	title = "Muratori Beach",
@@ -16,4 +17,4 @@ Contracts.add("beachshade", {
 			{ kind = "seal", name = "Rail seals", seals = "dc_beach_rail", count = 2, keep = 2 },
 		} },
 	},
-})
+}

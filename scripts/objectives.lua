@@ -1,10 +1,16 @@
 -- Objective registry and contract inspection.
 --
--- Each condition kind lives in its own file under scripts/conditions/ and
--- registers itself here, so adding a kind means adding a file and one include
--- line in scripts/conditions.lua. This core never names a kind.
+-- Each condition kind lives in its own file under scripts/conditions/, so
+-- adding a kind means adding a file and one include line in
+-- scripts/conditions.lua. This core never names a kind.
 --
---   Objectives.register(kind, {
+-- Kind files are nested includes, which may run before this file (A16). So a
+-- kind file adds itself to the ObjectiveKinds registry global, created by
+-- whichever file runs first, and reads Objectives.* helpers only inside its
+-- functions, never at its top level:
+--
+--   ObjectiveKinds = ObjectiveKinds or {}
+--   ObjectiveKinds.<kind> = {
 --     load = function(condition) -> target | nil, error message
 --       Runs at job start, before players act. Find the tagged scene entities,
 --       record baselines, and validate the authored data. Return nil and a
@@ -15,17 +21,26 @@
 --     tick = function(condition, target, dt)   optional, runs every server tick
 --     permanentLoss = true   optional: a failed required condition of this kind
 --       cannot recover (a lost seal or destroyed cargo), so the HUD offers a retry
---   })
+--   }
 --
 -- Kinds are also loaded in the terminal screen script for their summaries, so
 -- a kind file must not touch server, client or shared at its top level.
 
-local kinds = {}
+local kinds = ObjectiveKinds or {}
+ObjectiveKinds = kinds
 
-local function register(kind, definition)
-	assert(type(definition.load) == "function" and type(definition.evaluate) == "function"
-		and type(definition.summary) == "function", "objective kind " .. kind .. " needs load, evaluate and summary")
-	kinds[kind] = definition
+-- Problems with the registered kinds, for the offline tests.
+local function validate()
+	local problems = {}
+	for kind, definition in pairs(kinds) do
+		for _, field in ipairs({ "load", "evaluate", "summary" }) do
+			if type(definition[field]) ~= "function" then
+				problems[#problems + 1] = kind .. " has no " .. field .. " function"
+			end
+		end
+	end
+	table.sort(problems)
+	return problems
 end
 
 local function summary(condition)
@@ -123,7 +138,7 @@ end
 
 -- Public interface.
 Objectives = {
-	register = register,
+	validate = validate,
 	kind = function(kind) return kinds[kind] end,
 	summary = summary,
 	load = loadTargets,
