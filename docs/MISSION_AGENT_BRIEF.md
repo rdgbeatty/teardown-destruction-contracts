@@ -66,8 +66,10 @@ example.
   `scripts/condition-files.lua`. Lines for `footprint` and `deliver` already
   exist; another new kind file needs its include line added by you (that is the
   one shared-file edit you may make, one line, at the end of the list).
-- **Job layer:** `<id>-site.xml` at the mod root, a `<prefab>` in world
-  coordinates of the official map, holding everything the contract adds:
+- **Job layer:** `<id>-site.xml` at the mod root, a `<prefab>` in the official
+  map's authored coordinates (`maptools.py --layer-frame`; they differ from
+  world coordinates where `<scene>` is rotated, A55), holding everything the
+  contract adds:
   targets, trigger zones, ground locations, lane cells, seals, supply cabinets,
   the `dc_handoff` post and `dc_handoff_marker` location, and the co-op group
   (`layer="careercoop"`: four `dc_spawn` locations, the `dc_abort` post and,
@@ -80,9 +82,10 @@ example.
   into your worktree's git-ignored `maps/` the first time; 30 to 65 MB).
 - **Finding a site:** the official map is
   `/mnt/c/Program Files (x86)/Steam/steamapps/common/Teardown/mods/<map>/main.xml`
-  (read-only). Search it for the catalog's landmark name, read the
-  surrounding group transforms (positions nest: a child's `pos` is relative to
-  its parent group, rotations included) and find a flat floor and its height.
+  (read-only). Query it with `tools/maptools.py` (`find`, `tree`, `box`,
+  `plan`, `vox`; see `tools/MAPTOOLS.md`) instead of reading the XML or writing
+  your own parser: search for the catalog's landmark name and find a flat
+  floor and its height.
   Place new geometry on surfaces you have located in the XML; you cannot see
   the game, so prefer simple, robust placement: an open area near the
   landmark, flat floors, a clear walking route from the arrival spawn to the
@@ -90,7 +93,7 @@ example.
   any cabinet on retained ground, reachable on foot after a bad collapse.
   Author new destructible structures with `voxbox` (`template="wood"`,
   `"glass"`, `"metal"` ...) as the beach job does, unless the map's own
-  geometry at the landmark is separable and clearly suitable. Record the world
+  geometry at the landmark is separable and clearly suitable. Record the
   coordinates you derived, and how, in comments in the job layer.
 - **Size the work generously.** The user played jobs 1 and 2: fun, working,
   but short. Aim at the top of the catalog's time band (jobs 2 to 6: 4 to 8

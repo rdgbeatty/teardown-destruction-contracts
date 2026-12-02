@@ -83,6 +83,7 @@ All tools run from WSL in the mod folder and need `lupa`:
 | `tools/tdlua.py` | Engine loading rules shared by all tools (install path, include resolution, chunk splitting) |
 | `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` (`tools/mock_engine.py`) models only verified behaviour; layers are parsed by `tools/layer_parser.py`; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
 | `tools/test_career.py` | Core career tests and scene-spec checks (`tools/core_tests/`), then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
+| `tools/maptools.py` | Compact read-only map queries: `find`, `tree`, `box`, `plan`, `vox` (`tools/MAPTOOLS.md`) |
 | `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads globals from the bytecode: undefined or accidental globals, broken includes, duplicate includes, missing scene script paths. `--mod tools/autorun` checks the autorun mod |
 | `tools/test_autorun.py` | Offline test of the autorun state machine |
 | `tools/import_map.py` | Copies an official map into `maps/<namespace>/` with namespaced `MOD/` paths. Editor metadata (`name="instance=..."`) is ignored |
