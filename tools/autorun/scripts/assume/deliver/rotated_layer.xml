@@ -1,0 +1,7 @@
+<prefab version="2.0.0">
+	<!-- Instanced under the rotated <scene> of probes/mallaisle_rootrot.xml (A55). -->
+	<group name="Probe layer">
+		<location tags="probe_layered" pos="3 1 5"/>
+		<trigger tags="probe_layered_box" pos="3 1 5" type="box" size="2 1 4"/>
+	</group>
+</prefab>
