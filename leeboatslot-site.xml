@@ -1,0 +1,256 @@
+<prefab version="2.0.0">
+	<!-- Job 3 · Gone fishing. World coordinates on Lee Chemicals.
+
+	     The stock "fishing house" (fishing area group, world origin -73.1 1.1 61.8,
+	     yaw -102) is removed by tools/scenes/leeboatslot.py and rebuilt here
+	     axis-aligned on the same spot: x -80.0 to -66.8, z 60.0 to 68.0.
+	     World transforms come from the map's nested groups: the root "scene" group
+	     is at 21.0 -35.3 -32.7 with yaw -90, and "Main" and "fishing area" nest
+	     inside it. The old house floor was at y 2.3.
+	     Terrain is the ground.lua heightmap (assets/ground2.png, scale 255, origin
+	     121.1 -2.9 -108.0, yaw -90): it rises from about -0.3 under the south edge to
+	     2.1 to 2.3 on the land north and west. Water is at y 0.4.
+	     So the floor deck is at y 2.2 to 2.4 (top above every terrain voxel under
+	     it), the lane gauges start at 2.5 and the land north of the deck, where the
+	     crew arrives, is flat at y 2.1.
+
+	     The boat doors face the water (south, toward the stock jetties below the
+	     apron). Red bay is west, Blue bay east. Box triggers are centred in X/Z and
+	     extend upward from their position. -->
+	<group name="Gone fishing">
+		<group name="Deck and stilts">
+			<!-- Unbreakable floor: the house, a 2 m apron on the water side, a 2 m walkway on the west
+			     side and a 2 m strip on the north side, then a step down to the land (y 2.1). -->
+			<voxbox pos="-82 2.2 58" size="76 2 120" template="wood" color=".45 .36 .26" tags="unbreakable"/>
+			<voxbox pos="-74.4 2.2 58" size="76 2 120" template="wood" color=".45 .36 .26" tags="unbreakable"/>
+			<voxbox pos="-82 2.1 70" size="76 2 6" template="wood" color=".45 .36 .26" tags="unbreakable"/>
+			<voxbox pos="-74.4 2.1 70" size="76 2 6" template="wood" color=".45 .36 .26" tags="unbreakable"/>
+			<voxbox pos="-82 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="-79 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="-76 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="-73 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="-70 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+			<voxbox pos="-67.1 -0.6 58" size="3 28 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
+		</group>
+		<group name="Fishing house shell">
+			<voxbox name="West wall" pos="-80 2.4 60" size="3 30 80" template="wood" color=".52 .40 .28"/>
+			<voxbox name="East wall" pos="-67.1 2.4 60" size="3 30 80" template="wood" color=".52 .40 .28"/>
+			<voxbox name="North wall" pos="-79.7 2.4 67.7" size="57 30 3" template="wood" color=".52 .40 .28"/>
+			<voxbox name="North wall" pos="-72.8 2.4 67.7" size="57 30 3" template="wood" color=".52 .40 .28"/>
+			<voxbox name="North door head" pos="-74 4.6 67.7" size="12 8 3" template="wood" color=".52 .40 .28"/>
+			<voxbox name="Central pier" pos="-73.9 2.4 60" size="10 30 3" template="wood" color=".52 .40 .28"/>
+			<voxbox name="Bay partition" pos="-73.6 2.4 60.3" size="4 30 30" template="wood" color=".52 .40 .28"/>
+			<!-- Slatted roof: 0.1 m gaps let light into the bays. -->
+			<voxbox pos="-80.5 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-79.3 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-78.1 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-76.9 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-75.7 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-74.5 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-73.3 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-72.1 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-70.9 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-69.7 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-68.5 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+			<voxbox pos="-67.3 5.4 59.7" size="11 1 86" template="wood" color=".30 .22 .16"/>
+		</group>
+		<group name="Red bay">
+			<!-- South wall: window, post, striped boat doors in a 2.2 x 2.2 m opening, post, window. -->
+			<group name="Red bay west window frame">
+				<voxbox pos="-79.7 2.4 60" size="14 9 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-79.7 4.1 60" size="14 13 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-79.7 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-78.6 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-79.5 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-78.6 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-79.5 4.1 59.9" size="10 2 1" template="wood" color=".86 .84 .78"/>
+				<voxbox name="Red bay west window frame seal" pos="-79.6 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_red_frame"/>
+			</group>
+			<group name="Red bay east window frame">
+				<voxbox pos="-75.3 2.4 60" size="14 9 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-75.3 4.1 60" size="14 13 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-75.3 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-74.2 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-75.1 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-74.2 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-75.1 4.1 59.9" size="10 2 1" template="wood" color=".86 .84 .78"/>
+				<voxbox name="Red bay east window frame seal" pos="-75.2 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_red_frame"/>
+			</group>
+			<voxbox name="Red bay west post" pos="-78.3 2.4 60" size="4 22 4" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Red bay east post" pos="-75.7 2.4 60" size="4 22 4" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Red bay lintel" pos="-78.3 4.6 60" size="30 4 4" template="wood" color=".36 .27 .20"/>
+			<voxbox pos="-78.3 5 60" size="30 4 3" template="wood" color=".52 .40 .28"/>
+			<group name="Red bay boat doors">
+				<voxbox pos="-77.9 2.4 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 2.6 60" size="22 2 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-77.9 2.8 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 3 60" size="22 2 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-77.9 3.2 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 3.4 60" size="22 2 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-77.9 3.6 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 3.8 60" size="22 2 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-77.9 4 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 4.2 60" size="22 2 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-77.9 4.4 60" size="22 2 1" template="wood" color=".74 .17 .13"/>
+				<voxbox pos="-77.9 2.6 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-77.9 3.4 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-77.9 4.2 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-77.9 2.4 60.2" size="22 22 1" template="wood" color=".52 .40 .28"/>
+			</group>
+			<group name="Red bay steel straps">
+				<!-- Torch fittings: three straps across the doors, held by anchor plates on the posts. -->
+				<voxbox pos="-78.3 2.6 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-75.7 2.6 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-77.9 2.7 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-78.3 3.3 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-75.7 3.3 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-77.9 3.4 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-78.3 4 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-75.7 4 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-77.9 4.1 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+			</group>
+			<!-- Interior approach, 3 m behind the doors. -->
+			<group name="Red bay net screen">
+				<voxbox pos="-79.7 2.4 61.2" size="47 30 2" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-74.2 2.4 61.2" size="6 30 2" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-75 4.4 61.2" size="8 10 2" template="wood" color=".52 .40 .28"/>
+			</group>
+			<group name="Red bay winch frame">
+				<!-- The steel winch bar runs through notches in the heavy posts: torch it at the posts,
+				     or break the posts above and below the notch to free it. -->
+				<voxbox pos="-78.2 2.4 62.2" size="4 9 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-78.2 3.4 62.2" size="4 10 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-75.8 2.4 62.2" size="4 9 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-75.8 3.4 62.2" size="4 10 4" template="wood" color=".36 .27 .20"/>
+				<voxbox name="Red bay winch bar" pos="-78.2 3.3 62.3" size="28 1 2" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-78.2 4.4 62.2" size="28 4 4" template="wood" color=".36 .27 .20"/>
+			</group>
+			<voxbox name="Red bay cradle sleeper" pos="-77.6 2.4 62.7" size="4 3 6" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Red bay cradle sleeper" pos="-76.4 2.4 62.7" size="4 3 6" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Red bay loft joist" pos="-79.7 4.2 62.9" size="61 4 4" template="wood" color=".36 .27 .20"/>
+			<body name="Fish crate" dynamic="true">
+				<voxbox pos="-77.4 2.4 60.5" size="6 4 4" template="wood" color=".58 .46 .30"/>
+			</body>
+			<body name="Fish crate" dynamic="true">
+				<voxbox pos="-76.8 2.4 61.6" size="6 4 4" template="wood" color=".58 .46 .30"/>
+			</body>
+			<!-- Lane gauge: 2 m wide, 0.1 to 2.0 m above the floor, from the strap plane
+			     (0.1 m outside the wall) to 3 m behind the wall's inner face. -->
+			<trigger tags="dc_lee_red_lane=1" pos="-76.8 2.5 60.1" type="box" size="2 1.9 0.4"/>
+			<trigger tags="dc_lee_red_lane=2" pos="-76.8 2.5 60.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_red_lane=3" pos="-76.8 2.5 61.05" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_red_lane=4" pos="-76.8 2.5 61.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_red_lane=5" pos="-76.8 2.5 62.05" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_red_lane=6" pos="-76.8 2.5 62.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_red_lane=7" pos="-76.8 2.5 63.05" type="box" size="2 1.9 0.5"/>
+		</group>
+		<group name="Blue bay">
+			<!-- South wall: window, post, striped boat doors in a 2.2 x 2.2 m opening, post, window. -->
+			<group name="Blue bay west window frame">
+				<voxbox pos="-72.9 2.4 60" size="14 9 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-72.9 4.1 60" size="14 13 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-72.9 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-71.8 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-72.7 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-71.8 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-72.7 4.1 59.9" size="10 2 1" template="wood" color=".86 .84 .78"/>
+				<voxbox name="Blue bay west window frame seal" pos="-72.8 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_blue_frame"/>
+			</group>
+			<group name="Blue bay east window frame">
+				<voxbox pos="-68.5 2.4 60" size="14 9 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-68.5 4.1 60" size="14 13 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-68.5 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-67.4 3.3 60" size="3 8 3" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-68.3 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-67.4 3.3 59.9" size="1 8 1" template="wood" color=".86 .84 .78"/>
+				<voxbox pos="-68.3 4.1 59.9" size="10 2 1" template="wood" color=".86 .84 .78"/>
+				<voxbox name="Blue bay east window frame seal" pos="-68.4 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_blue_frame"/>
+			</group>
+			<voxbox name="Blue bay west post" pos="-71.5 2.4 60" size="4 22 4" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Blue bay east post" pos="-68.9 2.4 60" size="4 22 4" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Blue bay lintel" pos="-71.5 4.6 60" size="30 4 4" template="wood" color=".36 .27 .20"/>
+			<voxbox pos="-71.5 5 60" size="30 4 3" template="wood" color=".52 .40 .28"/>
+			<group name="Blue bay boat doors">
+				<voxbox pos="-71.1 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-70.9 2.4 60" size="2 22 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-70.7 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-70.5 2.4 60" size="2 22 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-70.3 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-70.1 2.4 60" size="2 22 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-69.9 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-69.7 2.4 60" size="2 22 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-69.5 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-69.3 2.4 60" size="2 22 1" template="wood" color=".90 .88 .82"/>
+				<voxbox pos="-69.1 2.4 60" size="2 22 1" template="wood" color=".17 .33 .66"/>
+				<voxbox pos="-71.1 2.6 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-71.1 3.4 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-71.1 4.2 60.1" size="22 2 1" template="wood" color=".30 .22 .16"/>
+				<voxbox pos="-71.1 2.4 60.2" size="22 22 1" template="wood" color=".52 .40 .28"/>
+			</group>
+			<group name="Blue bay steel straps">
+				<!-- Torch fittings: three straps across the doors, held by anchor plates on the posts. -->
+				<voxbox pos="-71.5 2.6 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-68.9 2.6 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.1 2.7 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.5 3.3 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-68.9 3.3 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.1 3.4 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.5 4 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-68.9 4 59.9" size="4 3 1" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.1 4.1 59.9" size="22 1 1" template="metal" color=".24 .25 .27"/>
+			</group>
+			<!-- Interior approach, 3 m behind the doors. -->
+			<group name="Blue bay net screen">
+				<voxbox pos="-73.2 2.4 61.2" size="48 30 2" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-67.6 2.4 61.2" size="5 30 2" template="wood" color=".52 .40 .28"/>
+				<voxbox pos="-68.4 4.4 61.2" size="8 10 2" template="wood" color=".52 .40 .28"/>
+			</group>
+			<group name="Blue bay winch frame">
+				<!-- The steel winch bar runs through notches in the heavy posts: torch it at the posts,
+				     or break the posts above and below the notch to free it. -->
+				<voxbox pos="-71.4 2.4 62.2" size="4 9 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-71.4 3.4 62.2" size="4 10 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-69 2.4 62.2" size="4 9 4" template="wood" color=".36 .27 .20"/>
+				<voxbox pos="-69 3.4 62.2" size="4 10 4" template="wood" color=".36 .27 .20"/>
+				<voxbox name="Blue bay winch bar" pos="-71.4 3.3 62.3" size="28 1 2" template="metal" color=".24 .25 .27"/>
+				<voxbox pos="-71.4 4.4 62.2" size="28 4 4" template="wood" color=".36 .27 .20"/>
+			</group>
+			<voxbox name="Blue bay cradle sleeper" pos="-70.8 2.4 62.7" size="4 3 6" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Blue bay cradle sleeper" pos="-69.6 2.4 62.7" size="4 3 6" template="wood" color=".36 .27 .20"/>
+			<voxbox name="Blue bay loft joist" pos="-73.2 4.2 62.9" size="61 4 4" template="wood" color=".36 .27 .20"/>
+			<body name="Fish crate" dynamic="true">
+				<voxbox pos="-70.6 2.4 60.5" size="6 4 4" template="wood" color=".58 .46 .30"/>
+			</body>
+			<body name="Fish crate" dynamic="true">
+				<voxbox pos="-70 2.4 61.6" size="6 4 4" template="wood" color=".58 .46 .30"/>
+			</body>
+			<!-- Lane gauge: 2 m wide, 0.1 to 2.0 m above the floor, from the strap plane
+			     (0.1 m outside the wall) to 3 m behind the wall's inner face. -->
+			<trigger tags="dc_lee_blue_lane=1" pos="-70 2.5 60.1" type="box" size="2 1.9 0.4"/>
+			<trigger tags="dc_lee_blue_lane=2" pos="-70 2.5 60.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_blue_lane=3" pos="-70 2.5 61.05" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_blue_lane=4" pos="-70 2.5 61.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_blue_lane=5" pos="-70 2.5 62.05" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_blue_lane=6" pos="-70 2.5 62.55" type="box" size="2 1.9 0.5"/>
+			<trigger tags="dc_lee_blue_lane=7" pos="-70 2.5 63.05" type="box" size="2 1.9 0.5"/>
+		</group>
+		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="-80.6 2.1 72.2">
+			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
+			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
+			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
+		</body>
+		<location tags="dc_handoff_marker" pos="-80.6 4.2 72.2"/>
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="-78.5 2.1 72.5" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="-77.5 2.1 72.5" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="-76.5 2.1 72.5" rot="0 0 0"/>
+			<location tags="dc_spawn" pos="-75.5 2.1 72.5" rot="0 0 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="-81.8 2.1 72.2">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>
