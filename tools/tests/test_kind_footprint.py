@@ -57,9 +57,11 @@ def write_layer(folder, conditions, drop=0):
         tag, lines = footprint_grid.grid(condition, entries)
         if index == 0 and drop:
             lines = lines[drop:]
-        blocks.append(footprint_grid.block(condition, tag, lines, "\t", "\n"))
+        blocks.append(footprint_grid.block(condition, tag, lines, "\t\t", "\n"))
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(SYNTHETIC.replace("</prefab>", "\n".join(blocks) + "\n</prefab>"))
+        # Inside the root group, as tools/footprint_grid.py writes it (A17).
+        head, tail = SYNTHETIC.rsplit("\t</group>", 1)
+        handle.write(head + "\n".join(blocks) + "\n\t</group>" + tail)
     return path
 
 

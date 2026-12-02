@@ -335,6 +335,21 @@ def test_scene_specs():
             check(False, "%s: %s" % (name, error))
 
 
+def test_job_layers():
+    print("Job layers")
+    import xml.etree.ElementTree as ET
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for name in sorted(os.listdir(root)):
+        if not name.endswith(".xml"):
+            continue
+        tree = ET.parse(os.path.join(root, name)).getroot()
+        if tree.tag != "prefab":
+            continue
+        check(len(list(tree)) == 1, "%s has one root element (A17: an instance loads only the first)" % name)
+        lost = [e.get("tags") for c in tree.iter("compound") for e in c.iter() if e is not c and e.get("tags")]
+        check(not lost, "%s tags nothing inside a <compound> (A61: those tags are not findable) %s" % (name, lost or ""))
+
+
 def run_discovered(filters):
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests")
     for path in sorted(glob.glob(os.path.join(folder, "test_*.py"))):
@@ -358,6 +373,7 @@ if __name__ == "__main__":
     test_seal_loss()
     test_debug_lines()
     test_scene_specs()
+    test_job_layers()
     run_discovered(sys.argv[1:])
     print("\n%d failure(s)" % len(failures))
     sys.exit(1 if failures else 0)

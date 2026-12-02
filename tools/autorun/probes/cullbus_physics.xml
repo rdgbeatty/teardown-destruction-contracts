@@ -18,18 +18,20 @@
 	<voxbox pos="-1.2 0 -3.2" size="4 4 4" material="metal" tags="cullprobe_metal"/>
 
 	<!-- A61: the cullbus stop flag (same sizes and materials as cullbus-site.xml). -->
-	<compound>
-		<voxbox name="Flag pole" pos="1.0 0 -3.0" size="2 24 2" material="wood"/>
-		<voxbox name="Stop flag seal" pos="1.2 1.7 -3.0" size="5 6 2" material="metal" tags="cullprobe_plate"/>
-	</compound>
+	<!-- Plain voxboxes, as in cullbus-site.xml (a compound drops child tags, A61 run 20261202-081131). -->
+	<voxbox name="Flag pole" pos="1.0 0 -3.0" size="2 24 2" material="wood"/>
+	<voxbox name="Stop flag seal" pos="1.2 1.7 -3.0" size="5 6 2" material="metal" tags="cullprobe_plate"/>
 
 	<!-- A62: a small shelter: two 0.2 m steel posts, a timber wall between them, a timber roof slab. -->
 	<compound>
 		<voxbox name="Post A" pos="3.0 0 -3.0" size="2 20 2" material="metal"/>
 		<voxbox name="Post B" pos="4.8 0 -3.0" size="2 20 2" material="metal"/>
 		<voxbox name="Wall" pos="3.2 0 -2.95" size="16 20 1" material="wood"/>
-		<voxbox name="Roof" pos="2.9 2.0 -3.2" size="22 1 6" material="wood" tags="cullprobe_roof"/>
+		<voxbox name="Roof" pos="2.9 2.0 -3.2" size="22 1 6" material="wood"/>
 	</compound>
+	<!-- A compound's children cannot be found by tag (A61), so the roof is measured as
+	     the highest point in this box (plain IsTriggerEmpty, the A43 control). -->
+	<trigger tags="cullprobe_roofzone" pos="3.95 1.2 -2.9" type="box" size="3.0 1.6 1.4"/>
 
 	<script file="MOD/scripts/assume/cullbus/physics.lua"/>
 </scene>

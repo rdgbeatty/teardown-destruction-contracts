@@ -170,18 +170,27 @@ def render(contract_id, layer):
         raise GridError("%s has no footprint conditions" % contract_id)
     entries = tagged(path)
     text = old
-    for condition in conditions:
-        tag, lines = grid(condition, entries)
+    grids = [(condition,) + tuple(grid(condition, entries)) for condition in conditions]
+    # Remove every existing block first, then insert them all, so a block is
+    # never inserted into another block that is about to be removed.
+    for condition, tag, lines in grids:
         pattern = re.compile(r"([ \t]*)<!-- footprint grid %s: .*?<!-- end footprint grid %s -->"
                              % (re.escape(tag), re.escape(tag)), re.S)
         found = pattern.search(text)
         if found:
-            text = text[:found.start()] + block(condition, tag, lines, found.group(1), newline) + text[found.end():]
-        else:
-            closing = text.rfind("</prefab>")
-            if closing < 0:
-                raise GridError("%s: no </prefab> to insert the grid before" % layer)
-            text = text[:closing] + block(condition, tag, lines, "\t", newline) + newline + text[closing:]
+            end = found.end()
+            if text.startswith(newline, end):
+                end += len(newline)
+            text = text[:found.start()] + text[end:]
+    for condition, tag, lines in grids:
+        # An instance prefab loads only its first top-level element (A17), so
+        # the grid goes inside the root group, before its closing tag.
+        prefab_end = text.rfind("</prefab>")
+        closing = text.rfind(newline + "\t</group>", 0, prefab_end)
+        if prefab_end < 0 or closing < 0:
+            raise GridError("%s: no root </group> to insert the grid into" % layer)
+        closing += len(newline)
+        text = text[:closing] + block(condition, tag, lines, "\t\t", newline) + newline + text[closing:]
     return text, old
 
 

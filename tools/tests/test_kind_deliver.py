@@ -57,16 +57,18 @@ function GetShapeBody(h) return E.shapeBody[h] or 0 end
 """
 
 LAYER = """<prefab version="2.0.0">
-	<body tags="dc_handoff" pos="0 0 0"><voxbox pos="0 0 0" size="2 2 2"/></body>
-	<location tags="dc_handoff_marker" pos="0 2 0"/>
-	<trigger tags="dc_test_bay" pos="10 0 0" type="box" size="2 1.5 2"/>
-	<body tags="dc_test_crate" pos="0 0 0" dynamic="true">
-		<voxbox tags="dc_test_core" pos="-.5 0 -.5" size="10 5 10"/>
-		<voxbox tags="dc_test_trim" pos="-.5 .5 -.5" size="10 1 1"/>
-	</body>
-	<body tags="dc_test_decoy" pos="10 0 0" dynamic="true">
-		<voxbox pos="-.5 0 -.5" size="10 5 10"/>
-	</body>
+<group name="deliver test">
+		<body tags="dc_handoff" pos="0 0 0"><voxbox pos="0 0 0" size="2 2 2"/></body>
+		<location tags="dc_handoff_marker" pos="0 2 0"/>
+		<trigger tags="dc_test_bay" pos="10 0 0" type="box" size="2 1.5 2"/>
+		<body tags="dc_test_crate" pos="0 0 0" dynamic="true">
+			<voxbox tags="dc_test_core" pos="-.5 0 -.5" size="10 5 10"/>
+			<voxbox tags="dc_test_trim" pos="-.5 .5 -.5" size="10 1 1"/>
+		</body>
+		<body tags="dc_test_decoy" pos="10 0 0" dynamic="true">
+			<voxbox pos="-.5 0 -.5" size="10 5 10"/>
+		</body>
+</group>
 </prefab>
 """
 

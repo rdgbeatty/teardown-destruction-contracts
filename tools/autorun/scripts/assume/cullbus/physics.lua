@@ -20,6 +20,12 @@ local function fmt(v)
 	return string.format("(%.2f %.2f %.2f)", v[1], v[2], v[3])
 end
 
+-- Highest point of the roof compound (y), or the bottom of the box once it has fallen out.
+function server.roofTop()
+	local empty, high = IsTriggerEmpty(server.roofZone, false)
+	return empty and 1.2 or high[2]
+end
+
 function server.init()
 	server.time = 0
 	server.step = 0
@@ -28,7 +34,7 @@ function server.init()
 	server.metal = shape("cullprobe_metal")
 	server.plates = FindShapes("cullprobe_plate", true)
 	server.plate = server.plates[1] or 0
-	server.roof = shape("cullprobe_roof")
+	server.roofZone = FindTrigger("cullprobe_roofzone", true)
 	server.counts = {
 		wood = GetShapeVoxelCount(server.wood),
 		glass = GetShapeVoxelCount(server.glass),
@@ -36,7 +42,7 @@ function server.init()
 		plate = GetShapeVoxelCount(server.plate),
 	}
 	server.plateStart = GetShapeWorldTransform(server.plate)
-	server.roofStart = GetShapeWorldTransform(server.roof)
+	server.roofStart = server.roofTop()
 end
 
 -- A60: soft-only holes break wood and glass but not metal; a medium hole cuts metal.
@@ -80,7 +86,7 @@ function server.tick(dt)
 		cutPosts()
 	elseif server.step == 1 and t > 2.0 then
 		server.step = 2
-		server.roofAfterPosts = GetShapeWorldTransform(server.roof).pos
+		server.roofAfterPosts = server.roofTop()
 		cutWall()
 	elseif server.step == 2 and t > 4.0 then
 		server.step = 3
@@ -95,13 +101,13 @@ function server.tick(dt)
 				server.plateFoundText, tostring(valid), voxels, server.counts.plate, moved, turned,
 				tostring(valid and IsBodyDynamic(GetShapeBody(server.plate)))))
 
-		local start = server.roofStart.pos
+		local start = server.roofStart
 		local afterPosts = server.roofAfterPosts
-		local now = GetShapeWorldTransform(server.roof).pos
-		local heldDrop = start[2] - afterPosts[2]
-		local finalDrop = start[2] - now[2]
+		local now = server.roofTop()
+		local heldDrop = start - afterPosts
+		local finalDrop = start - now
 		ProbeLog.result("cullbus", "A62", heldDrop < 0.05 and finalDrop > 0.15,
-			string.format("roof y %.2f; posts cut, wall standing: %.2f (drop %.2f); wall cut too: %.2f (drop %.2f), body dynamic %s",
-				start[2], afterPosts[2], heldDrop, now[2], finalDrop, tostring(IsBodyDynamic(GetShapeBody(server.roof)))))
+			string.format("roof top y %.2f; posts cut, wall standing: %.2f (drop %.2f); wall cut too: %.2f (drop %.2f)",
+				start, afterPosts, heldDrop, now, finalDrop))
 	end
 end
