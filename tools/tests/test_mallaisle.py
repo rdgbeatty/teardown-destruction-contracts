@@ -1,12 +1,7 @@
 """Job 5 · mallaisle · Aisle six is moving (scripts/missions/mallaisle.lua, mallaisle-site.xml).
 
-The shelf runs use the footprint kind, built in parallel for job 4. While
-scripts/conditions/footprint.lua is still a stub, FAKE_FOOTPRINT installs a
-clearly labelled local fake driven by engine.footprint[<zone tag>] (the cleared
-share a test sets). Every assertion that depends on footprint behaviour is in
-test_contract() so it can be adapted at integration. The deliver kind's
-unverified engine calls are stubbed with test_kind_deliver.DELIVER_STUBS
-(A50 to A52).
+The deliver kind's unverified engine calls are stubbed with
+test_kind_deliver.DELIVER_STUBS (A50 to A52).
 """
 
 import os
@@ -15,7 +10,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import occupy_footprint, set_footprint_share, MOD, Engine, RECORD, check, start  # noqa: E402
+from harness import occupy_footprint, set_footprint_share, MOD, Engine, RECORD, check, start, briefing_lines  # noqa: E402
 from test_kind_deliver import DELIVER_STUBS  # noqa: E402
 
 LAYER = "mallaisle-site.xml"
@@ -24,26 +19,6 @@ FLOOR = 6.2
 CAREER = "1;best.marinaclearance=2;best.beachshade=3;best.leeboatslot=4;best.villaglass=4"
 PILLAR = (-18.1, -17.5, 46.0, 46.6)  # map pillar in the stock room (x0, x1, z0, z1)
 DOOR_CLEARANCE_X = -13.3  # recycling-room door swing, wall at x -12.4 for z below 46.4
-
-# LOCAL FAKE of the footprint kind, only while the real one is missing (job 4).
-FAKE_FOOTPRINT = r"""
-if not ObjectiveKinds.footprint then
-	ObjectiveKinds.footprint = {
-		load = function(condition)
-			if #FindTriggers(condition.zone, true) == 0 or FindLocation(condition.ground, true) == 0 then
-				return nil, "Missing the footprint zone for " .. condition.name .. "."
-			end
-			return { zone = condition.zone }
-		end,
-		evaluate = function(condition, target)
-			local share = (engine.footprint or {})[target.zone] or 0
-			return share >= condition.share, string.format("%d%% cleared", math.floor(share * 100 + 0.5)), {}
-		end,
-		summary = function(condition) return "Clear " .. condition.name end,
-	}
-end
-"""
-
 
 def layer_boxes():
     """Every trigger and voxbox of the layer as world AABBs, with its group path."""
@@ -147,13 +122,11 @@ def test_layout():
 
 def job_engine(registry=None):
     engine = Engine({RECORD: CAREER} if registry is None else registry, [LAYER], "mallaisle", extra_lua=DELIVER_STUBS)
-    engine.e.footprint = engine.lua.table()
-    engine.load("career.lua", before_main=FAKE_FOOTPRINT)
+    engine.load("career.lua")
     cart = engine.handle("dc_mall_cart", "body")
     engine.e.shapeBody[engine.handle("dc_mall_cart_core")] = cart
-    if not engine.lua.eval("ObjectiveKinds.footprint.fake"):
-        for zone in ("dc_mall_run_a", "dc_mall_run_b"):
-            occupy_footprint(engine, zone)  # the real kind's load baseline
+    for zone in ("dc_mall_run_a", "dc_mall_run_b"):
+        occupy_footprint(engine, zone)  # the load baseline
     return engine, cart
 
 
@@ -162,9 +135,7 @@ def lane_cells(engine):
 
 
 def set_footprint(engine, a, b):
-    engine.e.footprint["dc_mall_run_a"] = a
-    engine.e.footprint["dc_mall_run_b"] = b
-    set_footprint_share(engine, "dc_mall_run_a", a)  # the real kind (job 4)
+    set_footprint_share(engine, "dc_mall_run_a", a)
     set_footprint_share(engine, "dc_mall_run_b", b)
 
 
@@ -201,7 +172,7 @@ def test_cart_points(boxes):
 
 
 def test_contract():
-    """Everything that depends on the footprint kind (fake or real) is here."""
+    """Everything that depends on the footprint kind is here."""
     print("Mallaisle contract")
     engine, cart = job_engine()
     cells = lane_cells(engine)
@@ -215,9 +186,7 @@ def test_contract():
           and engine.e.tools["0:plank"] is False, "a 13-point career brings sledge, torch and shotgun, no planks")
     check(list(g.shared.supplies.values()) == ["Shell cabinet: 6 shells"],
           "the shell cabinet offers 6 shells (%s)" % list(g.shared.supplies.values()))
-    briefing = engine.lua.execute("local out = {} for _, a in ipairs(Contracts.catalog.mallaisle.awards) do"
-                                  " for _, c in ipairs(a.conditions) do out[#out + 1] = Objectives.summary(c) end end"
-                                  " return table.concat(out, '|')")
+    briefing = briefing_lines(engine, "mallaisle")
     check("Open Cart dogleg 2.0 × 2.0 m" in briefing and "Park Stock cart in the end bay" in briefing,
           "briefing lines (%s)" % briefing)
 

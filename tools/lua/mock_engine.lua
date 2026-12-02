@@ -1,10 +1,6 @@
-"""The fake engine's Lua functions (loaded by tools/harness.py Engine).
-
-Models only behaviour recorded in docs/ASSUMPTIONS.md; see the harness.py
-docstring for how tests stub anything unverified.
-"""
-
-ENGINE = r"""
+-- The fake engine's functions (loaded by tools/harness.py Engine). Models only
+-- behaviour recorded in docs/ASSUMPTIONS.md; see the harness.py docstring for
+-- how tests stub anything unverified.
 local E = engine
 local function vec(t) return { t[1], t[2], t[3] } end
 function Vec(x, y, z) return { x or 0, y or 0, z or 0 } end
@@ -105,4 +101,3 @@ function LoadSound() return 1 end
 function GetCameraTransform() return Transform() end
 function GetTranslatedStringByKey(k) return k end
 function IsBodyVisible() return true end
-"""

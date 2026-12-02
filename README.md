@@ -20,13 +20,15 @@ solo or with a crew.
 
 ## Development
 
-Read `docs/HANDOFF.md` first. The offline checks need the `lupa` package:
+Read `docs/HANDOFF.md` first. The offline checks need the `lupa` package. Its
+venv lives in the home folder, not the repo, because OneDrive syncs this folder:
 
 ```
-python3 -m venv .venv && .venv/bin/pip install lupa
-.venv/bin/python tools/check_globals.py
-.venv/bin/python tools/test_career.py
-.venv/bin/python tools/test_autorun.py
+python3 -m venv ~/.demolition-career-venv && ~/.demolition-career-venv/bin/pip install lupa uv
+V=~/.demolition-career-venv/bin/python
+$V tools/check_globals.py
+$V tools/test_career.py
+$V tools/test_autorun.py
 ```
 
 West Point Marina, Muratori Beach and the other maps are by Tuxedo Labs.

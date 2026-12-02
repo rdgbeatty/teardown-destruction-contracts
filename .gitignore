@@ -20,3 +20,9 @@ beach.xml
 
 # Claude Code agent worktrees
 .claude/
+
+# Local Codex config (machine-specific paths)
+.codex/
+
+# Serena health-check logs (its cache and project.local.yml: .serena/.gitignore)
+.serena/logs/

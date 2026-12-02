@@ -2,6 +2,8 @@
 
 Keep **Make room at the dock** (`marinaclearance`) as mission 1. Its service shed and kiosk pay two required points, and its timber rack pays one optional point. Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
 
+**Design rules (2026-12-02).** Loose rubble does not need to count, so ignore any brief below that relies on it blocking or counting. Leave a reasonable margin, as jobs 1 and 2 do. Size maps and targets for a crew of four, who bring four times the destructive power. The job specs have not been revised for this yet.
+
 The first jobs teach the difference between flattening a structure and opening a usable space. The middle jobs ask where the rubble will land and what can be salvaged. The final jobs ask the crew to reopen a working site while keeping several earlier clearances usable. Each numbered brief below supplies a stable save ID, an editor landmark, a primary acceptance test, one optional award, and a supply decision. Dimensions, tolerances, refill quantities and routes are first-playtest values.
 
 One file per job is in `docs/missions/`. Read this page, your job's file and the objective rules.

@@ -3,7 +3,7 @@
 import os
 import xml.etree.ElementTree as ET
 
-from harness import MOD, RECORD, check, job, office, start
+from harness import MOD, RECORD, check, job, office, start, briefing_lines
 
 LAYER = "leeboatslot-site.xml"
 # Score 6 after jobs 1 and 2: the blowtorch rank (job 3's minimum guaranteed kit).
@@ -156,13 +156,7 @@ def test_frame_displaced():
 def test_briefing():
     print("Job 3 briefing")
     hq = office(REGISTRY)
-    summaries = hq.lua.execute("""
-		local lines = {}
-		for _, award in ipairs(Contracts.catalog.leeboatslot.awards) do
-			lines[#lines + 1] = Objectives.summary(award.conditions[1])
-		end
-		return table.concat(lines, '|')
-	""")
+    summaries = briefing_lines(hq, "leeboatslot")
     check(summaries == "Open the Red or Blue bay 2.0 × 2.0 m with its 3 m approach|"
           "Keep all 2 window frames of the bay you leave standing", "briefing names both bays (%s)" % summaries)
     playable = hq.lua.execute("return Contracts.playable(Contracts.catalog.leeboatslot)")

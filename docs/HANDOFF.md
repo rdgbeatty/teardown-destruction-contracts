@@ -1,8 +1,30 @@
-# Handoff: state as of 2026-11-30 (architecture pass)
+# Handoff: state as of 2026-12-02
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 `docs/missions/`) and the milestone plan is in `docs/PLAN.md`.
+Files, interfaces, harness, map tools and pitfalls are in
+`docs/MISSION_REFERENCE.md`.
+
+## Design rules from the user (2026-12-02)
+
+- **Loose rubble does not need to count.** The current behaviour, as in jobs 1
+  and 2, is fine. Playtesting has not flagged it, so do not add a rubble-aware
+  measurement.
+- **Leave a reasonable margin.** Hunting for one or two spare voxels is not
+  good gameplay. Jobs 1 and 2 balance this well (height limits of 0.6 to
+  0.8 m above the ground).
+- **Size for four players.** A crew of four has four times the destructive
+  power, so maps that already feel too small solo feel far smaller in co-op.
+  Balance target size and amount of work around that.
+
+## TODO
+
+- [ ] Rebalance map and target sizes for a four-player crew.
+- [ ] Review removing the "4 player co-op" selections in single-player: they
+  launch four windows that do not do much. First check whether any test relies
+  on them (`docs/INSTALL.txt` describes the four-player option as a local
+  multiplayer test), and whether the mod controls the selection at all.
 
 ## Where things stand
 
@@ -24,13 +46,13 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 - **Condition kinds:** `height`, `lane`, `seal`, `fire`, `footprint` (job 4:
   generated column triggers, `tools/footprint_grid.py`), `deliver` (job 5),
   `bays` (job 3: open either of several bays, keep the spare one's seals).
-- **Rubble does not count (A18).** `IsTriggerEmpty(t, true)`, which height,
-  lane and footprint all use, ignores loose bodies of every size probed (up to
-  a 2 m steel strap and a fallen table top). So a lane is "open" with rubble
-  lying in it, and a footprint counts as cleared once its pieces fall loose.
-  Briefings that say rubble blocks the route are wrong until this is decided:
-  keep the stock rule, or add a rubble-aware measurement (needs probes).
-- **Co-op:** only mocked. Never run in game.
+- **Rubble does not count (A18), and that is accepted.** `IsTriggerEmpty(t,
+  true)`, which height, lane, footprint and bays use, ignores loose bodies of
+  every size probed (up to a 2 m steel strap and a fallen table top). So
+  briefings must not say loose rubble blocks a route or counts.
+- **Co-op:** tested and works. The user played it with friends through a Steam
+  Workshop upload (reported 2026-12-02; jobs and build not recorded). The
+  automated checks only mock it.
 
 ## Code layout (module pattern, A2/A3/A14)
 
@@ -75,13 +97,13 @@ their original names.
 
 ## Tooling
 
-All tools run from WSL in the mod folder and need `lupa`:
-`python3 -m venv <dir> && <dir>/bin/pip install lupa`.
+All tools run from WSL in the mod folder and need `lupa`, from the venv
+`~/.demolition-career-venv` (outside the repo because OneDrive syncs it; see `AGENTS.md`).
 
 | Tool | What it does |
 | --- | --- |
 | `tools/tdlua.py` | Engine loading rules shared by all tools (install path, include resolution, chunk splitting) |
-| `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` (`tools/mock_engine.py`) models only verified behaviour; layers are parsed by `tools/layer_parser.py`; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
+| `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` (`tools/lua/mock_engine.lua`) models only verified behaviour; layers are parsed by `tools/layer_parser.py`; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
 | `tools/test_career.py` | Core career tests and scene-spec checks (`tools/core_tests/`), then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
 | `tools/maptools.py` | Compact read-only map queries: `find`, `tree`, `box`, `plan`, `vox` (`tools/MAPTOOLS.md`) |
 | `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads globals from the bytecode: undefined or accidental globals, broken includes, duplicate includes, missing scene script paths. `--mod tools/autorun` checks the autorun mod |
@@ -153,7 +175,8 @@ career record that unlocks them and restores `savegame.xml` afterwards.
 ### Next test ideas
 
 - **Local co-op:** the menu's "test with 2/4 players" (`mods.testplay`) uses
-  `teardown_modtest.exe -mod_test_host/-mod_test_client`. Unexplored.
+  `teardown_modtest.exe -mod_test_host/-mod_test_client`. The windows it opens
+  do not do much (see TODO).
 - **Objective checks in game:** a plan step that damages a target from script
   (for example `MakeHole`) and checks the HUD status changes.
 
@@ -167,7 +190,7 @@ career record that unlocks them and restores `savegame.xml` afterwards.
 - **A6 unverified:** the Lua library allowlist in `check_globals.py`.
 - **Marina keeps the stock `multiplayer` group** (ammo pickups, deathmatch
   spawns), unlike Beach. That reproduces the original hand-made copy; review it
-  when co-op is tested.
+  now that co-op is in use.
 - **Objective sampling is synchronous** (one full sample every 5 s and on
   submit). The catalog asks for multi-tick surveys with two passing sweeps for
   large footprints; add that to `objectives.lua` if a kind's cost requires it.

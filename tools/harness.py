@@ -6,7 +6,7 @@ XML (tools/layer_parser.py), players, input and UI calls. It checks syntax and t
 logic. It cannot check physics, rendering or networking; that still needs a
 Windows playthrough.
 
-The fake engine (ENGINE in tools/mock_engine.py) models only behaviour recorded in
+The fake engine (ENGINE in tools/lua/mock_engine.lua) models only behaviour recorded in
 docs/ASSUMPTIONS.md. A test that needs an engine function whose behaviour is
 not verified yet may stub it locally with Engine(..., extra_lua=...) and must
 name the assumption ID in a comment. It moves into ENGINE once a probe has
@@ -27,11 +27,22 @@ from lupa import lua51
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tdlua  # noqa: E402  (engine loading rules shared with check_globals.py)
 from layer_parser import parse_layer  # noqa: E402
-from mock_engine import ENGINE  # noqa: E402
 
 GAME = tdlua.GAME
 MOD = tdlua.ROOT
 GAME_LUA = os.path.join(tdlua.DATA, "game.lua")
+
+
+def lua_source(name):
+    """The test Lua in tools/lua/<name>."""
+    return tdlua.read(os.path.join(MOD, "tools", "lua", name))
+
+
+def briefing_lines(engine, contract):
+    return engine.lua.execute(lua_source("briefing_lines.lua"), contract)
+
+
+ENGINE = lua_source("mock_engine.lua")
 
 
 def game_lua():

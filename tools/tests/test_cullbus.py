@@ -1,13 +1,6 @@
 """Job 6 · cullbus (Keep the bus running, Cullington): offline tests.
 
 Run: python3 tools/test_career.py cullbus
-
-The bonus uses the footprint kind, which is built in parallel (job 4). Until it
-is merged, scripts/conditions/footprint.lua is an empty stub, so site() installs
-a clearly labelled FAKE footprint kind, and only when ObjectiveKinds.footprint
-is nil. Every assertion whose outcome depends on the footprint kind lives in
-test_footprint_bonus(); the other tests only need the job to load. At
-integration, give the real kind its load baseline in prime_footprint().
 """
 
 import os
@@ -23,43 +16,11 @@ SITE = os.path.join(harness.MOD, LAYER)
 MIN_RECORD = ("1;best.marinaclearance=2;best.beachshade=3;best.leeboatslot=4;best.villaglass=4;best.mallaisle=5;"
               "mail.marinaclearance=1;mail.beachshade=1;mail.leeboatslot=1;mail.villaglass=1;mail.mallaisle=1")
 
-# FAKE footprint kind (test only, not engine behaviour). Installed only when the
-# real kind is absent. Its result is the share the test puts in
-# CullbusTestFootprint.cleared; load checks the authored zone and ground tags.
-FAKE_FOOTPRINT = r"""
-if ObjectiveKinds.footprint == nil then
-	CullbusTestFootprint = { cleared = 0, fake = true }
-	ObjectiveKinds.footprint = {
-		load = function(condition)
-			local zones = FindTriggers(condition.zone, true)
-			if #zones == 0 or FindLocation(condition.ground, true) == 0 then
-				return nil, "Check the footprint zone and ground marker for " .. condition.name .. "."
-			end
-			CullbusTestFootprint.condition = condition
-			return { zones = zones }
-		end,
-		evaluate = function(condition, target)
-			local share = CullbusTestFootprint.cleared
-			local pass = share >= condition.share
-			local text = string.format("%d%% clear / %d%% needed", math.floor(share * 100 + 0.5), math.floor(condition.share * 100 + 0.5))
-			return pass, text, { { pos = Objectives.triggerCenter(target.zones[1]), text = condition.name, pass = pass } }
-		end,
-		summary = function(condition)
-			return string.format("Clear %d%% of %s above %.1f m", math.floor(condition.share * 100 + 0.5), condition.name, condition.cutoff)
-		end,
-	}
-end
-"""
-
-
 def prime_footprint(engine, cleared):
-    """Sets the footprint result. With the fake kind it is a plain value; the
-    real kind needs its baseline columns occupied here instead (integration)."""
-    fake = engine.lua.globals().CullbusTestFootprint
-    if fake is not None:
-        fake.cleared = cleared
-    elif engine.lua.globals().server.targets is None:
-        occupy_footprint(engine, "dc_cullbus_footprint")  # before load: the whole grid is the baseline
+    """Sets the cleared share of the footprint. Before the job starts, every
+    column is occupied so the whole grid is the load baseline."""
+    if engine.lua.globals().server.targets is None:
+        occupy_footprint(engine, "dc_cullbus_footprint")
     else:
         set_footprint_share(engine, "dc_cullbus_footprint", cleared)
 
@@ -69,7 +30,7 @@ def site(registry=None, multiplayer=False, players=(0,), cleared=0.0):
     the pad (roof top y 15.5) and every boarding-strip cell is blocked."""
     engine = Engine({RECORD: MIN_RECORD} if registry is None else registry, [LAYER], "cullbus",
                     multiplayer, players)
-    engine.load("career.lua", before_main=FAKE_FOOTPRINT)
+    engine.load("career.lua")
     engine.e.occupied[engine.handle("dc_cullbus_shelter_zone")] = 15.5
     for cell in cells(engine):
         engine.e.occupied[cell] = 15.0
@@ -353,20 +314,11 @@ def test_flag_loss():
 
 
 def test_footprint_bonus():
-    """Every assertion that depends on the footprint kind's result. With the fake
-    kind the result is the share the test sets; at integration, drive the real
-    kind's occupancy instead and keep these expectations."""
-    print("cullbus: footprint bonus (FAKE footprint kind until job 4 merges)")
+    print("cullbus: footprint bonus")
     engine = site(cleared=0.0)
     check(shared(engine).jobError is None, "the footprint condition loads (%s)" % shared(engine).jobError)
-    fake = engine.lua.globals().CullbusTestFootprint
-    if fake is not None:
-        condition = fake.condition
-        check((condition.zone, condition.ground, condition.cutoff, condition.share, condition.cell) ==
-              ("dc_cullbus_footprint", "dc_cullbus_ground", 0.2, 0.9, 0.25),
-              "the bonus asks for 90% of the footprint above 0.2 m on a 0.25 m grid")
     texts = engine.draw()
-    check("Shelter footprint (bonus)  •  0% clear / 90% needed" in texts or not fake, "the HUD shows the bonus row")
+    check("Shelter footprint (bonus)  •  0% clear / 90%" in texts, "the HUD shows the bonus row")
 
     # The bonus can pass on its own, but alone it does not allow a handoff.
     prime_footprint(engine, 0.95)

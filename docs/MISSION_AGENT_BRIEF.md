@@ -33,7 +33,7 @@ Read, in order:
 3. **Engine assumptions.** Follow reference §9. Behaviour that is not
    Verified goes in `docs/assumptions/job-<id>.md` as **Unverified**. Use the
    ID range your brief reserves, and add one probe scene per topic. Never
-   model unverified behaviour in `tools/mock_engine.py`; stub it locally in
+   model unverified behaviour in `tools/lua/mock_engine.lua`; stub it locally in
    your test, with the assumption ID in a comment.
 4. **The offline checks stay green** after every step (reference §11). Add
    harness tests in `tools/tests/test_<id>.py`, plus `test_kind_<kind>.py`

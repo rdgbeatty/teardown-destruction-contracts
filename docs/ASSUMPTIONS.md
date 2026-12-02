@@ -20,7 +20,7 @@ engine beliefs that the mock engine shared and the real engine did not:
    press Play on the mod the runner names. Record the result, date and run ID.
    Only the lead session runs the game; sub-agents add the row and the probe
    and leave the status Unverified.
-4. Only then model the behaviour in the offline tools (`tools/mock_engine.py`
+4. Only then model the behaviour in the offline tools (`tools/lua/mock_engine.lua`
    `ENGINE`). Until then a test may stub the call locally with
    `Engine(..., extra_lua=...)`, naming the assumption ID in a comment.
 

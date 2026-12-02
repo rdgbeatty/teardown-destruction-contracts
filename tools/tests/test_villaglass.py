@@ -10,7 +10,7 @@ import math
 import os
 import xml.etree.ElementTree as ET
 
-from harness import MOD, RECORD, check, job, start
+from harness import MOD, RECORD, check, job, start, briefing_lines
 
 import footprint_grid
 
@@ -168,12 +168,7 @@ def test_bonus_alone():
 def test_briefing():
     print("Briefing")
     engine = job(REGISTRY, "villaglass", LAYER)
-    lines = engine.lua.execute("""
-		local out = {}
-		for _, award in ipairs(_T.contracts.villaglass.awards) do
-			for _, condition in ipairs(award.conditions) do out[#out + 1] = Objectives.summary(condition) end
-		end
-		return table.concat(out, '|')""")
+    lines = briefing_lines(engine, "villaglass")
     check(lines == "Clear 75% of Planting bay above 0.4 m|Lower Dividing screen to 1.0 m|Keep all 3 retained panes intact",
           "briefing lines (%s)" % lines)
 

@@ -323,7 +323,7 @@ Typical site search: `find` the brief's landmark name, `tree` its group, then
 ## 8. Test harness (`tools/harness.py`)
 
 The harness runs the real mod scripts under Lua 5.1 (`lupa`) against a fake
-engine (`tools/mock_engine.py` `ENGINE`). The fake engine models only
+engine (`tools/lua/mock_engine.lua`). The fake engine models only
 verified behaviour. It checks logic, wiring, text and point maths. It cannot
 check physics, placement or play time.
 
@@ -404,6 +404,25 @@ own test file (as `test_cullbus.layer_boxes` does) and report it.
 - co-op stock;
 - anything new your kind does.
 
+### Test Lua (`tools/lua/`)
+
+Longer Lua used by the tests lives in `tools/lua/*.lua`, loaded with
+`harness.lua_source(name)`: the fake engines, the deliver stubs and the
+`briefing_lines` query. One-line queries and fixtures that Python formats stay
+inline.
+
+### Teardown API definitions (editor and Serena)
+
+The game ships LuaLS definitions for the engine API in its `data/` folder
+(`script_defs.lua`; also `voxscript_defs.lua` and a `td_vscode_plugin.lua`
+that is not used here). `.luarc.json` loads `script_defs.lua` from the default
+Steam path under WSL; edit it if the game is elsewhere. It also allows the
+`include` global and turns off the checks that `#include` lines and probe
+scripts trip, so `tools/check_globals.py` remains the authority on includes and
+syntax. These definitions describe signatures, not verified behaviour (see
+`docs/ASSUMPTIONS.md`). Text searches are still needed before renaming a Lua
+symbol: reference search does not see Lua inside Python strings.
+
 ## 9. Engine assumptions and pitfalls
 
 Workflow (`docs/ASSUMPTIONS.md`): any engine behaviour you rely on that is not
@@ -428,14 +447,16 @@ with `scripts/assume/cullbus/physics.lua`. Only the lead session runs probes
 
 **Facts that shape missions**
 
-- **Rubble does not count (A18, Verified).** `IsTriggerEmpty(t, true)`, which
-  `height`, `lane`, `footprint` and `bays` all use, counts standing
-  (static-attached) structure and ignores loose bodies of every size probed,
-  up to a 2 m steel strap and a fallen table top (A34a/b, A42, A45 False). So
-  a lane is "open" with rubble lying in it, and a footprint clears once its
-  pieces fall loose. Do not write briefings that say rubble blocks the route
-  or counts. The rubble rule is an open decision for the user: keep the stock
-  rule, or add a rubble-aware measurement (needs probes).
+- **The stock filter ignores rubble (A18, Verified).** `IsTriggerEmpty(t,
+  true)`, which `height`, `lane`, `footprint` and `bays` all use, counts
+  standing (static-attached) structure and ignores loose bodies of every size
+  probed, up to a 2 m steel strap and a fallen table top (A34a/b, A42, A45
+  False). So a lane is "open" with rubble lying in it, and a footprint clears
+  once its pieces fall loose.
+- **Design rules (user, 2026-12-02).** The rubble behaviour above is accepted:
+  do not build a rubble-aware measurement, and do not write briefings that say
+  rubble blocks or counts. Leave a reasonable margin, as jobs 1 and 2 do
+  (height limits 0.6 to 0.8 m). Size targets for a four-player crew.
 - Players (A44) and vehicles (A43) never occupy a trigger under the filter.
   A column 0.05 m above a static floor does not see the floor (A41).
 - Physics: a static voxbox whose only static contact is destroyed becomes
@@ -554,7 +575,7 @@ earned tools. Read these files in full when you need detail.
 ## 11. Verification commands
 
 From the mod folder in WSL. The tools need `lupa`:
-`python3 -m venv <dir> && <dir>/bin/pip install lupa`. Then set `V=<dir>/bin/python`.
+set `V=~/.demolition-career-venv/bin/python` (setup in `AGENTS.md`).
 
 ```bash
 $V tools/check_globals.py && $V tools/check_globals.py --mod tools/autorun   # "0 problem(s)" twice
@@ -586,19 +607,16 @@ Checked against the code. Nothing was changed in code by this document.
    filter "ignores small debris and vehicles, counts substantial rubble".
    A18 (Verified) and A42 (False) show it ignores loose bodies of every size
    probed. `docs/missions/objective-rules.md` also asks the footprint to
-   "include substantial deposited rubble". Both depend on the open A18
-   decision.
+   "include substantial deposited rubble". The user accepted the A18
+   behaviour on 2026-12-02, so these statements are wrong.
 3. **`scripts/missions/mallaisle.lua` instructions** say "debris in the
    corners blocks the cart route". Under A18 it does not.
    `docs/HANDOFF.md` already flags such briefings as wrong.
-4. **`tools/tests/test_cullbus.py` docstring** says the footprint kind is an
-   empty stub and installs a FAKE kind. The real kind is merged, so the fake
-   path never runs (the test drives real columns).
-5. **`tools/tests/test_kind_deliver.py` / `test_mallaisle.py`** describe
+4. **`tools/tests/test_kind_deliver.py` / `test_mallaisle.py`** describe
    A50, A52 and A53 as unverified stubs. They were Verified on 2026-12-02 but
-   are still stubbed locally, not modelled in `mock_engine.ENGINE` (workflow
+   are still stubbed locally, not modelled in `tools/lua/mock_engine.lua` (workflow
    step 4 owed).
-6. **The old `docs/MISSION_AGENT_BRIEF.md`** was stale in several places. It
+5. **The old `docs/MISSION_AGENT_BRIEF.md`** was stale in several places. It
    listed four kinds (there are seven) and include lines only for footprint
    and deliver (bays has one too). It said a starter scene spec exists for
    every job (only jobs 1–6 have one). It cited `beachshade.lua` for
