@@ -9,15 +9,26 @@ Read this first, then `docs/ASSUMPTIONS.md`. The mission specs are in
   (public). Map content copied from Tuxedo Labs' official maps (`maps/`, the
   generated scene files such as `marina.xml`) is not committed. Rebuild it with
   `python3 tools/career_scene.py --import`.
-- **Playable contracts:** `marinaclearance` (job 1, `marina.xml` +
-  `marina-yard.xml`) and `beachshade` (job 2, `beach.xml` + `beach-shade.xml`).
-  Jobs 3 to 20 are catalog stubs (mail only, no scene).
+- **Playable contracts:** jobs 1 to 6: `marinaclearance` (`marina.xml` +
+  `marina-yard.xml`), `beachshade` (`beach.xml` + `beach-shade.xml`), and
+  `leeboatslot`, `villaglass`, `mallaisle`, `cullbus` (`<id>.xml` +
+  `<id>-site.xml`). All six load in game from the HQ terminal (runs
+  20261202-081131 and 20261202-082204). Jobs 3 to 6 have **not been played by
+  hand yet**: placement, balance and play time are unchecked. Jobs 7 to 20 are
+  catalog stubs (mail only, no scene).
 - **Confirmed by the user by hand (2026-11-30):** E on the HQ computer, Accept,
   playing jobs 1 and 2, and contract completion all work in single player.
   The jobs are fun but short. Size later jobs larger, especially as stronger
   tools and explosives unlock.
-- **Condition kinds:** `height`, `lane`, `seal`, `fire`. `footprint` and
-  `deliver` are empty files waiting for the job 4 and job 5 work.
+- **Condition kinds:** `height`, `lane`, `seal`, `fire`, `footprint` (job 4:
+  generated column triggers, `tools/footprint_grid.py`), `deliver` (job 5),
+  `bays` (job 3: open either of several bays, keep the spare one's seals).
+- **Rubble does not count (A18).** `IsTriggerEmpty(t, true)`, which height,
+  lane and footprint all use, ignores loose bodies of every size probed (up to
+  a 2 m steel strap and a fallen table top). So a lane is "open" with rubble
+  lying in it, and a footprint counts as cleared once its pieces fall loose.
+  Briefings that say rubble blocks the route are wrong until this is decided:
+  keep the stock rule, or add a rubble-aware measurement (needs probes).
 - **Co-op:** only mocked. Never run in game.
 
 ## Code layout (module pattern, A2/A3/A14)
@@ -121,6 +132,21 @@ The three offline checks are `check_globals.py` (plus `--mod tools/autorun`),
 `python3 tools/run_ingame.py jobs [--jobs id,id]` launches every playable
 contract (or the listed ones) this way in one game launch. It injects a fixture
 career record that unlocks them and restores `savegame.xml` afterwards.
+
+- Runs 20261202-081131 (`full`) and 20261202-082204: jobs 1 to 6 launch from
+  the HQ terminal and load with `job init, error nil`; footprint baselines
+  585/1100 (villaglass), 120/120 per shelf run (mallaisle), 476/476
+  (cullbus). Probe results are in ASSUMPTIONS.md (A17, A18, A30 to A62).
+
+### Hand checks still owed (playthroughs)
+
+- Every job 3 to 6: arrival point, placement against the map, play time, and
+  whether the work is long enough. Record fuel used (A33, A63) and whether one
+  player can move the mall cart (A54).
+- A40 (thin columns voxel-exact) is inconclusive: the probe's cut did not
+  clear a whole column. A51a: a falling body read 0 m/s at 0.31 s (the deliver
+  kind's rest check may pass a moving cart; the 2 s dwell inside the bay still
+  applies).
 
 ### Next test ideas
 
