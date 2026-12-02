@@ -1,0 +1,6 @@
+- Each `#include` is its own chunk: file internals `local`, one exported global table; consumers alias into locals and `assert` deps. New export: add to `MODULE_EXPORTS` in `tools/check_globals.py`.
+- Include paths relative to the including file (never `MOD/`); each included once per script.
+- Top-level code must be side-effect free (runs on server and client).
+- Mission and condition-kind file layout: `docs/HANDOFF.md`.
+- Mock engine (`tools/lua/mock_engine.lua`) models verified behaviour only; stub unverified calls per test, naming the assumption ID.
+- Lua also lives inside Python test strings, invisible to symbol reference search: text-search before renaming. Longer blocks belong in `tools/lua/`.

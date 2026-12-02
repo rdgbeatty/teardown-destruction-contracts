@@ -1,0 +1,3 @@
+- Keep green: `check_globals.py`, `check_globals.py --mod tools/autorun`, `test_career.py`, `test_autorun.py` (`mem:suggested_commands`).
+- Offline checks do not cover physics, placement or play time: say so; do not claim in-game verification.
+- Commit only when asked.

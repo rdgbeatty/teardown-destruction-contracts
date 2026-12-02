@@ -1,0 +1,9 @@
+{
+    "runtime.version": "Lua 5.1",
+    "workspace.library": [
+        "/mnt/c/Program Files (x86)/Steam/steamapps/common/Teardown/data/script_defs.lua"
+    ],
+    "diagnostics.globals": ["include", "engine", "gRanks"],
+    "diagnostics.disable": ["exp-in-action", "duplicate-set-field", "missing-fields"],
+    "workspace.ignoreDir": ["maps", "assets", "tools/runs"]
+}

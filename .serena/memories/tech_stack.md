@@ -1,0 +1,3 @@
+- Mod: Teardown Lua 5.1 semantics. Tools: Python 3 with `lupa` (lua51), run under WSL against the Windows Steam install (`TEARDOWN_DIR` overrides).
+- Venv `~/.demolition-career-venv` (outside repo: OneDrive syncs it). No system pip installs.
+- Engine API definitions: game's `data/script_defs.lua`, wired in `.luarc.json`. Signatures only, not verified behaviour.
