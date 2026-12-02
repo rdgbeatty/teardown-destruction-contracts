@@ -1,0 +1,248 @@
+<prefab version="2.0.0">
+	<!-- Job 5 · Aisle six is moving. The Evertides Mall, grocery stock room.
+
+	     Coordinates are in the frame of the map's top-level groups (the frame
+	     of every element directly under <scene>). The map's <scene> carries
+	     rot="0 180 0"; this layer is instanced directly under <scene> as well,
+	     so whatever that root rotation does, it does to the map and to this
+	     layer alike. A 180 degree turn keeps box triggers axis-aligned.
+
+	     Derivation (maps/evertidesmall/main.xml, nested group positions summed;
+	     only yaw rotations on the path):
+	     - grocery_store: shoppingmall/interior/floor0, sales floor top y 5.5,
+	       x -40.9 to -23.3. Its back-of-house is the "loading bay" group at
+	       (-26.4, 5.4, 38.1). The stock room floor (voxagon, 0.8 m extrude) is
+	       at y 6.2: props and the shelf_row groups stand at 6.2.
+	     - shelf_row groups at (-15.1, 6.1, 46.8), (-15.1, 6.1, 49.8) (both
+	       empty markers) and (-16.1, 6.1, 52.6) (storage shelves). The two
+	       marked runs below stand in that stock room, where the first two rows
+	       are marked, at 1 m and 4.8 m south of the room's entry area.
+	     - Stock room interior: x -23.1 (grocery wall) to -12.5 (recycling-room
+	       wall, z below 46.4), z 38.2 (dock wall; doorway x -18.3 to -14.8) to
+	       51.8 (storage shelf of the third shelf_row, kept).
+	     - Structural pillar x -18.1 to -17.5, z 46.0 to 46.6, 3.7 m tall: the
+	       dogleg passes north of it. Recycling-room door at (-12.4, 45.0): the
+	       lane keeps 0.9 m from that wall for the door swing.
+	     - tools/scenes/mallaisle.py removes from the stock room: the storage
+	       shelf that stood across run B, the pallet pile with the crates on the
+	       storage shelves, two pallet trucks, a liquid container and the parked
+	       electric forklift.
+
+	     Box triggers are centred in X/Z and extend upward from their position.
+	     Floor y 6.2; lane cells start 0.1 m above it. -->
+	<group name="Aisle six is moving">
+		<group name="Marked shelf runs">
+			<!-- Run A x -22.9 to -15.6, z 42.6 to 43.5. Run B x -19.7 to -12.4,
+			     z 47.4 to 48.3. Each run: four sledge-breakable wooden gondola
+			     sections (compounds) 2 m tall and 0.9 m deep, with loose cartons. -->
+			<group name="Shelf run A" pos="-22.9 6.2 42.6">
+				<compound name="Section 1" pos="0 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="0.3 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".86 .30 .22"/>
+				<voxbox name="Carton" pos="1.1 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".95 .76 .25"/>
+				<voxbox name="Carton" pos="1.1 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".30 .56 .78"/>
+				<voxbox name="Carton" pos="0.3 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".42 .70 .36"/>
+				<compound name="Section 2" pos="1.8 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="2.1 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".90 .55 .20"/>
+				<voxbox name="Carton" pos="2.9 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".70 .40 .70"/>
+				<voxbox name="Carton" pos="2.9 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".93 .92 .86"/>
+				<voxbox name="Carton" pos="2.1 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".25 .45 .40"/>
+				<compound name="Section 3" pos="3.6 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="3.9 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".86 .30 .22"/>
+				<voxbox name="Carton" pos="4.7 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".95 .76 .25"/>
+				<voxbox name="Carton" pos="4.7 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".30 .56 .78"/>
+				<voxbox name="Carton" pos="3.9 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".42 .70 .36"/>
+				<compound name="Section 4" pos="5.4 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos="1.8 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="5.7 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".90 .55 .20"/>
+				<voxbox name="Carton" pos="6.5 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".70 .40 .70"/>
+				<voxbox name="Carton" pos="6.5 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".93 .92 .86"/>
+				<voxbox name="Carton" pos="5.7 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".25 .45 .40"/>
+			</group>
+			<group name="Shelf run B" pos="-19.7 6.2 47.4">
+				<compound name="Section 1" pos="0 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="0.3 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".86 .30 .22"/>
+				<voxbox name="Carton" pos="1.1 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".95 .76 .25"/>
+				<voxbox name="Carton" pos="1.1 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".30 .56 .78"/>
+				<voxbox name="Carton" pos="0.3 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".42 .70 .36"/>
+				<compound name="Section 2" pos="1.8 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="2.1 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".90 .55 .20"/>
+				<voxbox name="Carton" pos="2.9 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".70 .40 .70"/>
+				<voxbox name="Carton" pos="2.9 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".93 .92 .86"/>
+				<voxbox name="Carton" pos="2.1 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".25 .45 .40"/>
+				<compound name="Section 3" pos="3.6 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="3.9 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".86 .30 .22"/>
+				<voxbox name="Carton" pos="4.7 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".95 .76 .25"/>
+				<voxbox name="Carton" pos="4.7 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".30 .56 .78"/>
+				<voxbox name="Carton" pos="3.9 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".42 .70 .36"/>
+				<compound name="Section 4" pos="5.4 0 0">
+					<voxbox pos="0 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos="1.8 0 0" size="1 21 9" template="wood" color=".34 .37 .42"/>
+					<voxbox pos=".1 .1 .4" size="17 18 1" template="wood" color=".66 .64 .58"/>
+					<voxbox pos=".1 .1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 .55 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 0" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.45 .5" size="17 1 4" template="wood" color=".80 .78 .72"/>
+					<voxbox pos=".1 1.9 0" size="17 1 9" template="wood" color=".80 .78 .72"/>
+				</compound>
+				<voxbox name="Carton" pos="5.7 0.65 0.05" size="3 3 3" prop="true" template="wood" color=".90 .55 .20"/>
+				<voxbox name="Carton" pos="6.5 0.65 0.55" size="3 3 3" prop="true" template="wood" color=".70 .40 .70"/>
+				<voxbox name="Carton" pos="6.5 1.1 0.05" size="3 3 3" prop="true" template="wood" color=".93 .92 .86"/>
+				<voxbox name="Carton" pos="5.7 1.1 0.55" size="3 3 3" prop="true" template="wood" color=".25 .45 .40"/>
+			</group>
+			<!-- Footprint zones: the run footprint plus 0.1 m, floor to 2.4 m (survey ceiling). -->
+			<trigger tags="dc_mall_run_a" pos="-19.25 6.2 43.05" type="box" size="7.5 2.4 1.1"/>
+			<location tags="dc_mall_floor_a" pos="-19.25 6.2 43.05"/>
+			<trigger tags="dc_mall_run_b" pos="-16.05 6.2 47.85" type="box" size="7.5 2.4 1.1"/>
+			<location tags="dc_mall_floor_b" pos="-16.05 6.2 47.85"/>
+		</group>
+
+		<group name="Cart dogleg">
+			<!-- 2 m wide, 2 m headroom: through run A's west end, east along the
+			     aisle north of the pillar, then south through run B's east end to
+			     the end bay. Cells tile the whole route, corners included. -->
+			<trigger tags="dc_mall_lane=1" pos="-21.0 6.3 42.7" type="box" size="2 1.9 2.2"/>
+			<trigger tags="dc_mall_lane=2" pos="-21.0 6.3 44.8" type="box" size="2 1.9 2"/>
+			<trigger tags="dc_mall_lane=3" pos="-18.75 6.3 44.8" type="box" size="2.5 1.9 2"/>
+			<trigger tags="dc_mall_lane=4" pos="-16.5 6.3 44.8" type="box" size="2 1.9 2"/>
+			<trigger tags="dc_mall_lane=5" pos="-14.5 6.3 44.8" type="box" size="2 1.9 2"/>
+			<trigger tags="dc_mall_lane=6" pos="-14.5 6.3 46.55" type="box" size="2 1.9 1.5"/>
+			<trigger tags="dc_mall_lane=7" pos="-14.5 6.3 48.15" type="box" size="2 1.9 1.7"/>
+		</group>
+
+		<group name="End bay">
+			<!-- Parking outline x -15.6 to -13.0, z 49.3 to 51.3; floor tape just outside it. -->
+			<trigger tags="dc_mall_bay" pos="-14.3 6.2 50.3" type="box" size="2.6 1.6 2"/>
+			<voxbox name="Bay tape north" pos="-15.7 6.2 49.2" size="28 1 1" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox name="Bay tape south" pos="-15.7 6.2 51.3" size="28 1 1" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox name="Bay tape west" pos="-15.7 6.2 49.3" size="1 1 20" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox name="Bay tape east" pos="-13.0 6.2 49.3" size="1 1 20" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+		</group>
+
+		<!-- The stock cart: one dynamic body, x along its length. Body-local
+		     extremities in scripts/missions/mallaisle.lua: the four deck corners
+		     and the top of the handle. The deck is the core seal. -->
+		<body name="Stock cart" tags="dc_mall_cart" pos="-14.3 6.2 41.4" dynamic="true">
+			<voxbox name="Cart deck" tags="dc_mall_cart_core" pos="-.5 .1 -.3" size="10 1 6" template="wood" color=".86 .47 .13"/>
+			<voxbox pos="-.5 0 -.3" size="1 1 1" template="metal" color=".15 .15 .15"/>
+			<voxbox pos=".4 0 -.3" size="1 1 1" template="metal" color=".15 .15 .15"/>
+			<voxbox pos="-.5 0 .2" size="1 1 1" template="metal" color=".15 .15 .15"/>
+			<voxbox pos=".4 0 .2" size="1 1 1" template="metal" color=".15 .15 .15"/>
+			<voxbox pos=".4 .2 -.3" size="1 9 1" template="metal" color=".55 .58 .62"/>
+			<voxbox pos=".4 .2 .2" size="1 9 1" template="metal" color=".55 .58 .62"/>
+			<voxbox pos=".4 1.1 -.3" size="1 1 6" template="metal" color=".55 .58 .62"/>
+		</body>
+
+		<!-- 6-shell refill just inside the stock room entrance, west of the doorway. -->
+		<body name="Shell cabinet" tags="dc_mall_shells unbreakable" pos="-19.0 6.2 38.7">
+			<voxbox pos="-.35 0 -.25" size="7 12 5" template="metal" color=".62 .20 .16"/>
+			<voxbox pos="-.3 1.2 -.26" size="6 1 1" template="metal" color=".98 .80 .10" pbr="0 0 0 2"/>
+		</body>
+
+		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="-22.3 6.2 39.2">
+			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
+			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
+			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
+		</body>
+		<location tags="dc_handoff_marker" pos="-22.3 8.3 39.2"/>
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="-17.4 6.2 39.6" rot="0 180 0"/>
+			<location tags="dc_spawn" pos="-16.6 6.2 39.6" rot="0 180 0"/>
+			<location tags="dc_spawn" pos="-15.8 6.2 39.6" rot="0 180 0"/>
+			<location tags="dc_spawn" pos="-15.0 6.2 39.6" rot="0 180 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="-21.2 6.2 39.2">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>
