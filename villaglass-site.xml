@@ -1,0 +1,1368 @@
+<prefab version="2.0.0">
+	<!-- Job 4 · Glass allowance. World coordinates on Villa Gordon, inside the
+	     official "Greenhouse" group (59.0 27.1 81.8, no rotation).
+
+	     Derived from the official map XML:
+	     - Tile floor: voxbox at Greenhouse + (-3.3 -.2 2.7) + (-6.2 .3 -11.1), size
+	       190 2 197, so x 49.5 to 68.5, z 73.4 to 93.1, top y 27.4. The props group
+	       also sits at y 27.4.
+	     - Low cement walls 1.1 m high on the south (z 72.9 to 73.4), east (x 68.5 to
+	       69.0) and west (x 49.0 to 49.5) sides. The west wall has a 3.2 m door gap
+	       at z 80.3 to 83.5 (the greenhouse sliding door).
+	     - Roof: full-height glazing over the south part (flat roof near y 35.8). The
+	       north part sits under a glass slope that is lowest at the north end; read
+	       from the window transforms it is about 1.5 m above the floor at z 93.1 and
+	       about 2.9 m at z 90. Everything in this layer stays at or below y 29.6 and
+	       south of z 90.0 to keep clear of it.
+	     - Stock props kept on the retained (south) side: edge_1 tables along the south
+	       wall (z 73.5 to 74.5), mid_1 tables (x 54.3 to 60.7, z 78.5 to 79.5), the
+	       round tableset near (63.2 78.6), the watering can and faucet near (50 79).
+	       The scene spec removes mid_2, mid_3 and both edge_2 rows, which stood in
+	       the marked (north) half and across the dividing line.
+
+	     Layout: the dividing screen runs east-west along z 83.2 to 83.4 from x 52.4 to
+	     the east wall, leaving a 2.9 m aisle from the door into the marked north half.
+	     The planting bay fills x 54.25 to 66.75, z 84.5 to 90.0 in three rows: potting
+	     benches, cold frames and tall glazed racks. The racks topple south onto the
+	     rows in front of them. Three gold-tinted panes stand on the retained side 1.2 m
+	     south of the screen. Handoff, abort post, cabinet and arrival are in the
+	     south-west corner by the door, away from anything that can fall.
+	     Box triggers are centred in X/Z and extend upward from their position.
+	     Every voxbox is unrotated, so its position is its lower corner. -->
+	<group name="Glass allowance">
+		<group name="Planting bay">
+			<!-- Footprint zone: ceiling y 29.6 (2.2 m above the floor). Columns are
+			     generated below by tools/footprint_grid.py from this trigger. -->
+			<trigger tags="dc_villa_bay" pos="60.5 27.45 87.25" type="box" size="12.5 2.15 5.5"/>
+			<location tags="dc_villa_bay_floor" pos="60.5 27.4 87.25"/>
+
+			<group name="Row A: potting benches">
+				<compound name="Bench 1">
+					<voxbox pos="55.0 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="57.8 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="55.0 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="57.8 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="55.0 28.2 84.8" size="30 1 10" template="wood" color=".50 .54 .44"/>
+					<voxbox pos="55.0 28.3 85.7" size="30 3 1" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="55.3 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="56.2 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="57.1 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="55.4 28.5 85.0" size="4 4 4" material="foliage" color=".27 .52 .22"/>
+					<voxbox pos="56.3 28.5 85.0" size="4 3 4" material="foliage" color=".33 .58 .25"/>
+					<voxbox pos="57.2 28.5 85.0" size="4 5 4" material="foliage" color=".25 .48 .20"/>
+				</compound>
+				<compound name="Bench 2">
+					<voxbox pos="59.0 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="61.8 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="59.0 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="61.8 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="59.0 28.2 84.8" size="30 1 10" template="wood" color=".50 .54 .44"/>
+					<voxbox pos="59.0 28.3 85.7" size="30 3 1" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="59.3 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="60.2 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="61.1 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="59.4 28.5 85.0" size="4 5 4" material="foliage" color=".25 .48 .20"/>
+					<voxbox pos="60.3 28.5 85.0" size="4 4 4" material="foliage" color=".27 .52 .22"/>
+					<voxbox pos="61.2 28.5 85.0" size="4 3 4" material="foliage" color=".33 .58 .25"/>
+				</compound>
+				<compound name="Bench 3">
+					<voxbox pos="63.0 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="65.8 27.4 84.8" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="63.0 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="65.8 27.4 85.6" size="2 8 2" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="63.0 28.2 84.8" size="30 1 10" template="wood" color=".50 .54 .44"/>
+					<voxbox pos="63.0 28.3 85.7" size="30 3 1" template="wood" color=".42 .47 .38"/>
+					<voxbox pos="63.3 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="64.2 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="65.1 28.3 84.9" size="6 2 6" template="wood" color=".58 .33 .22"/>
+					<voxbox pos="63.4 28.5 85.0" size="4 3 4" material="foliage" color=".33 .58 .25"/>
+					<voxbox pos="64.3 28.5 85.0" size="4 5 4" material="foliage" color=".25 .48 .20"/>
+					<voxbox pos="65.2 28.5 85.0" size="4 4 4" material="foliage" color=".27 .52 .22"/>
+				</compound>
+			</group>
+
+			<group name="Row B: cold frames">
+				<compound name="Cold frame 1">
+					<voxbox pos="54.6 27.4 86.6" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="54.6 27.4 87.7" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="54.6 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="57.1 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="54.7 27.4 86.7" size="24 2 10" material="dirt" color=".30 .22 .15"/>
+					<voxbox pos="55.1 27.6 86.9" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="56.2 27.6 87.2" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="54.6 28.0 86.6" size="26 1 12" material="glass" color=".80 .90 .88 .5"/>
+				</compound>
+				<compound name="Cold frame 2">
+					<voxbox pos="57.7 27.4 86.6" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="57.7 27.4 87.7" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="57.7 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="60.2 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="57.8 27.4 86.7" size="24 2 10" material="dirt" color=".30 .22 .15"/>
+					<voxbox pos="58.3 27.6 87.1" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="59.3 27.6 86.9" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="57.7 28.0 86.6" size="26 1 12" material="glass" color=".80 .90 .88 .5"/>
+				</compound>
+				<compound name="Cold frame 3">
+					<voxbox pos="60.8 27.4 86.6" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="60.8 27.4 87.7" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="60.8 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="63.3 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="60.9 27.4 86.7" size="24 2 10" material="dirt" color=".30 .22 .15"/>
+					<voxbox pos="61.3 27.6 86.9" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="62.4 27.6 87.2" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="60.8 28.0 86.6" size="26 1 12" material="glass" color=".80 .90 .88 .5"/>
+				</compound>
+				<compound name="Cold frame 4">
+					<voxbox pos="63.9 27.4 86.6" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="63.9 27.4 87.7" size="26 6 1" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="63.9 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="66.4 27.4 86.7" size="1 6 10" template="wood" color=".46 .36 .25"/>
+					<voxbox pos="64.0 27.4 86.7" size="24 2 10" material="dirt" color=".30 .22 .15"/>
+					<voxbox pos="64.5 27.6 87.1" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="65.5 27.6 86.9" size="3 4 3" material="foliage" color=".30 .56 .24"/>
+					<voxbox pos="63.9 28.0 86.6" size="26 1 12" material="glass" color=".80 .90 .88 .5"/>
+				</compound>
+			</group>
+
+			<group name="Row C: glazed plant racks">
+				<compound name="Rack 1">
+					<voxbox pos="54.6 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="57.0 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="54.6 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="57.0 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="54.8 27.9 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="54.8 28.5 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="54.8 29.1 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="54.6 29.4 88.9" size="26 1 6" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="54.8 27.5 89.4" size="22 19 1" material="glass" color=".80 .90 .88 .5"/>
+					<voxbox pos="55.0 28.0 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="56.1 28.6 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="55.5 29.2 89.0" size="3 2 3" material="foliage" color=".28 .55 .23"/>
+				</compound>
+				<compound name="Rack 2">
+					<voxbox pos="57.7 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="60.1 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="57.7 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="60.1 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="57.9 27.9 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="57.9 28.5 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="57.9 29.1 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="57.7 29.4 88.9" size="26 1 6" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="57.9 27.5 89.4" size="22 19 1" material="glass" color=".80 .90 .88 .5"/>
+					<voxbox pos="58.1 28.0 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="59.2 28.6 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="58.6 29.2 89.0" size="3 2 3" material="foliage" color=".28 .55 .23"/>
+				</compound>
+				<compound name="Rack 3">
+					<voxbox pos="60.8 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="63.2 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="60.8 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="63.2 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="61.0 27.9 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="61.0 28.5 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="61.0 29.1 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="60.8 29.4 88.9" size="26 1 6" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="61.0 27.5 89.4" size="22 19 1" material="glass" color=".80 .90 .88 .5"/>
+					<voxbox pos="61.2 28.0 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="62.3 28.6 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="61.7 29.2 89.0" size="3 2 3" material="foliage" color=".28 .55 .23"/>
+				</compound>
+				<compound name="Rack 4">
+					<voxbox pos="63.9 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="66.3 27.4 88.9" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="63.9 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="66.3 27.4 89.3" size="2 20 2" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="64.1 27.9 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="64.1 28.5 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="64.1 29.1 88.9" size="22 1 5" template="wood" color=".60 .47 .32"/>
+					<voxbox pos="63.9 29.4 88.9" size="26 1 6" template="wood" color=".52 .40 .27"/>
+					<voxbox pos="64.1 27.5 89.4" size="22 19 1" material="glass" color=".80 .90 .88 .5"/>
+					<voxbox pos="64.3 28.0 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="65.4 28.6 89.0" size="3 3 3" material="foliage" color=".28 .55 .23"/>
+					<voxbox pos="64.8 29.2 89.0" size="3 2 3" material="foliage" color=".28 .55 .23"/>
+				</compound>
+			</group>
+		</group>
+
+		<group name="Dividing screen">
+			<!-- Height zone x 52.3 to 68.45, z 82.9 to 83.7: the screen line only, clear
+			     of the panes (z 81.8 to 82.1), the bay (z 84.5 on) and the east wall. -->
+			<trigger tags="dc_villa_screen_zone" pos="60.375 27.45 83.3" type="box" size="16.15 3 .8"/>
+			<location tags="dc_villa_screen_floor" pos="60.4 27.4 83.3"/>
+			<compound name="Screen section 1">
+				<voxbox pos="52.4 27.4 83.2" size="40 5 2" template="wood" color=".30 .40 .32"/>
+				<voxbox pos="52.4 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="54.3 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="56.2 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="52.6 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="54.5 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="52.4 29.4 83.2" size="40 2 2" template="wood" color=".82 .38 .18"/>
+			</compound>
+			<compound name="Screen section 2">
+				<voxbox pos="56.4 27.4 83.2" size="40 5 2" template="wood" color=".30 .40 .32"/>
+				<voxbox pos="56.4 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="58.3 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="60.2 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="56.6 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="58.5 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="56.4 29.4 83.2" size="40 2 2" template="wood" color=".82 .38 .18"/>
+			</compound>
+			<compound name="Screen section 3">
+				<voxbox pos="60.4 27.4 83.2" size="40 5 2" template="wood" color=".30 .40 .32"/>
+				<voxbox pos="60.4 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="62.3 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="64.2 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="60.6 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="62.5 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="60.4 29.4 83.2" size="40 2 2" template="wood" color=".82 .38 .18"/>
+			</compound>
+			<compound name="Screen section 4">
+				<voxbox pos="64.4 27.4 83.2" size="40 5 2" template="wood" color=".30 .40 .32"/>
+				<voxbox pos="64.4 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="66.3 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="68.2 27.4 83.2" size="2 22 2" template="wood" color=".82 .38 .18"/>
+				<voxbox pos="64.6 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="66.5 27.9 83.3" size="17 15 1" material="glass" color=".80 .90 .88 .5"/>
+				<voxbox pos="64.4 29.4 83.2" size="40 2 2" template="wood" color=".82 .38 .18"/>
+			</compound>
+		</group>
+
+		<group name="Retained panes">
+			<!-- Bonus seals: three gold-tinted panes, each its own shape, on low sills. -->
+			<voxbox pos="55.45 27.4 81.8" size="11 2 3" template="wood" color=".30 .40 .32"/>
+			<voxbox name="Pane seal A" pos="55.5 27.6 81.9" size="10 7 1" material="glass" color=".95 .80 .30 .55" tags="dc_villa_pane"/>
+			<voxbox pos="59.45 27.4 81.8" size="11 2 3" template="wood" color=".30 .40 .32"/>
+			<voxbox name="Pane seal B" pos="59.5 27.6 81.9" size="10 7 1" material="glass" color=".95 .80 .30 .55" tags="dc_villa_pane"/>
+			<voxbox pos="63.45 27.4 81.8" size="11 2 3" template="wood" color=".30 .40 .32"/>
+			<voxbox name="Pane seal C" pos="63.5 27.6 81.9" size="10 7 1" material="glass" color=".95 .80 .30 .55" tags="dc_villa_pane"/>
+		</group>
+
+		<body name="Garden entrance cabinet" tags="dc_villa_fuel unbreakable" pos="50.0 27.4 77.3">
+			<voxbox pos="-.3 0 -.3" size="6 12 6" template="metal" color=".62 .16 .12"/>
+			<voxbox pos=".3 .6 -.2" size="1 3 4" template="metal" color=".90 .75 .20" pbr="0 0 0 1"/>
+		</body>
+
+		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="50.4 27.4 75.9">
+			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
+			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
+			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
+		</body>
+		<location tags="dc_handoff_marker" pos="50.4 29.5 75.9"/>
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="51.0 27.4 80.8" rot="0 -135 0"/>
+			<location tags="dc_spawn" pos="51.8 27.4 80.8" rot="0 -135 0"/>
+			<location tags="dc_spawn" pos="51.0 27.4 81.6" rot="0 -135 0"/>
+			<location tags="dc_spawn" pos="51.8 27.4 81.6" rot="0 -135 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="51.6 27.4 75.9">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+	<!-- footprint grid dc_villa_bay_column: generated by tools/footprint_grid.py; do not edit -->
+	<group name="Footprint grid: Planting bay">
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="54.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="55.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="56.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="57.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="58.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="59.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="60.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="61.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="62.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="63.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="64.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="65.875 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.125 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.375 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 84.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 84.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 85.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 85.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 85.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 85.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 86.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 86.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 86.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 86.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 87.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 87.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 87.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 87.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 88.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 88.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 88.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 88.875" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 89.125" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 89.375" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 89.625" type="box" size="0.25 1.75 0.25"/>
+		<trigger tags="dc_villa_bay_column" pos="66.625 27.85 89.875" type="box" size="0.25 1.75 0.25"/>
+	</group>
+	<!-- end footprint grid dc_villa_bay_column -->
+</prefab>
