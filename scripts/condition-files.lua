@@ -7,3 +7,4 @@
 #include "conditions/fire.lua"
 #include "conditions/footprint.lua"
 #include "conditions/deliver.lua"
+#include "conditions/bays.lua"

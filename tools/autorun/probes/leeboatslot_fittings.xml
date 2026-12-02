@@ -1,0 +1,36 @@
+<scene version="2.0.0">
+	<!-- Job 3 (leeboatslot) torch fittings and gauge debris: A30, A31, A32, A34a, A34b
+	     in docs/ASSUMPTIONS.md. The script cuts with MakeHole: a soft-only hole stands in
+	     for the sledge's material class, a soft+medium hole for the blowtorch's.
+	     expect: A30 A31 A32 A34a A34b -->
+	<environment template="sunny"/>
+	<spawnpoint pos="10 0 6"/>
+	<voxbox pos="-4 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<voxbox pos="12 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+
+	<!-- A30: a wood board and a free-standing steel strap (static, in the air). -->
+	<voxbox tags="lee_wood" pos="0 0.5 0" size="10 10 2" template="wood"/>
+	<voxbox tags="lee_metal" pos="3 1.0 0" size="10 1 1" template="metal"/>
+
+	<!-- A31: a steel bar resting only on a timber post; the script destroys the post. -->
+	<voxbox tags="lee_post" pos="8 0 0" size="3 15 3" template="wood"/>
+	<voxbox tags="lee_freed" pos="7.6 1.5 0" size="11 1 1" template="metal"/>
+
+	<!-- A32: a steel bar across two timber posts; the script cuts it twice between them. -->
+	<voxbox pos="12 0 0" size="3 15 3" template="wood"/>
+	<voxbox pos="14 0 0" size="3 15 3" template="wood"/>
+	<voxbox tags="lee_cut" pos="12 1.5 0" size="23 1 1" template="metal"/>
+
+	<!-- A34: loose pieces in a lane cell: a fish crate as in leeboatslot-site.xml and a
+	     2 m strap piece. Box triggers are centred in X/Z. -->
+	<trigger tags="lee_gauge_crate" pos="20 0.1 0" type="box" size="2 1.9 2"/>
+	<body tags="lee_crate" dynamic="true">
+		<voxbox pos="19.5 0 -0.2" size="6 4 4" template="wood"/>
+	</body>
+	<trigger tags="lee_gauge_strap" pos="25 0.1 0" type="box" size="2.4 1.9 2"/>
+	<body tags="lee_strap" dynamic="true">
+		<voxbox pos="24 0 0" size="20 1 1" template="metal"/>
+	</body>
+
+	<script file="MOD/scripts/assume/leeboatslot/fittings.lua"/>
+</scene>
