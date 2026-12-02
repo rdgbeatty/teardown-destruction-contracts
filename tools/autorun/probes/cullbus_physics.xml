@@ -1,0 +1,35 @@
+<scene version="2.0.0">
+	<!-- Job 6 (cullbus) engine assumptions, docs/ASSUMPTIONS.md A60 to A62.
+	     expect: A60 A61 A62
+	     A60: material tiers of the voxbox materials the bus shelter uses.
+	     A61: the stop-flag seal plate (a tagged voxbox in a static compound) is found,
+	          sits at its authored corner, and moves past the seal tolerance when its
+	          timber pole is cut.
+	     A62: a static compound (steel posts, timber wall, roof slab) stays up while the
+	          wall still stands on the floor, and drops once the wall is cut too.
+	     Script: scripts/assume/cullbus/physics.lua. Floor top is y 0. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+
+	<!-- A60: 0.4 m cubes, 1 m apart. -->
+	<voxbox pos="-3.2 0 -3.2" size="4 4 4" material="wood" tags="cullprobe_wood"/>
+	<voxbox pos="-2.2 0 -3.2" size="4 4 4" material="glass" tags="cullprobe_glass"/>
+	<voxbox pos="-1.2 0 -3.2" size="4 4 4" material="metal" tags="cullprobe_metal"/>
+
+	<!-- A61: the cullbus stop flag (same sizes and materials as cullbus-site.xml). -->
+	<compound>
+		<voxbox name="Flag pole" pos="1.0 0 -3.0" size="2 24 2" material="wood"/>
+		<voxbox name="Stop flag seal" pos="1.2 1.7 -3.0" size="5 6 2" material="metal" tags="cullprobe_plate"/>
+	</compound>
+
+	<!-- A62: a small shelter: two 0.2 m steel posts, a timber wall between them, a timber roof slab. -->
+	<compound>
+		<voxbox name="Post A" pos="3.0 0 -3.0" size="2 20 2" material="metal"/>
+		<voxbox name="Post B" pos="4.8 0 -3.0" size="2 20 2" material="metal"/>
+		<voxbox name="Wall" pos="3.2 0 -2.95" size="16 20 1" material="wood"/>
+		<voxbox name="Roof" pos="2.9 2.0 -3.2" size="22 1 6" material="wood" tags="cullprobe_roof"/>
+	</compound>
+
+	<script file="MOD/scripts/assume/cullbus/physics.lua"/>
+</scene>
