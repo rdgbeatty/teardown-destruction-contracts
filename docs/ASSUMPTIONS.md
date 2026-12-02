@@ -84,6 +84,12 @@ from its reserved range, so parallel work does not collide. Status starts as
 
 | ID | Assumption | Status | Evidence | Test | Relied on by |
 | --- | --- | --- | --- | --- | --- |
+| A30 | A `voxbox` with `template="metal"` is material `metal`, a medium-strength material: a soft-only hole (`MakeHole(p, r, 0, 0)`, the sledge's class) removes no metal voxels but cuts wood, and a soft+medium hole (`MakeHole(p, r, r, 0)`, the torch's class) cuts metal. | Unverified | stock tool texts: sledge "medium damage on weak materials", blowtorch "cuts through metal, wood and plastic" | probe `A30` (`probes/leeboatslot_fittings.xml`) | leeboatslot straps and winch bars as torch fittings |
+| A31 | A static voxbox whose only static contact (a timber post) is destroyed becomes a dynamic body and falls. | Unverified | none (Teardown demolition generally works this way) | probe `A31` (`probes/leeboatslot_fittings.xml`) | leeboatslot sledge route: breaking the heavy posts frees the straps and winch bar |
+| A32 | The piece of a static metal voxbox cut free by two torch-class holes between its supports falls away (no static remnant floats in place). | Unverified | none | probe `A32` (`probes/leeboatslot_fittings.xml`) | leeboatslot torch route: two cuts per strap or bar, about 8 cuts per bay within 20 fuel |
+| A33 | In play, the sledge does not remove `template="metal"` voxels and the blowtorch cuts a 0.1 × 0.1 m strap in about 1 to 1.5 fuel. | Unverified | tool texts as for A30 | hand check by the lead (tools cannot be fired from a script): in leeboatslot, swing the sledge at a strap, then torch one strap end and read the fuel | leeboatslot balance (20 fuel, no refill); the job stays completable by sledge if this is wrong |
+| A34a | `IsTriggerEmpty(cell, true)` counts a loose 0.6 × 0.4 × 0.4 m wood crate (`<body dynamic="true">`) as blocking, not as small debris. | Unverified | none | probe `A34a` (`probes/leeboatslot_fittings.xml`) | leeboatslot difficulty only: the fish crates must be carried out of the gauge |
+| A34b | `IsTriggerEmpty(cell, true)` counts a loose 2 m × 0.1 × 0.1 m steel strap piece as blocking. | Unverified | none | probe `A34b` (`probes/leeboatslot_fittings.xml`) | leeboatslot difficulty only: freed straps and bars must be carried out |
 
 ### Job 4 · villaglass and the footprint kind (A40 to A49)
 
