@@ -94,6 +94,12 @@ from its reserved range, so parallel work does not collide. Status starts as
 
 | ID | Assumption | Status | Evidence | Test | Relied on by |
 | --- | --- | --- | --- | --- | --- |
+| A50 | A dynamic body's frame is its `<body>` element: (a) `GetBodyTransform` at init returns the authored pos; (b) a child voxbox's `GetShapeLocalTransform` pos is its authored pos; (c) after the body tumbles, `TransformToParentPoint(GetBodyTransform(b), p)` maps a body-local point onto the matching shape's world position, and `QuatRotateVec(rot, up)` agrees with it. | Unverified | none | probe `A50a`/`A50b`/`A50c` (`probes/deliver_cart.xml`) | `deliver` extremities and tilt; mallaisle cart points |
+| A51 | `GetBodyVelocity` / `GetBodyAngularVelocity` read a falling body as moving (above 0.5 m/s) and a settled body as at rest (at most 0.1 m/s and 0.2 rad/s) within about 4 s of a 1.2 m drop. | Unverified | none | probe `A51a`/`A51b` (`probes/deliver_cart.xml`) | `deliver` rest check and dwell timer |
+| A52 | `FindBodies(tag)` finds a `<body dynamic="true">` by its tag, `FindShapes(tag)` finds a tagged voxbox in it, `GetShapeBody(shape)` returns that body, and `IsBodyDynamic` is true. | Unverified | none | probe `A52` (`probes/deliver_cart.xml`) | `deliver` load (one named item, its core seal) |
+| A53 | `MakeHole` in a dynamic body's tagged shape lowers `GetShapeVoxelCount`; the shape keeps a valid handle and its body. | Unverified | none | probe `A53` (`probes/deliver_cart.xml`) | `deliver` intact check (95% of core voxels, still on the item) |
+| A54 | One player on foot can carry or push the stock cart (wood deck, metal handle, about 90 voxels) through the 2 m dogleg into the end bay. | Unverified | none | hand check in the mallaisle playthrough; the `deliver_cart` probe logs `A54 info: stock cart mass` | mallaisle bonus |
+| A55 | A layer `<instance>` directly under a `<scene rot="0 180 0">` lands in the same frame as the scene's other direct children (The Evertides Mall's root has that rotation), and its box triggers stay axis-aligned. | Unverified | none | probe `A55` (`probes/mallaisle_rootrot.xml`); it also logs whether the root rotation applies at all | every coordinate in `mallaisle-site.xml` and the arrival spawn |
 
 ### Job 6 · cullbus (A60 to A69)
 

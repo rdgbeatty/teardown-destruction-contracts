@@ -1,0 +1,16 @@
+<scene version="2.0.0" rot="0 180 0">
+	<!-- A55 (docs/ASSUMPTIONS.md, job 5): The Evertides Mall's <scene> carries
+	     rot="0 180 0", and the career scene appends the mallaisle job layer as an
+	     <instance> directly under <scene>. This scene has the same root rotation,
+	     a location directly under <scene> and an identical one in an instanced
+	     layer; both must land at the same world position, and the layer's box
+	     trigger must stay axis-aligned. The log says whether the root rotation
+	     applies at all.
+	     expect: A55 -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<location tags="probe_direct" pos="3 1 5"/>
+	<instance file="MOD/scripts/assume/deliver/rotated_layer.xml"/>
+	<script file="MOD/scripts/assume/deliver/rootrot.lua"/>
+</scene>
