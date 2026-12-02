@@ -184,7 +184,20 @@ def test_solo_loop():
     back.tick()
     back.e.reg["level.democareer.office.request"] = "launch:leeboatslot"
     back.tick()
-    check(back.e.started is None, "an unbuilt contract can be read but not launched")
+    check(back.e.started is not None and back.e.started[1] == "demolitioncareerleeboatslot",
+          "job 3 launches from the HQ")
+
+    # A catalog stub (job 7) can be read once unlocked but not launched.
+    unlocked = ";".join("best.%s=1" % i for i in ("beachshade", "cullbus", "leeboatslot", "mallaisle",
+                                                   "marinaclearance", "villaglass"))
+    stub = office({RECORD: "1;" + unlocked})
+    stub.e.screen = 2
+    stub.e.reg["level.democareer.office.request"] = "read:marinaboatdoor"
+    stub.tick()
+    stub.e.reg["level.democareer.office.request"] = "launch:marinaboatdoor"
+    stub.tick()
+    check("mail.marinaboatdoor=1" in stub.reg(RECORD) and stub.e.started is None,
+          "an unbuilt contract can be read but not launched")
 
 
 def test_marina_regression():
