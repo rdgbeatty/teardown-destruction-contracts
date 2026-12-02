@@ -99,7 +99,12 @@ local function draw(contract)
 		end
 		local hint = shared.jobHint
 		if not hint and shared.requiredLost then
-			hint = "A required item was lost. The host can abandon and retry."
+			local lost = shared.lostName or "A required item"
+			if IsMultiplayer() then
+				hint = lost .. " was lost. The host can abandon at the red post and retry."
+			else
+				hint = lost .. " was lost. Abandon from the pause menu and accept the job again."
+			end
 		elseif not hint then
 			hint = shared.requirementsMet and "Submit the job at the green handoff post."
 				or "Complete the required work, then submit the job."

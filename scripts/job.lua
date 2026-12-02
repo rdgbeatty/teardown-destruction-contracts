@@ -29,6 +29,7 @@ local function sampleObjectives()
 	shared.markers = snapshot.markers
 	shared.requirementsMet = snapshot.requirementsMet
 	shared.requiredLost = snapshot.requiredLost
+	shared.lostName = snapshot.lostName
 	return snapshot.points, snapshot.requirementsMet
 end
 

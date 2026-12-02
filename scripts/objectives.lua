@@ -85,6 +85,7 @@ end
 --   points          points of every passing award
 --   requirementsMet every required award passes
 --   requiredLost    a required condition of a permanentLoss kind failed
+--   lostName        the name of the first such condition, for the HUD
 local function sample(contract, targets)
 	local snapshot = { awards = {}, markers = {}, points = 0, requirementsMet = true, requiredLost = false }
 	for awardIndex, award in ipairs(contract.awards) do
@@ -99,6 +100,7 @@ local function sample(contract, targets)
 				snapshot.markers[#snapshot.markers + 1] = marker
 			end
 			if award.required and kind.permanentLoss and not pass then
+				snapshot.lostName = snapshot.lostName or condition.name
 				snapshot.requiredLost = true
 			end
 		end

@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harness import MOD, Engine, RECORD, check, start  # noqa: E402
+from harness import occupy_footprint, set_footprint_share, MOD, Engine, RECORD, check, start  # noqa: E402
 from test_kind_deliver import DELIVER_STUBS  # noqa: E402
 
 LAYER = "mallaisle-site.xml"
@@ -151,6 +151,9 @@ def job_engine(registry=None):
     engine.load("career.lua", before_main=FAKE_FOOTPRINT)
     cart = engine.handle("dc_mall_cart", "body")
     engine.e.shapeBody[engine.handle("dc_mall_cart_core")] = cart
+    if not engine.lua.eval("ObjectiveKinds.footprint.fake"):
+        for zone in ("dc_mall_run_a", "dc_mall_run_b"):
+            occupy_footprint(engine, zone)  # the real kind's load baseline
     return engine, cart
 
 
@@ -161,6 +164,8 @@ def lane_cells(engine):
 def set_footprint(engine, a, b):
     engine.e.footprint["dc_mall_run_a"] = a
     engine.e.footprint["dc_mall_run_b"] = b
+    set_footprint_share(engine, "dc_mall_run_a", a)  # the real kind (job 4)
+    set_footprint_share(engine, "dc_mall_run_b", b)
 
 
 def submit(engine):

@@ -14,7 +14,7 @@ import os
 import xml.etree.ElementTree as ET
 
 import harness
-from harness import Engine, RECORD, check, office, start
+from harness import occupy_footprint, set_footprint_share, Engine, RECORD, check, office, start
 
 LAYER = "cullbus-site.xml"
 SITE = os.path.join(harness.MOD, LAYER)
@@ -58,6 +58,10 @@ def prime_footprint(engine, cleared):
     fake = engine.lua.globals().CullbusTestFootprint
     if fake is not None:
         fake.cleared = cleared
+    elif engine.lua.globals().server.targets is None:
+        occupy_footprint(engine, "dc_cullbus_footprint")  # before load: the whole grid is the baseline
+    else:
+        set_footprint_share(engine, "dc_cullbus_footprint", cleared)
 
 
 def site(registry=None, multiplayer=False, players=(0,), cleared=0.0):
@@ -244,7 +248,7 @@ def test_briefing():
     check("Lower Shelter to 0.6 m" in texts, "the briefing lists the shelter height")
     check("Open Boarding strip 2.0 × 2.5 m" in texts, "the briefing lists the boarding strip")
     # Current shared seal wording for a single seal (see the job 6 report).
-    check("Keep all 1 Stop flag intact" in texts, "the briefing lists the stop flag seal")
+    check("Keep the Stop flag intact" in texts, "the briefing lists the stop flag seal")
     check("Bonus  +2   Shelter footprint" in texts, "the briefing shows the bonus")
 
 
@@ -335,7 +339,8 @@ def test_flag_loss():
     check(not awards[1]["pass"] and awards[1].conditions[3].text == "0 / 1 intact", "a 10% loss loses the flag")
     check(shared(engine).requiredLost is True, "a lost flag is a permanent required loss")
     texts = engine.draw()
-    check("A required item was lost. The host can abandon and retry." in texts, "the HUD offers the retry")
+    check("Stop flag was lost. Abandon from the pause menu and accept the job again." in texts,
+          "the HUD names the lost flag and offers the retry")
     check(any(m.text == "Seal lost" for m in shared(engine).markers.values()), "the flag marker reads Seal lost")
     check(submit(engine) is None, "the handoff refuses a run without the flag")
 

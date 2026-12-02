@@ -27,6 +27,7 @@ Usage (from WSL, with lupa installed for the offline checks):
     python3 tools/run_ingame.py smoke         # hq, then every probe, in one launch (Play Demolition Career)
     python3 tools/run_ingame.py jobs          # launch every playable contract from the HQ terminal
                                               # (Play Demolition Career; savegame.xml backed up and restored)
+    python3 tools/run_ingame.py full          # jobs, then every probe, in one launch
     python3 tools/run_ingame.py all           # assumptions, then hq: two launches
     python3 tools/run_ingame.py --collect     # debug lines from the last level played by hand
 """
@@ -158,6 +159,9 @@ PLANS = {
     # Launches each playable contract through the HQ terminal and back, with a
     # fixture career record: savegame.xml is backed up and restored byte for byte.
     "jobs": ("Demolition Career", None),  # BOOT + launch_steps(--jobs)
+    # One launch: every contract through the HQ terminal, then every probe scene
+    # (probes belong to the autorun mod, M9, so they come last).
+    "full": ("Demolition Career", None),  # BOOT + launch_steps(--jobs) + probe_steps(--probes)
 }
 SEQUENCES = {"all": ["assumptions", "hq"]}
 
@@ -350,10 +354,10 @@ def run_plan(name, folder, timeout, probes=None, jobs=None):
         steps = BOOT + probe_steps(probes)
     elif name == "smoke":
         steps = BOOT + HQ + probe_steps(probes)
-    elif name == "jobs":
-        steps = BOOT + launch_steps(jobs)
+    elif name in ("jobs", "full"):
+        steps = BOOT + launch_steps(jobs) + (probe_steps(probes) if name == "full" else [])
         guard = [s["contract"] for s in steps if s["kind"] == "launch"]
-        timeout = max(timeout, 90 + 40 * len(guard))
+        timeout = max(timeout, 90 + 40 * len(guard) + 15 * (len(steps) - len(guard) - 1))
     deploy_autorun()
     run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     plan = {"runId": run_id, "steps": steps}

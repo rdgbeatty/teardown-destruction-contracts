@@ -51,6 +51,9 @@ local function summary(condition)
 	if condition.keep < condition.count then
 		return string.format("Keep %d of %d %s", condition.keep, condition.count, condition.name)
 	end
+	if condition.count == 1 then
+		return "Keep the " .. condition.name .. " intact"
+	end
 	return string.format("Keep all %d %s intact", condition.count, condition.name)
 end
 
