@@ -1,8 +1,8 @@
 """The deliver condition kind (scripts/conditions/deliver.lua) on a small test layer.
 
-The mock engine (harness.ENGINE) models only verified behaviour, so this file
+The mock engine (mock_engine.ENGINE) models only verified behaviour, so this file
 stubs the engine calls the kind needs that are still Unverified, each named by
-its assumption ID in docs/ASSUMPTIONS.md:
+its assumption ID in docs/assumptions/job-mallaisle.md:
   A50  GetBodyTransform with rotation, TransformToParentPoint, QuatRotateVec,
        TransformToLocalTransform (pure transform maths)
   A51  GetBodyVelocity, GetBodyAngularVelocity (engine.velocity / engine.spin)

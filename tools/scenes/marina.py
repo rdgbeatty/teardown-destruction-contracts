@@ -1,6 +1,6 @@
 # Job 1 · marinaclearance · West Point Marina. Job layer: marina-yard.xml.
 # Job 7 (marinaboatdoor) will need its own scene file and spec; gate the
-# marina-yard.xml instance to job 1 then (MISSION_CATALOG.md, step 2).
+# marina-yard.xml instance to job 1 then (docs/missions/implementation.md, step 2).
 SCENE = {
     "file": "marina.xml",
     "map": "westpointmarina",

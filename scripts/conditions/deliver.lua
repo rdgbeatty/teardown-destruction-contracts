@@ -15,7 +15,7 @@
 --   place        optional briefing name of the destination
 -- The condition is live: a fresh evaluation (also the one at handoff) needs the
 -- item inside, at rest and intact now, and the dwell timer (tick) full.
--- Engine behaviour this relies on: A50 to A54 in docs/ASSUMPTIONS.md.
+-- Engine behaviour this relies on: A50 to A54 in docs/assumptions/job-mallaisle.md.
 
 local defaultDwell = 2
 local restSpeed = 0.1 -- m/s

@@ -2,7 +2,7 @@
 
 #include "../probelog.lua"
 
--- Deliver kind assumptions A50 to A54 (docs/ASSUMPTIONS.md, job 5).
+-- Deliver kind assumptions A50 to A54 (docs/assumptions/job-mallaisle.md).
 local dropPos = Vec(0, 1.2, -3)
 local deckLocal = Vec(-0.5, 0.1, -0.3)
 

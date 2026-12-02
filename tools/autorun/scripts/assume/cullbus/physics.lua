@@ -2,7 +2,7 @@
 
 #include "../probelog.lua"
 
--- Job 6 (cullbus) probes, scene probes/cullbus_physics.xml. docs/ASSUMPTIONS.md A60 to A62.
+-- Job 6 (cullbus) probes, scene probes/cullbus_physics.xml. docs/assumptions/job-cullbus.md A60 to A62.
 -- MakeHole(position, soft, medium, hard) stands in for the tools: the sledge
 -- breaks soft materials, the blowtorch cuts through weak metal too.
 

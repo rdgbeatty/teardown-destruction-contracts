@@ -1,4 +1,4 @@
--- frustmarket: see docs/MISSION_CATALOG.md.
+-- frustmarket: see docs/missions/frustmarket.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

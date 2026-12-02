@@ -3,10 +3,11 @@
 You are building one Demolition Career contract (a Teardown mod) in your own
 git worktree, in parallel with other agents building other contracts. The lead
 session integrates your branch, runs the game and talks to the user. Read, in
-order: `docs/HANDOFF.md`, `docs/ASSUMPTIONS.md`, your job in
-`docs/MISSION_CATALOG.md` (and its "Objective rules for the coding agent"
-section), then `scripts/missions/beachshade.lua` and `beach-shade.xml` as a
-complete worked example.
+order: `docs/HANDOFF.md`; `docs/ASSUMPTIONS.md` (the index) and the topic files
+under `docs/assumptions/` that your work touches; `docs/MISSION_CATALOG.md`,
+your job's `docs/missions/<id>.md` and `docs/missions/objective-rules.md`; then
+`scripts/missions/beachshade.lua` and `beach-shade.xml` as a complete worked
+example.
 
 ## Hard rules
 
@@ -15,10 +16,10 @@ complete worked example.
    Play. Write probes and in-game checks; the lead runs them.
 2. **Edit only the files you own** (listed in your job brief). Everything else
    is shared. If you need a change to a shared file (`scripts/objectives.lua`,
-   `tools/harness.py`, `career.lua`, another kind, the autorun `main.lua`,
+   `tools/harness.py` and its parts, `career.lua`, another kind, the autorun `main.lua`,
    ...), do not make it: describe the exact change in your final report.
 3. **Engine assumptions.** Any engine behaviour your code relies on that is not
-   already Verified in `docs/ASSUMPTIONS.md` goes into your job's section there
+   already Verified in `docs/assumptions/` goes into your job's file there
    as **Unverified**, with an ID from your reserved range, and gets a probe:
    one scene `tools/autorun/probes/<your id>_<topic>.xml` with an
    `expect: <ids>` comment, scripts under
@@ -27,7 +28,7 @@ complete worked example.
    `scripts/assume/player.lua`). Probes run in a bare scene of the autorun mod:
    build the fixture they need with voxboxes, and make each check print the
    measured values in its detail text so a failure is diagnosable from the log.
-   Do not model unverified behaviour in the shared mock (`tools/harness.py`
+   Do not model unverified behaviour in the shared mock (`tools/mock_engine.py`
    `ENGINE`). A test may stub it locally with `Engine(..., extra_lua=...)` or a
    `before_main` snippet, with a comment naming the assumption ID.
 4. **Offline checks stay green** after every step, and you add harness tests:
@@ -39,7 +40,7 @@ complete worked example.
    Your tests go in `tools/tests/test_<your id>.py` (and
    `tools/tests/test_kind_<kind>.py` for a new condition kind) with a `run()`
    function using `from harness import ...` (see `tools/harness.py` and the
-   core tests in `tools/test_career.py`). `$V tools/test_career.py <your id>`
+   core tests in `tools/core_tests/`). `$V tools/test_career.py <your id>`
    runs the core tests plus yours.
 5. **Commit** your work on your worktree's branch (small commits are fine),
    ending each message with

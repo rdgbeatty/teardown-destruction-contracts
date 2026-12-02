@@ -1,4 +1,4 @@
--- islatents: see docs/MISSION_CATALOG.md.
+-- islatents: see docs/missions/islatents.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

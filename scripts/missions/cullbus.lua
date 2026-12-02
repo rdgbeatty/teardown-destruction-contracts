@@ -1,4 +1,4 @@
--- cullbus: see docs/MISSION_CATALOG.md. Job layer: cullbus-site.xml.
+-- cullbus: see docs/missions/cullbus.md. Job layer: cullbus-site.xml.
 -- The guaranteed route uses the blowtorch on the steel posts and timetable
 -- legs and the sledge on the timber and glass. Balanced at the job 6 minimum
 -- (18 points: sledge, spray can, extinguisher, 20-fuel blowtorch, shotgun,

@@ -1,6 +1,6 @@
 """Run in-game smoke tests unattended and report the results.
 
-How it works (see docs/ASSUMPTIONS.md, M1-M6):
+How it works (see docs/assumptions/test-runner.md, M1-M6):
   1. Run the offline checks (check_globals.py, test_career.py, test_autorun.py)
      and stop if any fail.
   2. Write a test plan into the Demolition Career Autorun mod (plan.lua).
@@ -131,7 +131,7 @@ def launch_steps(contracts=None):
     return steps
 
 
-# Minimum required points per job (MISSION_CATALOG.md); other jobs count 1.
+# Minimum required points per job (docs/missions/score-and-supplies.md); other jobs count 1.
 REQUIRED_POINTS = {"marinaclearance": 2, "beachshade": 3, "leeboatslot": 4, "villaglass": 4,
                    "mallaisle": 5, "cullbus": 5}
 

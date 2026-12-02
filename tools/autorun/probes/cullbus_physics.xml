@@ -1,5 +1,5 @@
 <scene version="2.0.0">
-	<!-- Job 6 (cullbus) engine assumptions, docs/ASSUMPTIONS.md A60 to A62.
+	<!-- Job 6 (cullbus) engine assumptions, docs/assumptions/job-cullbus.md A60 to A62.
 	     expect: A60 A61 A62
 	     A60: material tiers of the voxbox materials the bus shelter uses.
 	     A61: the stop-flag seal plate (a tagged voxbox in a static compound) is found,

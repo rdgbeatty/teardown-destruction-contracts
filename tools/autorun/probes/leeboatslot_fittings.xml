@@ -1,6 +1,6 @@
 <scene version="2.0.0">
 	<!-- Job 3 (leeboatslot) torch fittings and gauge debris: A30, A31, A32, A34a, A34b
-	     in docs/ASSUMPTIONS.md. The script cuts with MakeHole: a soft-only hole stands in
+	     in docs/assumptions/job-leeboatslot.md. The script cuts with MakeHole: a soft-only hole stands in
 	     for the sledge's material class, a soft+medium hole for the blowtorch's.
 	     expect: A30 A31 A32 A34a A34b -->
 	<environment template="sunny"/>

@@ -1,5 +1,5 @@
 <scene version="2.0.0">
-	<!-- Footprint kind measurement probes (docs/ASSUMPTIONS.md, job 4, A40 to A46).
+	<!-- Footprint kind measurement probes (docs/assumptions/job-villaglass.md, A40 to A46).
 	     Thin column triggers tested with IsTriggerEmpty(column, true), as
 	     scripts/conditions/footprint.lua does. Floor top is y 0. Each check prints
 	     its measured values; the script is scripts/assume/footprint/columns.lua.

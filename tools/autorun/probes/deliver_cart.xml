@@ -1,5 +1,5 @@
 <scene version="2.0.0">
-	<!-- Deliver kind probes (docs/ASSUMPTIONS.md, job 5, A50 to A54).
+	<!-- Deliver kind probes (docs/assumptions/job-mallaisle.md, A50 to A54).
 	     expect: A50a A50b A50c A51a A51b A52 A53
 	     Two copies of the mallaisle stock cart (mallaisle-site.xml): one dropped
 	     tilted from 1.2 m so it falls, tumbles and settles (pose, velocity), one

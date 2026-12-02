@@ -1,4 +1,4 @@
--- quilezsignoff: see docs/MISSION_CATALOG.md.
+-- quilezsignoff: see docs/missions/quilezsignoff.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

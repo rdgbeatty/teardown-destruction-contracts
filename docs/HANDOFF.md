@@ -1,7 +1,8 @@
 # Handoff: state as of 2026-11-30 (architecture pass)
 
-Read this first, then `docs/ASSUMPTIONS.md`. The mission specs are in
-`docs/MISSION_CATALOG.md` and the milestone plan is in `docs/PLAN.md`.
+Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
+mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
+`docs/missions/`) and the milestone plan is in `docs/PLAN.md`.
 
 ## Where things stand
 
@@ -80,8 +81,8 @@ All tools run from WSL in the mod folder and need `lupa`:
 | Tool | What it does |
 | --- | --- |
 | `tools/tdlua.py` | Engine loading rules shared by all tools (install path, include resolution, chunk splitting) |
-| `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` models only verified behaviour; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
-| `tools/test_career.py` | Core career tests, scene-spec checks, then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
+| `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` (`tools/mock_engine.py`) models only verified behaviour; layers are parsed by `tools/layer_parser.py`; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
+| `tools/test_career.py` | Core career tests and scene-spec checks (`tools/core_tests/`), then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
 | `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads globals from the bytecode: undefined or accidental globals, broken includes, duplicate includes, missing scene script paths. `--mod tools/autorun` checks the autorun mod |
 | `tools/test_autorun.py` | Offline test of the autorun state machine |
 | `tools/import_map.py` | Copies an official map into `maps/<namespace>/` with namespaced `MOD/` paths. Editor metadata (`name="instance=..."`) is ignored |
@@ -136,7 +137,7 @@ career record that unlocks them and restores `savegame.xml` afterwards.
 - Runs 20261202-081131 (`full`) and 20261202-082204: jobs 1 to 6 launch from
   the HQ terminal and load with `job init, error nil`; footprint baselines
   585/1100 (villaglass), 120/120 per shelf run (mallaisle), 476/476
-  (cullbus). Probe results are in ASSUMPTIONS.md (A17, A18, A30 to A62).
+  (cullbus). Probe results are in docs/assumptions/ (A17, A18, A30 to A62).
 
 ### Hand checks still owed (playthroughs)
 

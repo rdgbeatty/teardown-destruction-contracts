@@ -1,4 +1,4 @@
--- mallaisle: see docs/MISSION_CATALOG.md. Job layer: mallaisle-site.xml.
+-- mallaisle: see docs/missions/mallaisle.md. Job layer: mallaisle-site.xml.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.mallaisle = {
 	sceneId = "demolitioncareermallaisle",

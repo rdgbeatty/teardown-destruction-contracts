@@ -1,4 +1,4 @@
--- fruststage: see docs/MISSION_CATALOG.md.
+-- fruststage: see docs/missions/fruststage.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

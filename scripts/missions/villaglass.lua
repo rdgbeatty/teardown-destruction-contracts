@@ -1,4 +1,4 @@
--- villaglass: see docs/MISSION_CATALOG.md. Job layer: villaglass-site.xml.
+-- villaglass: see docs/missions/villaglass.md. Job layer: villaglass-site.xml.
 -- The planting-bay footprint grid is generated into the layer by
 -- tools/footprint_grid.py villaglass.
 CareerCatalog = CareerCatalog or {}

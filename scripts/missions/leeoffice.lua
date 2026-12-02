@@ -1,4 +1,4 @@
--- leeoffice: see docs/MISSION_CATALOG.md.
+-- leeoffice: see docs/missions/leeoffice.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

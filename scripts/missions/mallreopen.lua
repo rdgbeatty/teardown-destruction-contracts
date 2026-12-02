@@ -1,4 +1,4 @@
--- mallreopen: see docs/MISSION_CATALOG.md.
+-- mallreopen: see docs/missions/mallreopen.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

@@ -1,4 +1,4 @@
--- cullhalfhouse: see docs/MISSION_CATALOG.md.
+-- cullhalfhouse: see docs/missions/cullhalfhouse.md.
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}

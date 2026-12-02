@@ -1,4 +1,4 @@
--- leeboatslot: see docs/MISSION_CATALOG.md. Job layer: leeboatslot-site.xml.
+-- leeboatslot: see docs/missions/leeboatslot.md. Job layer: leeboatslot-site.xml.
 -- The crew opens either striped bay of the rebuilt fishing house (bays kind);
 -- the window frames of the bay they leave standing are the bonus.
 CareerCatalog = CareerCatalog or {}

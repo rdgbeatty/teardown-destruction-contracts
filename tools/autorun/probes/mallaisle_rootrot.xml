@@ -1,5 +1,5 @@
 <scene version="2.0.0" rot="0 180 0">
-	<!-- A55 (docs/ASSUMPTIONS.md, job 5): The Evertides Mall's <scene> carries
+	<!-- A55 (docs/assumptions/job-mallaisle.md): The Evertides Mall's <scene> carries
 	     rot="0 180 0", and the career scene appends the mallaisle job layer as an
 	     <instance> directly under <scene>. This scene has the same root rotation,
 	     a location directly under <scene> and an identical one in an instanced

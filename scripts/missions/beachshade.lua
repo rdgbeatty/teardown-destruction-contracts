@@ -1,4 +1,4 @@
--- beachshade: see docs/MISSION_CATALOG.md.
+-- beachshade: see docs/missions/beachshade.md.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.beachshade = {
 	sceneId = "demolitioncareerbeachshade",
