@@ -1,0 +1,81 @@
+<scene version="2.0.0">
+	<!-- Stock structures: can a mission measure official map props and rotated landmarks?
+	     docs/assumptions/stock-structures.md A70 to A78.
+	     expect: A70 A71 A72 A73 A74 A75 A76 A77 A78
+	     A70: a standing shelter built like Cullington's stock bus shelter (prop voxboxes
+	          jointed to each other and to the static floor) under the demolition filter.
+	     A71: a standing, unjointed prop voxbox under the demolition filter
+	          (a <body dynamic="true"> and a static control are logged alongside).
+	     A72: a standing built-in prop asset (the mall's storage shelf) under the filter.
+	     A73: a tagged prop cut in two: do both pieces keep the tag?
+	     A74: GetShapeBounds follows a prop that is knocked over.
+	     A75: a box trigger with its own rot is tested as a rotated box.
+	     A76: a box trigger inside a rotated group is tested as a rotated box.
+	     A77: GetTriggerBounds of a rotated trigger is the world box around it.
+	     A78: a tags attribute on a built-in <vox prop="true"> is found by FindShapes.
+	     Script: scripts/assume/stockprops/props.lua. Floor top is y 0.
+	     Nothing here is copied from a Tuxedo Labs map: the shelter only follows the
+	     stock arrangement, and the shelf is referenced by its BUILT-IN path. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 -8"/>
+	<voxbox pos="-16 -0.2 -16" size="320 2 320" template="concrete" tags="unbreakable"/>
+
+	<!-- A70: 2 x 3 m shelter. Four 0.3 m steel posts, 2.5 m tall, each jointed at the
+	     floor and at the roof (weak rotation, as the stock posts); a timber roof slab on top. -->
+	<voxbox name="Post" pos="-12.0 0 -1.5" size="3 25 3" prop="true" material="metal" tags="stockprobe_post">
+		<joint pos="0.15 2.5 0.15" rotstrength="0.01"/>
+		<joint pos="0.15 0.0 0.15" rotstrength="0.01"/>
+	</voxbox>
+	<voxbox name="Post" pos="-10.3 0 -1.5" size="3 25 3" prop="true" material="metal">
+		<joint pos="0.15 2.5 0.15" rotstrength="0.01"/>
+		<joint pos="0.15 0.0 0.15" rotstrength="0.01"/>
+	</voxbox>
+	<voxbox name="Post" pos="-12.0 0 1.2" size="3 25 3" prop="true" material="metal">
+		<joint pos="0.15 2.5 0.15" rotstrength="0.01"/>
+		<joint pos="0.15 0.0 0.15" rotstrength="0.01"/>
+	</voxbox>
+	<voxbox name="Post" pos="-10.3 0 1.2" size="3 25 3" prop="true" material="metal">
+		<joint pos="0.15 2.5 0.15" rotstrength="0.01"/>
+		<joint pos="0.15 0.0 0.15" rotstrength="0.01"/>
+	</voxbox>
+	<voxbox name="Roof" pos="-12.1 2.5 -1.6" size="22 1 32" prop="true" material="wood" tags="stockprobe_roof"/>
+	<trigger tags="stockprobe_shelter_zone" pos="-11.05 0.1 0.0" type="box" size="3.0 3.0 4.0"/>
+
+	<!-- A71: 1 x 1.5 x 0.5 m prop voxbox, a dynamic body of the same size, and a static control. -->
+	<voxbox name="Prop block" pos="-6.5 0 -0.25" size="10 15 5" prop="true" material="wood" tags="stockprobe_propblock"/>
+	<trigger tags="stockprobe_prop_zone" pos="-6.0 0.1 0.0" type="box" size="1.6 2.0 1.0"/>
+	<body name="Dynamic body block" pos="-3.0 0 0" dynamic="true">
+		<voxbox pos="-0.5 0 -0.25" size="10 15 5" material="wood" tags="stockprobe_bodyblock"/>
+	</body>
+	<trigger tags="stockprobe_body_zone" pos="-3.0 0.1 0.0" type="box" size="1.6 2.0 1.0"/>
+	<voxbox name="Static block" pos="0.5 0 -0.25" size="10 15 5" material="wood"/>
+	<trigger tags="stockprobe_static_zone" pos="1.0 0.1 0.0" type="box" size="1.6 2.0 1.0"/>
+
+	<!-- A72 and A78: the storage shelf The Evertides Mall stands in its stock room. -->
+	<vox pos="5.0 0 0" prop="true" file="BUILT-IN/vox/furniture/other/storage_industrial_set.vox" object="shelf" tags="stockprobe_shelf"/>
+	<trigger tags="stockprobe_shelf_zone" pos="5.0 0.1 0.0" type="box" size="4.0 3.0 4.0"/>
+
+	<!-- A73: a 0.4 x 2 x 0.4 m tagged prop column, cut through the middle. -->
+	<voxbox name="Split column" pos="9.8 0 -0.2" size="4 20 4" prop="true" material="wood" tags="stockprobe_split"/>
+
+	<!-- A74: a second column, pushed over at the top. -->
+	<voxbox name="Topple column" pos="13.8 0 -0.2" size="4 20 4" prop="true" material="wood" tags="stockprobe_topple"/>
+
+	<!-- A75 to A77: 0.6 x 2 x 4 m box triggers turned 45 degrees about Y. Each pair has one
+	     0.2 m static cube 1 m off the centre in X and in Z: inside the turned box's world
+	     bounds (half extent 1.63 m) for both, inside the turned box itself for only one. -->
+	<trigger tags="stockprobe_rot_a" pos="-8 0.1 8" rot="0 45 0" type="box" size="0.6 2 4"/>
+	<voxbox name="Cube A" pos="-7.1 0 8.9" size="2 4 2" material="masonry"/>
+	<trigger tags="stockprobe_rot_b" pos="-2 0.1 8" rot="0 45 0" type="box" size="0.6 2 4"/>
+	<voxbox name="Cube B" pos="-1.1 0 6.9" size="2 4 2" material="masonry"/>
+	<group name="Turned frame C" pos="4 0 8" rot="0 45 0">
+		<trigger tags="stockprobe_grp_c" pos="0 0.1 0" type="box" size="0.6 2 4"/>
+	</group>
+	<voxbox name="Cube C" pos="4.9 0 8.9" size="2 4 2" material="masonry"/>
+	<group name="Turned frame D" pos="10 0 8" rot="0 45 0">
+		<trigger tags="stockprobe_grp_d" pos="0 0.1 0" type="box" size="0.6 2 4"/>
+	</group>
+	<voxbox name="Cube D" pos="10.9 0 6.9" size="2 4 2" material="masonry"/>
+
+	<script file="MOD/scripts/assume/stockprops/props.lua"/>
+</scene>

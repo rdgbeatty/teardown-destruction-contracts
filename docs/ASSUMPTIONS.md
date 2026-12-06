@@ -46,3 +46,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 4 · villaglass and the footprint kind (A40 to A49)](assumptions/job-villaglass.md) | A40, A41, A42, A43, A44, A45, A46 |
 | [Job 5 · mallaisle and the deliver kind (A50 to A59)](assumptions/job-mallaisle.md) | A50, A51, A52, A53, A54, A55 |
 | [Job 6 · cullbus (A60 to A69)](assumptions/job-cullbus.md) | A60, A61, A62, A63 |
+| [Stock structures (A70 to A79)](assumptions/stock-structures.md) | A70, A71, A72, A73, A74, A75, A76, A77, A78 |
