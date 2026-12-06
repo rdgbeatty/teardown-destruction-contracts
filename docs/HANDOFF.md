@@ -46,8 +46,8 @@ spec `tag` edit (tag official geometry in place), and
 
 Next, in order:
 
-1. ~~Run the probe and record A70 to A79.~~ Done. Open: what the filter's
-   rule really is (A72 against A70/A71), and A73 with a cut that severs.
+1. ~~Run the probe and record A70 to A79.~~ Done. A72 against A70/A71 is
+   explained by mass (A85); A73 was settled by A81 (fragments lose tags).
 2. Tooling session, shaped by the results and by the user's choice of
    rubble measure (below). Whichever is chosen, one measurement shared by
    `height`, `lane`, `footprint` and `bays` should make large piles count,
@@ -65,8 +65,10 @@ decided: propose them, do not write them in as rules. Also wanted: a pointer
 to the tallest remaining piece once the structure is down to rubble, and much
 faster destruction feedback than the 5 s survey (`sampleInterval` in
 `scripts/job.lua`), to revisit after a little playtesting. Engine questions:
-[rubble-height.md](assumptions/rubble-height.md) (A80 to A87, probe
-`rubble_feedback`, not run yet). Proposals made to the user, awaiting
+[rubble-height.md](assumptions/rubble-height.md) (A80 to A87, run
+20261206-175319: height and instant feedback are feasible; vehicles need a
+ray or must leave the zone; tags do not follow fragments; the filter goes
+by mass). Proposals made to the user, awaiting
 decision:
 
 - Pointer: appears once most of a zone's floor (proposed 85% of its columns)

@@ -17,18 +17,19 @@ or its group is turned (A75 to A77), so odd-angle landmarks need only the
 offline tools to learn rotation. The demolition filter ignores a standing
 jointed shelter and standing prop blocks (A70, A71) but counts the built-in
 storage shelf (A72): its rule is not "every dynamic body", and A18's "loose
-bodies of every size" may be a rule about mass or material instead. The plain
+bodies of every size" is a rule about mass (A85: a 300 kg block is ignored, 1125 kg and
+2400 kg blocks are counted). The plain
 test sees every prop. A script can list the loose pieces in a zone with their
 sizes and pick out vehicles (A79), and a fallen prop's bounds follow it
-(A74). Whether a cut prop's pieces keep the tag is still open (A73: the cut
-did not sever the column).
+(A74). A cut prop's fallen piece does not keep the tag (A81, which retried A73
+with a cut that severs).
 
 | ID | Assumption | Status | Evidence | Test | Relied on by |
 | --- | --- | --- | --- | --- | --- |
 | A70 | `IsTriggerEmpty(t, true)` counts a standing shelter built like the stock Cullington one (prop voxboxes jointed to each other and to the static floor) as occupied. | **False** 2026-12-05 | run 20261205-204045: filter empty, plain occupied top 2.55; the shelter stood (roof top 2.62, authored 2.60); post and roof dynamic, `IsBodyJointedToStatic` true, asleep | probe `A70` (`probes/stock_props.xml`) | whether `height`, `lane`, `footprint` and `bays` work on stock jointed props as they are |
 | A71 | `IsTriggerEmpty(t, true)` counts a standing, unjointed prop voxbox (1 × 1.5 × 0.5 m, resting on the floor) as occupied. A `<body dynamic="true">` block and a static control are logged with it. | **False** 2026-12-05 | run 20261205-204045: prop voxbox filter empty, plain occupied top 1.45; the `<body dynamic>` block the same; the static control occupied in both | probe `A71` | as A70, for free-standing props |
 | A72 | `IsTriggerEmpty(t, true)` counts a standing built-in prop asset (`storage_industrial_set.vox`, object `shelf`, `prop="true"`) as occupied. | Verified 2026-12-05 (unexplained) | run 20261205-204045: filter occupied top 1.85, plain the same; the shelf is dynamic, not jointed, asleep, 505 voxels. Contradicts A70 and A71 (a 750-voxel wood block is ignored): the filter's rule is not "every dynamic body". Mass or material may decide it (the shelf is metal; masses were not logged) | probe `A72` | as A70, for stock furniture and shelving |
-| A73 | When a tagged prop shape is cut in two, both pieces carry the tag: `FindShapes(tag, true)` returns two or more shapes. | Inconclusive | run 20261205-204045: one tagged shape before (320 voxels) and after (262 voxels, lying: y -0.02 to 0.42). The hole did not sever the column, it toppled whole, so the split was never tested | probe `A73` | a prop-tracking condition: whether fragments are still found by the tag the scene builder adds |
+| A73 | When a tagged prop shape is cut in two, both pieces carry the tag: `FindShapes(tag, true)` returns two or more shapes. | Inconclusive; settled by A81 (**False**: fragments lose the tag) | run 20261205-204045: one tagged shape before (320 voxels) and after (262 voxels, lying: y -0.02 to 0.42). The hole did not sever the column, it toppled whole, so the split was never tested | probe `A73` | a prop-tracking condition: whether fragments are still found by the tag the scene builder adds |
 | A74 | `GetShapeBounds` follows a prop that is knocked over: a 2 m column's top drops below 0.6 m. | Verified 2026-12-05 | run 20261205-204045: column top 2.02 before the push, 0.42 after | probe `A74` | a prop-tracking condition: "lowered below the limit" from a shape's world bounds |
 | A75 | A box trigger with its own `rot="0 45 0"` is tested as a turned box: of two static cubes inside its world bounds, only the one inside the turned box makes it occupied, and `IsPointInTrigger` agrees. | Verified 2026-12-05 | run 20261205-204045: only the cube inside the turned box occupies it (top 0.35); `IsPointInTrigger` agrees | probe `A75` | measured zones on landmarks at odd angles |
 | A76 | As A75, with the trigger unturned inside a group with `rot="0 45 0"`. | Verified 2026-12-05 | run 20261205-204045: same as A75 with the turn on a parent group | probe `A76` | job layers instanced in a landmark's own frame |
