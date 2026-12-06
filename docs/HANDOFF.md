@@ -49,7 +49,7 @@ Next, in order:
 
 1. Run the probe and record A70 to A78.
 2. Tooling session, shaped by the results. The likely shape is one
-   size-aware measurement shared by `height`, `lane`, `footprint` and
+   pile-density measurement shared by `height`, `lane`, `footprint` and
    `bays`: standing static structure (the stock filter) **plus** every loose
    or prop material in the zone where it piles up past a density limit
    (A79), leaving out vehicles: sum loose voxels per 1 m² floor cell, each
@@ -95,7 +95,7 @@ Next, in order:
   `IsTriggerEmpty(t, true)`, which height, lane, footprint and bays use,
   ignores loose bodies of every size probed (up to a 2 m steel strap and a
   fallen table top). Large pieces should count (design rules above); until a
-  size-aware measurement exists, briefings must not promise that they do.
+  pile-density measurement exists, briefings must not promise that they do.
 - **Co-op:** tested and works. The user played it with friends through a Steam
   Workshop upload (reported 2026-12-02; jobs and build not recorded). The
   automated checks only mock it.
