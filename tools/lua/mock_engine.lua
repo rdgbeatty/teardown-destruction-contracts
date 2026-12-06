@@ -36,6 +36,9 @@ function GetPlayerScreen() return E.screen end
 function SetPlayerScreen(s) E.screen = s end
 function GetPlayerInteractBody(p) return E.aim[p or 0] or E.aim[E.players[1]] or 0 end
 function InputPressed(name, p) return E.input[(p or 0) .. ":" .. name] == true end
+-- Held keys are pressed again every tick (Engine.hold), so down == pressed here.
+function InputDown(name, p) return E.input[(p or 0) .. ":" .. name] == true end
+function GetTime() return E.time or 0 end
 function RespawnPlayer(p) E.health[p] = 1 end
 function RespawnPlayerAtTransform(t, p) E.health[p] = 1 end
 function SetToolEnabled(tool, enabled, p) E.tools[(p or 0) .. ":" .. tool] = enabled end
@@ -85,7 +88,7 @@ function ServerCall(name, ...) E.serverCalls[#E.serverCalls + 1] = { name, ... }
 
 local ui = { "UiPush", "UiPop", "UiTranslate", "UiAlign", "UiFont", "UiColor", "UiRect", "UiWindow",
 	"UiDisableInput", "UiButtonImageBox", "UiButtonHoverColor", "UiWordWrap", "UiRoundedRect",
-	"UiMakeInteractive", "UiScale", "DrawBodyHighlight", "PlaySound", "SetPaused" }
+	"UiMakeInteractive", "UiScale", "UiRotate", "DrawBodyHighlight", "PlaySound", "SetPaused" }
 for _, name in ipairs(ui) do _G[name] = function() end end
 function UiText(text) E.texts[#E.texts + 1] = text return #text * 8, 20 end
 function UiTextButton(label) E.texts[#E.texts + 1] = "[" .. label .. "]" return E.click == label end

@@ -7,7 +7,7 @@ CareerCatalog.marinaclearance = {
 	sender = "Marina Operations",
 	subject = "Make room at the dock",
 	message = "Please clear the old service shed and dock kiosk so we can reopen the work yard. The timber rack can go too, if you have time.",
-	instructions = "Use your sledge or the yard forklift. Submit the work at the green handoff post by the arrival point.",
+	instructions = "Use your sledge or the yard forklift.",
 	awards = {
 		{ name = "Service shed", required = true, points = 1, conditions = {
 			{ kind = "height", name = "Service shed", zone = "dc_shed_zone", ground = "dc_shed_ground", limit = 0.8 },

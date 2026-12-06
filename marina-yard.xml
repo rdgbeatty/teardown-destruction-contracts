@@ -39,13 +39,6 @@
 			</compound>
 		</group>
 
-		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="57.2 6.6 49.2">
-			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
-			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
-			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
-			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
-		</body>
-		<location tags="dc_handoff_marker" pos="57.2 8.7 49.2"/>
 		<instance name="Yard forklift" pos="63 6.75 49.4" rot="0 180 0" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow.xml"/>
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="51.9 6.7 49" rot="0 180 0"/>

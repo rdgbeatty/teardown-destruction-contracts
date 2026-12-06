@@ -22,8 +22,6 @@ DELIVER_STUBS = lua_source("deliver_stubs.lua")
 
 LAYER = """<prefab version="2.0.0">
 <group name="deliver test">
-		<body tags="dc_handoff" pos="0 0 0"><voxbox pos="0 0 0" size="2 2 2"/></body>
-		<location tags="dc_handoff_marker" pos="0 2 0"/>
 		<trigger tags="dc_test_bay" pos="10 0 0" type="box" size="2 1.5 2"/>
 		<body tags="dc_test_crate" pos="0 0 0" dynamic="true">
 			<voxbox tags="dc_test_core" pos="-.5 0 -.5" size="10 5 10"/>
@@ -71,11 +69,7 @@ class Site:
             " return s.awards[1].conditions[1].text, s.awards[1].conditions[1].pass, #s.markers")
 
     def submit(self):
-        e = self.engine
-        e.e.aim[0] = e.handle("dc_handoff")
-        e.press(0, "interact")
-        e.tick()
-        return self.g.shared.result
+        return self.engine.finish()
 
 
 def run():

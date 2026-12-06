@@ -76,8 +76,8 @@ their dependencies. New exported tables go in `MODULE_EXPORTS` in
 | `scripts/office.lua` | `Office` | HQ inbox: publish, read/launch validation, solo terminal, pause inbox, co-op inbox |
 | `scripts/office-ui.lua` | `OfficeUi` | Inbox drawing, shared by the HQ HUD and the terminal screen |
 | `scripts/terminal.lua` | `draw()` | Version 1 screen script (A5 false): writes requests to `level.democareer.office.request` |
-| `scripts/job.lua` | `Job` | Job site flow: load objectives, 5 s sampling, handoff, abort, interactions, result |
-| `scripts/hud.lua` | `Hud` | Job checklist, world markers, result card, respawn countdown |
+| `scripts/job.lua` | `Job` | Job site flow: load objectives, 5 s sampling, auto-finish countdown, hold-to-finish, abort, interactions, result |
+| `scripts/hud.lua` | `Hud` | Job checklist (green rows when done), completion banner, world markers (pinned to the screen edge while open), result card, respawn countdown |
 | `scripts/supplies.lua` | `Supplies` | Career kit, crew locker, supply cabinets |
 | `scripts/crew.lua` | `Crew` | Player join, death, respawn, leave |
 | `scripts/valuables.lua` | `Valuables` | Stock collectibles, once per career |
@@ -181,6 +181,14 @@ career record that unlocks them and restores `savegame.xml` afterwards.
   (for example `MakeHole`) and checks the HUD status changes.
 
 ## Open issues and risks
+
+- **Finish flow and job 4 fix not yet played (2026-12-05).** The handoff post
+  is gone: every award passing starts a 5 s countdown to completion, and any
+  crew member can hold interact (E) to finish once the required work is done.
+  Job 4's layer now sits inside Villa Gordon's "Everything" frame (it floated
+  ~20 m up before). Unverified in game: `InputDown("interact", player)` for
+  remote players, `UiRotate`, `GetTime`, the edge-pinned marker maths and
+  how the new HUD reads.
 
 - **Workshop save split (A9):** the local mod (`local-demolition-career`) and the
   Workshop copy (`steam-3848676905`) keep separate career saves.

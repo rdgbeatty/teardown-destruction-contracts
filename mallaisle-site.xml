@@ -226,13 +226,6 @@
 			<voxbox pos="-.3 1.2 -.26" size="6 1 1" template="metal" color=".98 .80 .10" pbr="0 0 0 2"/>
 		</body>
 
-		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="-22.3 6.2 39.2">
-			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
-			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
-			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
-			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
-		</body>
-		<location tags="dc_handoff_marker" pos="-22.3 8.3 39.2"/>
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="-17.4 6.2 39.6" rot="0 180 0"/>
 			<location tags="dc_spawn" pos="-16.6 6.2 39.6" rot="0 180 0"/>

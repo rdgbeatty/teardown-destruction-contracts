@@ -1,6 +1,8 @@
 <prefab version="2.0.0">
-	<!-- Job 4 · Glass allowance. World coordinates on Villa Gordon, inside the
-	     official "Greenhouse" group (59.0 27.1 81.8, no rotation).
+	<!-- Job 4 · Glass allowance. Coordinates are in the frame of Villa Gordon's
+	     root "Everything" group (46.3 -19.3 98.7, yaw -180), not world: the scene
+	     spec instances this layer inside a group with that transform. The official
+	     "Greenhouse" group sits at 59.0 27.1 81.8 in that frame, no rotation.
 
 	     Derived from the official map XML:
 	     - Tile floor: voxbox at Greenhouse + (-3.3 -.2 2.7) + (-6.2 .3 -11.1), size
@@ -25,7 +27,7 @@
 	     The planting bay fills x 54.25 to 66.75, z 84.5 to 90.0 in three rows: potting
 	     benches, cold frames and tall glazed racks. The racks topple south onto the
 	     rows in front of them. Three gold-tinted panes stand on the retained side 1.2 m
-	     south of the screen. Handoff, abort post, cabinet and arrival are in the
+	     south of the screen. Abort post, cabinet and arrival are in the
 	     south-west corner by the door, away from anything that can fall.
 	     Box triggers are centred in X/Z and extend upward from their position.
 	     Every voxbox is unrotated, so its position is its lower corner. -->
@@ -242,13 +244,6 @@
 			<voxbox pos=".3 .6 -.2" size="1 3 4" template="metal" color=".90 .75 .20" pbr="0 0 0 1"/>
 		</body>
 
-		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="50.4 27.4 75.9">
-			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
-			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
-			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
-			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
-		</body>
-		<location tags="dc_handoff_marker" pos="50.4 29.5 75.9"/>
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="51.0 27.4 80.8" rot="0 -135 0"/>
 			<location tags="dc_spawn" pos="51.8 27.4 80.8" rot="0 -135 0"/>

@@ -61,23 +61,18 @@ def test_solo_loop():
     check(any("2.6 m high" in t for t in texts), "HUD shows the sunshade height")
     check(any("1 of 4 sections blocked" in t for t in texts), "HUD shows the blocked walkway")
 
-    handoff = beach.handle("dc_handoff")
-    beach.e.aim[0] = handoff
-    beach.press(0, "interact")
-    beach.tick()
+    beach.finish()
     check(beach.lua.globals().shared.result is None, "submitting with required work open is refused")
 
     beach.e.occupied[zone] = 4.6
     beach.e.occupied[lanes[2]] = None
     beach.e.occupied[lanes[3]] = 5.5  # the canopy fell into the walkway
-    beach.press(0, "interact")
-    beach.tick()
+    beach.finish()
     check(beach.lua.globals().shared.result is None, "rubble left in the walkway blocks the handoff")
 
     beach.e.occupied[lanes[3]] = None
     beach.e.voxels[rails[0]] = int(beach.e.entities[rails[0]].voxels * 0.9)
-    beach.press(0, "interact")
-    beach.tick()
+    beach.finish()
     result = beach.lua.globals().shared.result
     check(result is not None and result.points == 3 and result.gained == 3, "required-only finish pays 3")
     check("best.beachshade=3" in beach.reg(RECORD), "best saved for job 2")
@@ -89,9 +84,7 @@ def test_solo_loop():
     replay.e.occupied[replay.handle("dc_beach_shade_zone")] = 6.8
     start(replay)
     replay.e.occupied[replay.handle("dc_beach_shade_zone")] = 4.5
-    replay.e.aim[0] = replay.handle("dc_handoff")
-    replay.press(0, "interact")
-    replay.tick()
+    replay.finish()
     result = replay.lua.globals().shared.result
     check(result.points == 4 and result.best == 4 and result.gained == 1, "a full-bonus replay raises the best by 1")
 
@@ -129,9 +122,7 @@ def test_marina_regression():
     check(marina.lua.globals().shared.jobError is None, "Marina loads (%s)" % marina.lua.globals().shared.jobError)
     marina.e.occupied[marina.handle("dc_shed_zone")] = 7.0
     marina.e.occupied[marina.handle("dc_kiosk_zone")] = None
-    marina.e.aim[0] = marina.handle("dc_handoff")
-    marina.press(0, "interact")
-    marina.tick()
+    marina.finish()
     result = marina.lua.globals().shared.result
     check(result is not None and result.points == 2, "two required targets pay 2")
 

@@ -51,10 +51,7 @@ def finish_required(engine):
 
 
 def submit(engine):
-    engine.e.aim[0] = engine.handle("dc_handoff")
-    engine.press(0, "interact")
-    engine.tick()
-    return engine.lua.globals().shared.result
+    return engine.finish()
 
 
 def shared(engine):
@@ -163,14 +160,14 @@ def test_layout():
     eaves = min(b["lower"][1] for b in shelter if (b["name"] or "").endswith("eave"))
     check(eaves > strip[0]["upper"][1], "the eaves sit above the gauge headroom")
 
-    # Retained ground: handoff, abort, spawns and cabinet are outside every volume.
-    for tag in ("dc_handoff", "dc_abort", "dc_cullbus_fuel", "dc_handoff_marker", "dc_spawn"):
+    # Retained ground: abort post, spawns and cabinet are outside every volume.
+    for tag in ("dc_abort", "dc_cullbus_fuel", "dc_spawn"):
         for entity in tagged(tag):
             point = entity["pos"]
             check(not any(inside(point, point, v["lower"], v["upper"], axes=(0, 2)) for v in volumes),
                   "%s at %s is outside the work volumes" % (tag, point))
     pad = ([-41.8, 12.5, -16.1], [-36.8, 12.5, -1.2])
-    for entity in tagged("dc_spawn") + tagged("dc_handoff") + tagged("dc_abort"):
+    for entity in tagged("dc_spawn") + tagged("dc_abort"):
         check(inside(entity["pos"], entity["pos"], pad[0], pad[1], axes=(0, 2)), "%s stands on the pad" % entity["kind"])
     cabinet = tagged("dc_cullbus_fuel")[0]["pos"]
     check(cabinet[0] > -29.0 and cabinet[0] - curb > 8, "the fuel cabinet is across the street (x %.1f)" % cabinet[0])
@@ -231,7 +228,7 @@ def test_load_kit_and_hud():
     check("Boarding strip  •  4 of 4 sections blocked" in texts, "the HUD shows the blocked strip")
     check("Stop flag  •  1 / 1 intact" in texts, "the HUD shows the stop flag seal")
     check("Fuel cabinet: 10 fuel" in texts, "the HUD lists the fuel cabinet")
-    check("Complete the required work, then submit the job." in texts, "the HUD hint asks for the required work")
+    check("Finish every amber item. The job completes when all are green." in texts, "the HUD hint asks for the required work")
     markers = list(shared(engine).markers.values())
     flag = engine.e.entities[engine.handle("dc_cullbus_flag")].pos
     seal_marks = [m for m in markers if m.text == "Seal"]
@@ -284,7 +281,9 @@ def test_required_blocks_handoff():
 
     finish_required(engine)
     check(sample(engine)[1]["pass"], "the required bundle passes when done")
-    check("Submit the job at the green handoff post." in engine.draw(), "the HUD sends the crew to the handoff")
+    texts = engine.draw()
+    check("Required work done" in texts and any("Hold interact (E)" in t for t in texts),
+          "the HUD offers the early finish once the required work is done")
 
 
 def test_flag_loss():

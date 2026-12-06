@@ -13,7 +13,7 @@
 --                relative to the item
 --   tilt         optional maximum tilt from upright in degrees (pose check)
 --   place        optional briefing name of the destination
--- The condition is live: a fresh evaluation (also the one at handoff) needs the
+-- The condition is live: a fresh evaluation (also the one at the finish) needs the
 -- item inside, at rest and intact now, and the dwell timer (tick) full.
 -- Engine behaviour this relies on: A50 to A54 in docs/assumptions/job-mallaisle.md.
 

@@ -16,7 +16,7 @@ CareerCatalog.cullbus = {
 	instructions = "The shelter posts and timetable legs are steel: cut them with the blowtorch. "
 		.. "Break the timber and glass with the sledge. Cut the posts inside the strip flush with the pavement. "
 		.. "A 10-fuel cabinet stands across the street. If the stop flag is damaged or knocked loose, "
-		.. "the job cannot be completed. Submit at the green handoff post.",
+		.. "the job cannot be completed.",
 	earnedTools = true,
 	supplies = {
 		{ tag = "dc_cullbus_fuel", name = "Fuel cabinet", items = { blowtorch = 10 } },

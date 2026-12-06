@@ -7,7 +7,7 @@ CareerCatalog.mallaisle = {
 	sender = "Evertides Grocery",
 	subject = "Aisle six is moving",
 	message = "We are merging two aisles in the grocery stock room. Take out the two marked shelf runs and open a cart route from the doorway, through both runs and around the pillar, to the new end bay. Then park our orange stock cart inside the yellow outline.",
-	instructions = "Shelving and cartons piled above knee height on a run still count, and debris in the corners blocks the cart route. Keep the cart clear of falling shelves. Shells are in the red cabinet by the door. Submit at the green handoff post.",
+	instructions = "Shelving and cartons piled above knee height on a run still count, and debris in the corners blocks the cart route. Keep the cart clear of falling shelves. Shells are in the red cabinet by the door.",
 	earnedTools = true,
 	supplies = {
 		{ tag = "dc_mall_shells", name = "Shell cabinet", items = { shotgun = 6 } },

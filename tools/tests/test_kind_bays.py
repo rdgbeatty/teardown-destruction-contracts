@@ -35,9 +35,14 @@ def error(engine):
 
 
 def status(engine):
-    engine.lua.globals().server.tick(5.1)
-    row = engine.lua.globals().shared.awards[1].conditions[1]
-    return row["pass"], row.text
+    # Measure directly: a contract whose only award passes would otherwise
+    # complete itself (job.lua's countdown) and stop sampling.
+    return engine.lua.execute(
+        "Objectives.tick(server.contract, server.targets, 5.1)"
+        " local snapshot = Objectives.sample(server.contract, server.targets)"
+        " shared.markers = snapshot.markers"
+        " local row = snapshot.awards[1].conditions[1]"
+        " return row.pass, row.text")
 
 
 def run():

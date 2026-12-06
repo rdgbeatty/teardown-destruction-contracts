@@ -43,10 +43,7 @@ def launch(registry=None):
 
 
 def submit(engine):
-    engine.e.aim[0] = engine.handle("dc_handoff")
-    engine.press(0, "interact")
-    engine.tick()
-    return engine.lua.globals().shared.result
+    return engine.finish()
 
 
 def rows(engine):

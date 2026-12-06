@@ -24,7 +24,7 @@
 --                     bonus: the bay with the more damaged frames counts as the
 --                     boat opening and the other as the spare.
 -- Everything is measured fresh at each sample (no latching), so the result at
--- handoff is the live state, as for every other kind.
+-- finish is the live state, as for every other kind.
 
 local function laneCondition(condition, bay)
 	return { name = bay.name, cells = bay.lane, width = condition.width, headroom = condition.headroom }

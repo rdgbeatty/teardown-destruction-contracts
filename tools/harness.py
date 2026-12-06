@@ -147,6 +147,23 @@ class Engine:
     def press(self, player, name):
         self.e.input[str(player) + ":" + name] = True
 
+    def hold(self, player, name, seconds, dt=1 / 60):
+        """Hold an input down for `seconds` of server ticks."""
+        for _ in range(int(round(seconds / dt))):
+            self.press(player, name)
+            self.tick(dt=dt)
+
+    def finish(self, player=0, aim=0):
+        """Hold interact long enough to finish early (job.lua holdDuration),
+        aiming at `aim` (0: nothing usable). Measures first, as the 5 s sample
+        would, since the hold only counts once the required work shows done.
+        Returns shared.result."""
+        self.lua.globals().server.sampleElapsed = 5
+        self.tick()
+        self.e.aim[player] = aim
+        self.hold(player, "interact", 1.6)
+        return self.lua.globals().shared.result
+
     def draw(self):
         self.e.texts = self.lua.table()
         if self.screen:

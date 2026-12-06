@@ -1,12 +1,18 @@
 -- Contract flow on a job site: load the objectives, sample them every few
--- seconds, handle handoff, abort and interactions, and record the result.
+-- seconds, finish the contract, handle abort and interactions, and record the
+-- result.
+--
+-- Finishing: when every award passes (bonuses included) a countdown starts and
+-- the contract completes if a fresh measurement at its end still passes them
+-- all. Once the required work is done, any crew member can also finish early by
+-- holding interact while not aiming at anything usable.
 --
 -- Server state: server.contract, server.contractId, server.targets,
--- server.handoff, server.abortPost, server.sampleElapsed, server.hintTime,
--- server.returnTime.
--- Shared: shared.jobError, shared.jobHint, shared.result, shared.handoffMarker,
--- and the objective snapshot (shared.awards, shared.markers,
--- shared.requirementsMet, shared.requiredLost).
+-- server.abortPost, server.sampleElapsed, server.hintTime, server.returnTime,
+-- server.autoTime, server.holdTime.
+-- Shared: shared.jobError, shared.jobHint, shared.result, shared.autoFinishIn,
+-- shared.finishHold, and the objective snapshot (shared.awards, shared.markers,
+-- shared.requirementsMet, shared.allPass, shared.requiredLost).
 assert(Contracts and CareerRecord and Objectives and Supplies and Crew and Valuables and Transition and DebugLog,
 	"job.lua: include contracts, record, objectives, supplies, crew, valuables, transition and debuglog first")
 local contractPlayable = Contracts.playable
@@ -17,6 +23,11 @@ local canInteract = Crew.canInteract
 local sampleInterval = 5
 local hintDuration = 4
 local returnDelay = 4
+-- Seconds between every award passing and the contract completing: gives
+-- falling debris time to settle; the measurement at the end must still pass.
+local autoFinishDelay = 5
+-- Seconds of holding interact to finish early.
+local holdDuration = 1.5
 -- Solo requests from other scripts, like the terminal's office requests. The
 -- in-game runner (tools/run_ingame.py) writes "abort" here to leave a job site
 -- the way the pause menu's "Abandon job" does.
@@ -28,40 +39,51 @@ local function sampleObjectives()
 	shared.awards = snapshot.awards
 	shared.markers = snapshot.markers
 	shared.requirementsMet = snapshot.requirementsMet
+	shared.allPass = snapshot.allPass
 	shared.requiredLost = snapshot.requiredLost
 	shared.lostName = snapshot.lostName
-	return snapshot.points, snapshot.requirementsMet
+	return snapshot
+end
+
+local function setAutoTime(seconds)
+	server.autoTime = seconds
+	local shown = seconds and math.max(1, math.ceil(seconds - 1e-6)) or nil
+	if shared.autoFinishIn ~= shown then
+		shared.autoFinishIn = shown
+	end
 end
 
 local function loadYard()
-	server.handoff = FindBody("dc_handoff", true)
-	local handoffMarker = FindLocation("dc_handoff_marker", true)
-	if server.handoff == 0 or handoffMarker == 0 then
-		return "Missing contract handoff post."
-	end
-	shared.handoffMarker = GetLocationTransform(handoffMarker).pos
-
 	local targets, errorMessage = Objectives.load(server.contract)
 	if not targets then
 		return errorMessage
 	end
 	server.targets = targets
-	sampleObjectives()
-	SetTag(server.handoff, "interact", "Submit contract")
+	if sampleObjectives().allPass then
+		setAutoTime(autoFinishDelay)
+	end
 end
 
-local function finish()
+-- `early` is the player who held interact to finish, or nil when the countdown
+-- after every award passing ran out. Takes a fresh measurement first.
+local function finish(early)
 	if shared.jobError or shared.result or Transition.pending() then
 		return
 	end
 
-	local points, requirementsMet = sampleObjectives()
+	local snapshot = sampleObjectives()
 	server.sampleElapsed = 0
-	if not requirementsMet then
-		shared.jobHint = "Complete every required item before submitting."
+	if not early and not snapshot.allPass then
+		setAutoTime(nil)
+		return
+	end
+	if not snapshot.requirementsMet then
+		setAutoTime(nil)
+		shared.jobHint = "Complete every required item before finishing."
 		server.hintTime = hintDuration
 		return
 	end
+	local points = snapshot.points
 	local record, errorMessage = readCareerRecord()
 	if not record then
 		shared.jobError = errorMessage
@@ -77,9 +99,11 @@ local function finish()
 	record["latest." .. contractId] = points
 	record["gained." .. contractId] = gained
 	writeCareerRecord(record)
-	shared.result = { points = points, best = best, gained = gained }
+	shared.result = { points = points, best = best, gained = gained, allPass = snapshot.allPass,
+		finishedBy = early and IsMultiplayer() and GetPlayerName(early) or nil }
+	setAutoTime(nil)
+	shared.finishHold = nil
 	server.returnTime = returnDelay
-	RemoveTag(server.handoff, "interact")
 	if server.abortPost ~= 0 then
 		RemoveTag(server.abortPost, "interact")
 	end
@@ -101,6 +125,7 @@ local function init(contractId, contract, recordError)
 	end
 	server.sampleElapsed = 0
 	server.hintTime = 0
+	server.holdTime = {}
 	SetString(requestKey, "")
 	if not contractPlayable(contract) then
 		shared.jobError = "This contract has no job site yet."
@@ -117,24 +142,40 @@ local function init(contractId, contract, recordError)
 	DebugLog.line("career", "job init, error " .. tostring(shared.jobError))
 end
 
-local function handleInteractions()
-	local submitRequested = false
+local function handleInteractions(dt)
 	local abortRequested = false
+	local finishedBy = nil
+	local longestHold = 0
 	for player in Players() do
 		local state = Crew.member(player)
-		if canInteract(player) and InputPressed("interact", player) and state then
-			local body = GetPlayerInteractBody(player)
-			if body ~= 0 and body == server.handoff then
-				submitRequested = true
-			elseif body ~= 0 and body == server.abortPost and IsPlayerHost(player) then
+		local body = state and canInteract(player) and GetPlayerInteractBody(player) or 0
+		if state and canInteract(player) and InputPressed("interact", player) then
+			if body ~= 0 and body == server.abortPost and IsPlayerHost(player) then
 				abortRequested = true
 			elseif not Valuables.take(player, body) then
 				Supplies.use(player, body, state)
 			end
 		end
+		-- Hold to finish early: only once the required work is done, and only
+		-- while aiming at nothing usable, so it never fights a cabinet or post.
+		local holding = state and canInteract(player) and shared.requirementsMet and body == 0
+			and InputDown("interact", player)
+		local held = holding and (server.holdTime[player] or 0) + dt or nil
+		server.holdTime[player] = held
+		if held then
+			longestHold = math.max(longestHold, held)
+			if held >= holdDuration then
+				finishedBy = finishedBy or player
+			end
+		end
 	end
-	if submitRequested then
-		finish()
+	local shownHold = longestHold > 0 and math.floor(math.min(1, longestHold / holdDuration) * 10 + 0.5) / 10 or nil
+	if shared.finishHold ~= shownHold then
+		shared.finishHold = shownHold
+	end
+	if finishedBy then
+		server.holdTime = {}
+		finish(finishedBy)
 	end
 	if abortRequested then
 		abort()
@@ -167,7 +208,18 @@ local function tick(dt)
 		server.sampleElapsed = server.sampleElapsed + dt
 		if server.sampleElapsed >= sampleInterval then
 			server.sampleElapsed = server.sampleElapsed % sampleInterval
-			sampleObjectives()
+			if not sampleObjectives().allPass then
+				setAutoTime(nil)
+			elseif not server.autoTime then
+				setAutoTime(autoFinishDelay)
+				dt = 0  -- the countdown runs from the next tick
+			end
+		end
+		if server.autoTime then
+			setAutoTime(server.autoTime - dt)
+			if server.autoTime <= 0 then
+				finish(nil)
+			end
 		end
 	end
 	if server.hintTime > 0 then
@@ -178,7 +230,7 @@ local function tick(dt)
 	end
 
 	Valuables.prune()
-	handleInteractions()
+	handleInteractions(dt)
 end
 
 -- Public interface (module pattern: see contracts.lua).

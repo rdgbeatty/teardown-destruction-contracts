@@ -110,11 +110,10 @@ def test_layout():
 
     cart = [b for b in boxes if b["kind"] == "voxbox" and "Stock cart" in b["path"]]
     zones = tagged(boxes, "dc_mall_run_a") + tagged(boxes, "dc_mall_run_b")
-    fixed = (tagged(boxes, "dc_handoff") + tagged(boxes, "dc_abort") + tagged(boxes, "dc_mall_shells")
-             + tagged(boxes, "dc_spawn") + tagged(boxes, "dc_handoff_marker"))
+    fixed = tagged(boxes, "dc_abort") + tagged(boxes, "dc_mall_shells") + tagged(boxes, "dc_spawn")
     check(not any(overlaps_xz(p, z) or overlaps_xz(p, c) for p in cart for z in zones + [bay] for c in lane),
           "the cart starts outside the shelf zones, the lane and the bay")
-    posts = [b for b in boxes if b["kind"] == "voxbox" and any(n in b["path"] for n in ("Contract handoff", "Abandon contract post", "Shell cabinet"))]
+    posts = [b for b in boxes if b["kind"] == "voxbox" and any(n in b["path"] for n in ("Abandon contract post", "Shell cabinet"))]
     check(not any(overlaps_xz(p, z) for p in posts + fixed for z in zones + lane + [bay]),
           "posts, cabinet and spawns stand outside the work areas")
     return boxes
@@ -140,10 +139,7 @@ def set_footprint(engine, a, b):
 
 
 def submit(engine):
-    engine.e.aim[0] = engine.handle("dc_handoff")
-    engine.press(0, "interact")
-    engine.tick()
-    return engine.lua.globals().shared.result
+    return engine.finish()
 
 
 def park(engine, cart):

@@ -9,7 +9,7 @@ CareerCatalog.villaglass = {
 	sender = "Gordon Estate Grounds",
 	subject = "Glass allowance",
 	message = "Strip the marked north side of the greenhouse: the potting benches, cold frames and glazed racks in the planting bay, and the orange dividing screen. The gardener keeps working in the other half, so mind the three gold panes on the side we keep.",
-	instructions = "Falling racks and frames can cover ground you already cleared. A torch fuel cabinet stands by the door. Submit at the green handoff post by the door.",
+	instructions = "Falling racks and frames can cover ground you already cleared. A torch fuel cabinet stands by the door.",
 	earnedTools = true,
 	supplies = {
 		{ tag = "dc_villa_fuel", name = "Garden entrance cabinet", items = { blowtorch = 10 } },

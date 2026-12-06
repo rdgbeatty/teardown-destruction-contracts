@@ -84,10 +84,11 @@ end
 --   markers         world markers for the HUD
 --   points          points of every passing award
 --   requirementsMet every required award passes
+--   allPass         every award passes, bonuses included
 --   requiredLost    a required condition of a permanentLoss kind failed
 --   lostName        the name of the first such condition, for the HUD
 local function sample(contract, targets)
-	local snapshot = { awards = {}, markers = {}, points = 0, requirementsMet = true, requiredLost = false }
+	local snapshot = { awards = {}, markers = {}, points = 0, requirementsMet = true, allPass = true, requiredLost = false }
 	for awardIndex, award in ipairs(contract.awards) do
 		local awardPass = true
 		local rows = {}
@@ -107,8 +108,11 @@ local function sample(contract, targets)
 		snapshot.awards[awardIndex] = { pass = awardPass, conditions = rows }
 		if awardPass then
 			snapshot.points = snapshot.points + award.points
-		elseif award.required then
-			snapshot.requirementsMet = false
+		else
+			snapshot.allPass = false
+			if award.required then
+				snapshot.requirementsMet = false
+			end
 		end
 	end
 	return snapshot

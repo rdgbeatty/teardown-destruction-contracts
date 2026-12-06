@@ -117,14 +117,7 @@
 			<voxbox pos="-.3 1.1 -.25" size="6 3 5" material="metal" color=".72 .24 .16"/>
 		</body>
 
-		<!-- Handoff and arrival on the north end of the pad (z -4.1..-1.2), retained ground. -->
-		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="-41.0 12.5 -2.2">
-			<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
-			<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".21 .29 .27"/>
-			<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".27 .54 .38"/>
-			<voxbox pos="-.25 1.2 -.29" size="5 2 1" template="metal" color=".49 .88 .63" pbr="0 0 0 3"/>
-		</body>
-		<location tags="dc_handoff_marker" pos="-41.0 14.6 -2.2"/>
+		<!-- Arrival on the north end of the pad (z -4.1..-1.2), retained ground. -->
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="-40.0 12.5 -3.4" rot="0 0 0"/>
 			<location tags="dc_spawn" pos="-39.2 12.5 -3.4" rot="0 0 0"/>

@@ -83,11 +83,17 @@ How the code uses these fields:
   requires 20 contracts, **144 required and 204 total** points. So your award
   points must equal the stub's `required` and `bonus` exactly.
 - **Awards.** An award passes when every condition in it passes (AND). Points
-  are paid per passing award. The handoff accepts only when every
+  are paid per passing award. A finish is accepted only when every
   `required = true` award passes. To express OR, write it inside one kind (see
   `bays`).
+- **Finishing.** There is no handoff post. When every award passes (bonuses
+  included) a 5 s countdown starts; a fresh measurement at its end must still
+  pass them all, and any failing sample cancels it. Once the required work is
+  done, any crew member can hold interact for 1.5 s, aiming at nothing usable,
+  to finish early. The HUD turns passing rows green and shows a banner for
+  each state.
 - **Sampling.** `Job` measures every condition every 5 s and again, fresh, at
-  submit. Every condition is **live at handoff**: nothing latches. Each kind's
+  the finish. Every condition is **live at the finish**: nothing latches. Each kind's
   `tick` runs every server tick. The career record stores `best.<id>`,
   `latest.<id>` and `gained.<id>`. A replay pays only the gain over the best.
 - **`earnedTools`** adds every rank tool whose threshold is at or below the
@@ -100,8 +106,7 @@ How the code uses these fields:
   are dropped silently. **A missing cabinet body is skipped silently, with no
   `jobError`**, so test that the cabinet shows on the HUD
   (`"<name>: <n> <unit>"` in `shared.supplies`).
-- **Load errors.** If a kind's `load` returns `nil, message`, or the
-  `dc_handoff` post or marker is missing, `shared.jobError` holds the message,
+- **Load errors.** If a kind's `load` returns `nil, message`, `shared.jobError` holds the message,
   the HUD shows it, the log reads `job init, error <message>`, and nothing is
   measured.
 
@@ -197,8 +202,6 @@ the change instead of making it.
 <prefab version="2.0.0">
 	<group name="<Contract title>">           <!-- exactly ONE root element (A17) -->
 		... targets, triggers, locations, seals, cabinets ...
-		<body name="Contract handoff" tags="dc_handoff unbreakable" pos="...">  <voxbox .../> </body>
-		<location tags="dc_handoff_marker" pos="..."/>     <!-- HUD marker, ~2 m above the post -->
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="..." rot="0 0 0"/>  <!-- x4 -->
 			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="..."> ... </body>
@@ -210,8 +213,6 @@ the change instead of making it.
 
 | Tag | Element | Read by | Required |
 | --- | --- | --- | --- |
-| `dc_handoff` | body | `job.lua` (submit; any crew member) | yes: `jobError` without it |
-| `dc_handoff_marker` | location | `job.lua` | yes |
 | `dc_abort` | body | `job.lua` (host only) | no, but every job has one |
 | `dc_spawn` | location ×4 | `crew.lua`, co-op only | for co-op |
 | `dc_locker` | body | `supplies.lua`, co-op only | no |
@@ -228,6 +229,13 @@ Layer rules:
 - **Coordinates are layer frame.** The instance sits inside the map's root
   `<scene>` transform (A55: verified for `rot`; a root `pos` is assumed to work
   the same). Read map numbers with `maptools.py ... --layer-frame`.
+  `--layer-frame` undoes only the `<scene>` transform. Many maps instead wrap
+  everything in a moved top-level group (Marina "everything", Lee Chemicals
+  "scene", Villa Gordon "Everything"); appended elements sit outside it, so
+  numbers copied from inside that group are wrong. Either write world numbers
+  (as `leeboatslot-site.xml` does) or append the spawn and instance inside a
+  group with the same `pos`/`rot` (as `tools/scenes/villaglass.py` does). Job 4
+  shipped floating 20 m up from this mistake.
 - `<trigger type="box" size="X Y Z">`: `pos` is the **bottom centre**. The
   box is centred in X/Z and extends upward by Y.
 - `<voxbox size="X Y Z">` is in voxels (0.1 m), and `pos` is its
@@ -239,7 +247,7 @@ Layer rules:
   that holds triggers or locations, because the harness and `footprint_grid.py`
   ignore rotation.
 - Tag the floor, posts and cabinets `unbreakable` where they must survive.
-  Put the arrival, the handoff, the abort post and any cabinet on retained
+  Put the arrival, the abort post and any cabinet on retained
   ground, reachable on foot after a bad collapse.
 - Keep seals and retained scenery **outside** every measured volume. Keep the
   limit plane of a `height` zone inside the zone. Start lane cells 0.1–0.15 m
@@ -395,7 +403,7 @@ own test file (as `test_cullbus.layer_boxes` does) and report it.
 - briefing text in the terminal (`office` → `read:<id>` / `launch:<id>`
   requests → `Engine(..., screen=True).load("terminal.lua")`);
 - load without `jobError`, the kit at the entry score, and the HUD lines;
-- each required condition blocking the handoff on its own;
+- each required condition blocking the finish on its own;
 - a required-only finish paying exactly the required points and saving
   `best.<id>`;
 - each bonus paying on its own, and a replay paying only the gain;
@@ -537,8 +545,6 @@ earned tools. Read these files in full when you need detail.
    <trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.55" type="box" size="2 2.35 2.1"/>  <!-- ... =4 -->
    <voxbox name="Stop flag seal" ... material="metal" tags="dc_cullbus_flag"/>   <!-- plain, not in a compound -->
    <body name="Fuel cabinet" tags="dc_cullbus_fuel unbreakable" pos="-27.3 12.2 -7.45"> ... </body>
-   <body name="Contract handoff" tags="dc_handoff unbreakable" pos="-41.0 12.5 -2.2"> ... </body>
-   <location tags="dc_handoff_marker" pos="-41.0 14.6 -2.2"/>
    <group name="Career Co-op arrival" layer="careercoop"> 4× dc_spawn, dc_abort </group>
    <!-- footprint grid dc_cullbus_footprint_column: generated by tools/footprint_grid.py -->
    ```
@@ -559,7 +565,8 @@ earned tools. Read these files in full when you need detail.
    an 18-point `MIN_RECORD`. It occupies the shelter zone at y 15.5 and every
    strip cell, occupies the footprint baseline, then calls `start`. Helpers:
    - `finish_required()` clears the occupancy;
-   - `submit()` aims at `dc_handoff`, presses interact and ticks;
+   - `submit()` calls `engine.finish()`: a fresh sample, then interact held
+     for 1.6 s aiming at nothing;
    - `sample()` ticks 5.1 s.
 
    Test functions: `test_layout`, `test_briefing`, `test_load_kit_and_hud`,

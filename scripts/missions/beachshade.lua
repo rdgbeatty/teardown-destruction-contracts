@@ -7,7 +7,7 @@ CareerCatalog.beachshade = {
 	sender = "Muratori Beach Concessions",
 	subject = "Last shade of summer",
 	message = "The old sunshade on the bungalow jetty has to come down, and guests need a walkway through the timber screen to the end of the pier. Please keep the painted jetty rails in one piece.",
-	instructions = "Watch where the canopy lands. It can block the walkway you just opened. Submit at the green handoff post.",
+	instructions = "Watch where the canopy lands. It can block the walkway you just opened.",
 	awards = {
 		{ name = "Open the jetty approach", required = true, points = 3, conditions = {
 			{ kind = "height", name = "Sunshade", zone = "dc_beach_shade_zone", ground = "dc_beach_deck", limit = 0.8 },
