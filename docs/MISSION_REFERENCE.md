@@ -269,6 +269,8 @@ loudly.
 {"remove_block": r'^\t<group name="multiplayer">', "count": 1}   # opening line through its closing tag
 {"replace": pattern, "with": text}
 {"insert_before": pattern, "lines": [...], "offset": 0}
+{"tag": r'<voxbox name="roof" pos="-3\.2 2\.9 ', "tags": "dc_<id>_roof"}   # adds to the element's tags
+{"tag": r'<group name="bus stop"', "tags": "dc_<id>_shelter", "shapes": True}   # every shape in the block
 {"append": [ '<spawnpoint name="... arrival" pos="..." rot="0 0 0"/>',
              '<instance file="MOD/<id>-site.xml"/>',
              '<script file="MOD/scripts/career.lua" param0="scene=<id>"/>' ]}
@@ -279,6 +281,15 @@ the `multiplayer` group (ammo pickups, deathmatch spawns). Also remove any
 alarm or heist scripts, plus stock geometry your layer replaces (cullbus
 removes the stock shelter). The arrival `<spawnpoint>` lives in the spec, not
 in the layer.
+
+`tag` marks official geometry where it stands, so a condition can find it
+without a rebuilt copy. With `"shapes": True` it tags every voxbox, vox and
+voxagon in the matched block and skips the members of a `<compound>` (their
+tags are not findable, A61); tagging one such member fails. Run
+`tools/maptools.py audit <map> <landmark>` first to see whether the landmark is
+static or made of props, and read
+[stock-structures.md](assumptions/stock-structures.md) for what the
+conditions can measure on props.
 
 Generated files:
 

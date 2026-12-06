@@ -28,6 +28,12 @@ game update that moves things fails loudly instead of silently.
         lines go before the matched line, or `offset` lines above it (-1 =
         before the line preceding the match). Write indentation with tabs.
     {"append": [...]}                       # before </scene>, indented one tab
+    {"tag": pattern, "tags": "dc_a dc_b", "count": 1}   # adds tags to the element
+        opening on each matched line, keeping any it has; with "shapes": True,
+        to every voxbox, vox and voxagon from that line to its closing tag
+        instead (a whole stock structure), skipping shapes inside a <compound>,
+        whose tags the game does not find (A61). Tagging one such shape fails. Lets a job measure or seal official
+        geometry where it stands (docs/assumptions/stock-structures.md).
 
 Remove the stock controllers that conflict with the career (sandbox.lua, the
 map's main.lua, alarms, ammo pickups and deathmatch spawns in the
@@ -107,6 +113,44 @@ def block_end(lines, start):
     raise SpecError("unclosed <%s> on line %d" % (tag.group(1), start + 1))
 
 
+SHAPE_LINE = re.compile(r"^\s*<(voxbox|vox|voxagon)\b")
+
+
+def add_tags(line, tags):
+    """The element opening on this line with the tags added (none repeated)."""
+    opening = re.match(r"(\s*<[A-Za-z_][\w-]*)", line)
+    if not opening:
+        raise SpecError("no element opens on line: %s" % line.strip())
+    existing = re.search(r'\btags="([^"]*)"', line)
+    if existing:
+        have = existing.group(1).split()
+        merged = " ".join(have + [t for t in tags.split() if t not in have])
+        return line[:existing.start(1)] + merged + line[existing.end(1):]
+    return opening.group(1) + ' tags="%s"' % tags + line[opening.end(1):]
+
+
+def in_compound(lines, index):
+    """Whether lines[index] sits inside a <compound>, found from indentation. A tag
+    there is not findable in game (A61)."""
+    def indent(line):
+        return len(line) - len(line.lstrip())
+    level = indent(lines[index])
+    for i in range(index - 1, -1, -1):
+        line = lines[i]
+        if line.strip() and indent(line) < level:
+            level = indent(line)
+            if re.match(r"\s*<compound\b", line) and not line.rstrip().endswith("/>"):
+                return True
+    return False
+
+
+def tag_line(lines, index, tags):
+    if in_compound(lines, index):
+        raise SpecError("line %d is inside a <compound>, where tags are not findable (A61): %s"
+                        % (index + 1, lines[index].strip()))
+    return add_tags(lines[index], tags)
+
+
 def apply_edit(lines, edit):
     if "remove_line" in edit:
         found = matches(lines, edit["remove_line"])
@@ -132,6 +176,22 @@ def apply_edit(lines, edit):
         expect(found, 1, edit)
         at = found[0] + edit.get("offset", 0)
         return lines[:at] + list(edit["lines"]) + lines[at:]
+    if "tag" in edit:
+        found = matches(lines, edit["tag"])
+        expect(found, edit.get("count", 1), edit)
+        result = list(lines)
+        for start in found:
+            if not edit.get("shapes"):
+                result[start] = tag_line(result, start, edit["tags"])
+                continue
+            shapes = [i for i in range(start, block_end(lines, start) + 1)
+                      if SHAPE_LINE.match(lines[i]) and not in_compound(lines, i)]
+            if not shapes:
+                raise SpecError("no taggable voxbox, vox or voxagon (outside a <compound>) in the block "
+                                "on line %d: %r" % (start + 1, edit))
+            for index in shapes:
+                result[index] = tag_line(result, index, edit["tags"])
+        return result
     if "append" in edit:
         found = matches(lines, r"^</scene>\s*$")
         expect(found, 1, edit)
