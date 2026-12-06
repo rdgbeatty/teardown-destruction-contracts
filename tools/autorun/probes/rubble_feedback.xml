@@ -1,0 +1,56 @@
+<scene version="2.0.0">
+	<!-- Rubble height and instant feedback. docs/assumptions/rubble-height.md A80 to A87.
+	     expect: A80 A81 A82 A83 A84 A85 A86 A87
+	     A80: the host standing in a column, under the plain test.
+	     A81: a tagged prop column cut clean through: do both pieces keep the tag?
+	     A82: a script Explosion and the explosion event.
+	     A83: a script Shoot and the projectilehit event.
+	     A84: same-tick updates after MakeHole on static structure.
+	     A85: the filter on standing prop blocks: steel and wood, small and large.
+	     A86: the plain test's highest point on a loose heap and on a flat scatter.
+	     A87: a downward raycast past a vehicle with QueryRejectVehicle.
+	     Script: scripts/assume/rubble/feedback.lua. Floor top is y 0. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 -12"/>
+	<voxbox pos="-16 -0.2 -16" size="320 2 320" template="concrete" tags="unbreakable"/>
+
+	<!-- A80: a 0.6 m column the host is moved into. -->
+	<trigger tags="rb_player" pos="0 0.1 0" type="box" size="0.6 2.2 0.6"/>
+
+	<!-- A81: 0.4 x 2 x 0.4 m tagged prop column. -->
+	<voxbox name="Sever column" pos="3.8 0 -0.2" size="4 20 4" prop="true" material="wood" tags="rb_sever"/>
+
+	<!-- A82: the explosion goes off over bare floor at (12, 0.5, 10). -->
+
+	<!-- A83: a wood block 3 m in front of the shot. -->
+	<voxbox name="Shot block" pos="11.5 0 -3.25" size="10 20 5" material="wood" tags="rb_shot"/>
+
+	<!-- A84: a static wood column, cut at the top. -->
+	<voxbox name="Static column" pos="7.8 0 -0.2" size="4 20 4" material="wood" tags="rb_static"/>
+	<trigger tags="rb_static_zone" pos="8 0.1 0" type="box" size="0.6 2.4 0.6"/>
+
+	<!-- A85: standing prop blocks, each in its own zone. -->
+	<voxbox name="Wood block" pos="-6.5 0 -0.25" size="10 15 5" prop="true" material="wood" tags="rb_wood"/>
+	<trigger tags="rb_wood_zone" pos="-6 0.1 0" type="box" size="1.6 2 1.0"/>
+	<voxbox name="Steel block" pos="-9.5 0 -0.25" size="10 15 5" prop="true" material="metal" tags="rb_steel"/>
+	<trigger tags="rb_steel_zone" pos="-9 0.1 0" type="box" size="1.6 2 1.0"/>
+	<voxbox name="Large wood block" pos="-14 0 -1" size="20 15 20" prop="true" material="wood" tags="rb_bigwood"/>
+	<trigger tags="rb_bigwood_zone" pos="-13 0.1 0" type="box" size="2.6 2 2.6"/>
+
+	<!-- A86: three loose 0.3 m cubes stacked, and four flat scraps. -->
+	<voxbox name="Heap cube" pos="-6.15 0 5.85" size="3 3 3" prop="true" material="wood"/>
+	<voxbox name="Heap cube" pos="-6.15 0.3 5.85" size="3 3 3" prop="true" material="wood"/>
+	<voxbox name="Heap cube" pos="-6.15 0.6 5.85" size="3 3 3" prop="true" material="wood"/>
+	<trigger tags="rb_heap_zone" pos="-6 0.05 6" type="box" size="0.8 2 0.8"/>
+	<voxbox name="Scrap" pos="-10.6 0 5.6" size="2 1 2" prop="true" material="wood"/>
+	<voxbox name="Scrap" pos="-9.8 0 5.7" size="2 1 1" prop="true" material="wood"/>
+	<voxbox name="Scrap" pos="-10.4 0 6.3" size="1 1 2" prop="true" material="wood"/>
+	<voxbox name="Scrap" pos="-9.7 0 6.4" size="2 1 2" prop="true" material="wood"/>
+	<trigger tags="rb_scatter_zone" pos="-10 0.05 6" type="box" size="1.6 2 1.6"/>
+
+	<!-- A87: the stock small forklift, with a zone and a ray from 4 m above its origin. -->
+	<instance pos="0 0 8" rot="0 0 0" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow.xml"/>
+	<trigger tags="rb_vehicle_zone" pos="0 0.3 8" type="box" size="1 1 2"/>
+
+	<script file="MOD/scripts/assume/rubble/feedback.lua"/>
+</scene>

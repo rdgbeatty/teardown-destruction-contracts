@@ -58,10 +58,27 @@ Next, in order:
    triggers, seals, supplies, spawns and vehicles (a replacement needs a
    stated reason), and brief wording that marks rather than builds.
 
-### Rubble: open design question (2026-12-05)
+### Rubble: measure by pile height (user, 2026-12-06)
 
-Not decided. The user's intent is above; these are candidate measures, for
-discussion with the user before anything is built or written as a rule.
+The user chose **pile height** from the candidates below. Values are not
+decided: propose them, do not write them in as rules. Also wanted: a pointer
+to the tallest remaining piece once the structure is down to rubble, and much
+faster destruction feedback than the 5 s survey (`sampleInterval` in
+`scripts/job.lua`), to revisit after a little playtesting. Engine questions:
+[rubble-height.md](assumptions/rubble-height.md) (A80 to A87, probe
+`rubble_feedback`, not run yet). Proposals made to the user, awaiting
+decision:
+
+- Pointer: appears once most of a zone's floor (proposed 85% of its columns)
+  is within the limit, and points at the tallest remaining column.
+- Feedback: a faster full survey (proposed 1 s); an instant local re-check of
+  the columns around each explosion and gun hit (events, A82/A83) and around
+  the aim point of a player swinging or cutting (no engine event for the
+  sledge or torch); an immediate HUD reaction when a hit lowers a zone and a
+  warning when a hit damages a seal; an outline on tagged target shapes under
+  the crosshair.
+
+Candidates that were considered:
 
 - **Pile density** (the user's opening example): at most about 0.25 m³ of
   loose material per square metre of floor. Needs new engine reads (A79) and
