@@ -149,6 +149,18 @@ class VoxFile:
         return ((low[0] * VOXEL, low[2] * VOXEL, -high[1] * VOXEL),
                 (high[0] * VOXEL, high[2] * VOXEL, -low[1] * VOXEL))
 
+    def voxels(self, name=None):
+        """Solid voxels of one named object, or of the whole file; None when a model is
+        compressed (TDCZ) and its count is not stored."""
+        if name:
+            models = [s[0] for s in self._object_shapes(name)]
+        elif 0 in self.nodes:
+            models = [s[0] for s in self._shapes(0, (0, 0, 0), IDENTITY)]
+        else:
+            models = list(range(len(self.sizes)))
+        counts = [self.counts[m] for m in models]
+        return None if not counts or None in counts else sum(counts)
+
     def objects(self):
         """[(name, (x, y, z) size in Teardown metres, voxel count or None)]"""
         found = []

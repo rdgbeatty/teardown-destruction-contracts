@@ -26,6 +26,23 @@ SCENE = """<scene rot="0 180 0">
 """
 
 
+# A shelter at an odd angle: a static pad, a jointed prop post with a pane inside
+# it, a prop crate and a dynamic body.
+AUDIT_SCENE = """<scene>
+    <group name="shelter" pos="0 0 0" rot="0 30 0">
+        <voxbox name="pad" pos="0 0 0" size="10 2 10"/>
+        <voxbox name="post" pos="0 0.2 0" prop="true" size="2 10 2">
+            <joint pos="0.1 0 0.1"/>
+            <voxbox name="pane" pos="0 0 0" size="1 5 1"/>
+        </voxbox>
+        <vox name="crate" pos="0.5 0.2 0.5" prop="true" file="MOD/box.vox" object="crate"/>
+        <body dynamic="true"><voxbox name="bin" pos="0.5 0.2 0" size="2 2 2"/></body>
+    </group>
+    <group name="square" rot="0 90 0"><voxbox name="slab" size="1 1 1"/></group>
+</scene>
+"""
+
+
 def chunk(name, body):
     return name + struct.pack("<ii", len(body), 0) + body
 
@@ -72,6 +89,10 @@ def run():
         check_vox(os.path.join(folder, "box.vox"))
         check_scene(path)
         check_commands(path)
+        audit = os.path.join(folder, "audit.xml")
+        with open(audit, "w") as handle:
+            handle.write(AUDIT_SCENE)
+        check_audit(audit)
 
 
 def check_vox(path):
@@ -140,3 +161,18 @@ def check_commands(path):
     check(code == 2 and "no node #999" in error, "a bad id is a message, not a traceback")
     code, _, error = query("find", "nosuchmap", "x")
     check(code == 2 and "no map" in error, "an unknown map names the official maps")
+
+
+def check_audit(path):
+    code, lines, _ = query("audit", path, "shelter")
+    body = "\n".join(lines)
+    check(code == 0 and "yaw 30: NOT square" in body, "audit flags a frame that is not square to the world")
+    check("static  1 shapes, 200 voxels" in body, "audit counts static voxbox voxels")
+    # post 40 + pane 5 (inside a prop) + crate 1 (stored count) + bin 8 (dynamic body)
+    check("props   4 shapes, 54 voxels" in body and "1 joints" in body,
+          "audit counts props, shapes inside props, dynamic bodies and joints")
+    check(any("40 voxels jointed" in line and "post" in line for line in lines), "audit lists the largest props")
+    code, lines, _ = query("audit", path, "square")
+    check(code == 0 and "yaw 90: square" in "\n".join(lines), "a quarter turn is square")
+    code, _, error = query("audit", path, "nothing")
+    check(code == 2 and "nothing matches" in error, "audit with no match is a message")

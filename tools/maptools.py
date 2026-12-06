@@ -260,6 +260,97 @@ def command_vox(args):
                   for name, size, count in objects], args, "objects")
 
 
+def shape_voxels(node, xml_path):
+    """(voxels, exact) of one voxbox or vox. A voxbox is full. A vox counts its stored
+    voxels, or its bounding box when the model is compressed. Other shapes count their
+    bounding box."""
+    if node.type == "voxbox":
+        size = map_scene.numbers(node.get("size"))
+        return (int(size[0] * size[1] * size[2]), True) if len(size) == 3 else (0, False)
+    if node.type == "vox" and node.get("file"):
+        path = map_scene.resolve_asset(node.get("file"), xml_path)
+        if path:
+            try:
+                count = map_vox.load(path).voxels(node.get("object") or None)
+            except (ValueError, KeyError, IndexError, OSError):
+                count = None
+            if count is not None:
+                return count, True
+    if node.box:
+        low, high = node.box
+        return int(round((high[0] - low[0]) * (high[1] - low[1]) * (high[2] - low[2]) * 1000)), False
+    return 0, False
+
+
+def is_dynamic(node):
+    """A prop, or a shape inside a prop shape or a <body dynamic="true">."""
+    for each in [node] + list(node.ancestors()):
+        if each.get("prop") == "true" or (each.type == "body" and each.get("dynamic") == "true"):
+            return True
+    return False
+
+
+def frame_text(node):
+    if node.tilted:
+        return "tilted: the frame is not level"
+    yaw = round(node.yaw) % 360
+    if min(yaw % 90, 90 - yaw % 90) <= 1:
+        return "yaw %d: square to the world axes" % yaw
+    return "yaw %d: NOT square to the world axes (box triggers and footprint grids assume square)" % yaw
+
+
+def audit_lines(scene, node):
+    """What a landmark is made of: its frame, static and prop voxels, joints, largest props."""
+    shapes = [n for n in node.descendants() if n.type in ("voxbox", "vox", "voxagon")]
+    if node.type in ("voxbox", "vox", "voxagon"):
+        shapes.insert(0, node)
+    joints = sum(1 for n in node.descendants() if n.type == "joint")
+    totals = {True: [0, 0], False: [0, 0]}  # dynamic -> [voxels, shapes]
+    approximate = 0
+    props = []
+    for shape in shapes:
+        count, exact = shape_voxels(shape, scene.path)
+        approximate += 0 if exact else 1
+        dynamic = is_dynamic(shape)
+        totals[dynamic][0] += count
+        totals[dynamic][1] += 1
+        if dynamic:
+            jointed = any(c.type == "joint" for c in shape.children)
+            props.append((count, shape, jointed))
+    voxels = totals[True][0] + totals[False][0]
+    share = 100.0 * totals[False][0] / voxels if voxels else 0.0
+    lines = [describe(node),
+             "  frame   " + frame_text(node),
+             "  static  %d shapes, %d voxels (%.0f%%)" % (totals[False][1], totals[False][0], share),
+             "  props   %d shapes, %d voxels (%.0f%%), %d joints" % (
+                 totals[True][1], totals[True][0], 100 - share if voxels else 0.0, joints)]
+    if approximate:
+        lines.append("  approx  %d shapes counted by bounding box (compressed .vox or voxagon)" % approximate)
+    props.sort(key=lambda p: -p[0])
+    for count, shape, jointed in props[:5]:
+        lines.append("  prop    %6d voxels%s  %s" % (count, " jointed" if jointed else "", describe(shape, path=False)))
+    if len(props) > 5:
+        small = sum(1 for p in props[5:] if p[0] < 500)
+        lines.append("  prop    ... %d more (%d under 500 voxels)" % (len(props) - 5, small))
+    return lines
+
+
+def command_audit(args):
+    scene, header = open_scene(args)
+    if args.node.startswith("#"):
+        found = [scene.node(int(args.node[1:]))]
+    else:
+        found = search(scene, args.node)
+        found = [n for n in found if not any(a in found for a in n.ancestors())]  # outermost matches
+    if not found:
+        raise LookupError("nothing matches %r" % args.node)
+    header.append("%d landmark(s); voxbox voxels are full boxes, vox voxels are stored counts" % len(found))
+    body = []
+    for node in found:
+        body.extend(audit_lines(scene, node))
+    emit(header, body, args, "lines")
+
+
 def build_parser():
     output = argparse.ArgumentParser(add_help=False)
     output.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
@@ -305,6 +396,11 @@ def build_parser():
     plan.add_argument("--step", type=float, help="cell size in metres (default: fits the line cap)")
     plan.add_argument("--thin", type=float, default=0.25, help="leave out slabs lower than this (default 0.25)")
     plan.set_defaults(run=command_plan)
+
+    audit = commands.add_parser("audit", parents=[common],
+                                help="what a landmark is made of: frame, static and prop voxels, joints")
+    audit.add_argument("node", metavar="NODE", help="#id from another command, or a pattern (outermost matches)")
+    audit.set_defaults(run=command_audit)
 
     vox = commands.add_parser("vox", parents=[output], help="named objects and sizes of a .vox file")
     vox.add_argument("file", metavar="FILE", help="path, BUILT-IN/... or MOD/... reference")

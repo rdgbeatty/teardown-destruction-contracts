@@ -34,6 +34,23 @@ Draw the same area from above:
 python3 tools/maptools.py plan evertidesmall -24 -8 37 54 --y 6.25 8.6 --layer-frame
 ```
 
+Say what a landmark is made of before choosing it as a contract target:
+
+```bash
+python3 tools/maptools.py audit cullington '^bus stop$'
+python3 tools/maptools.py audit leechemicals '#416'
+```
+
+It prints the landmark's frame (square to the world axes or not), its static
+and prop voxels, its joints, and its five largest props. Props are shapes with
+`prop="true"`, shapes inside one, and shapes in a `<body dynamic="true">`. A
+pattern audits the outermost matches only. Voxbox counts are full boxes. Vox
+counts are the stored voxels, or the bounding box for a compressed model
+(`approx` says how many). Shared ground such as a pad or floor slab counts as
+static, so read the prop list as well as the share. Whether the career's
+measurements see standing props, and whether they work in a turned frame, is
+in [stock-structures.md](../docs/assumptions/stock-structures.md).
+
 List the named objects of a `.vox` file with their sizes:
 
 ```bash
