@@ -472,9 +472,11 @@ with `scripts/assume/cullbus/physics.lua`. Only the lead session runs probes
   probed, up to a 2 m steel strap and a fallen table top (A34a/b, A42, A45
   False). So a lane is "open" with rubble lying in it, and a footprint clears
   once its pieces fall loose.
-- **Design rules (user, 2026-12-02).** The rubble behaviour above is accepted:
-  do not build a rubble-aware measurement, and do not write briefings that say
-  rubble blocks or counts. Leave a reasonable margin, as jobs 1 and 2 do
+- **Design rules (user, 2026-12-02; rubble corrected 2026-12-05).** Large
+  rubble should count and small rubble be forgiven; the filter above forgives
+  all of it, so a size-aware measurement is planned (threshold not chosen).
+  Until it exists, do not write briefings that say rubble blocks or counts.
+  Leave a reasonable margin, as jobs 1 and 2 do
   (height limits 0.6 to 0.8 m). Size targets for a four-player crew.
 - Players (A44) and vehicles (A43) never occupy a trigger under the filter.
   A column 0.05 m above a static floor does not see the floor (A41).
@@ -625,10 +627,11 @@ Checked against the code. Nothing was changed in code by this document.
    filter "ignores small debris and vehicles, counts substantial rubble".
    A18 (Verified) and A42 (False) show it ignores loose bodies of every size
    probed. `docs/missions/objective-rules.md` also asks the footprint to
-   "include substantial deposited rubble". The user accepted the A18
-   behaviour on 2026-12-02, so these statements are wrong.
+   "include substantial deposited rubble". That is the intended design
+   (user, corrected 2026-12-05): the code is what falls short, until a
+   size-aware measurement exists.
 3. **`scripts/missions/mallaisle.lua` instructions** say "debris in the
-   corners blocks the cart route". Under A18 it does not.
+   corners blocks the cart route". Under A18 it does not yet.
    `docs/HANDOFF.md` already flags such briefings as wrong.
 4. **`tools/tests/test_kind_deliver.py` / `test_mallaisle.py`** describe
    A50, A52 and A53 as unverified stubs. They were Verified on 2026-12-02 but

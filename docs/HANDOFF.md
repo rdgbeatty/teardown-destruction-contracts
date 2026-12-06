@@ -8,9 +8,13 @@ Files, interfaces, harness, map tools and pitfalls are in
 
 ## Design rules from the user (2026-12-02)
 
-- **Loose rubble does not need to count.** The current behaviour, as in jobs 1
-  and 2, is fine. Playtesting has not flagged it, so do not add a rubble-aware
-  measurement.
+- **Large rubble counts, small rubble is forgiven** (corrected 2026-12-05;
+  the 2026-12-02 note said no rubble counts, which was captured wrongly).
+  Blasting the big leftover chunks of a collapsed building down to nothing is
+  satisfying; hunting one missed scrap across a big area is not. So a large
+  piece left in a zone keeps it from clearing and small pieces never do. The
+  size threshold is not chosen yet. Today's conditions ignore every loose
+  piece (A18), so this needs a size-aware measurement.
 - **Leave a reasonable margin.** Hunting for one or two spare voxels is not
   good gameplay. Jobs 1 and 2 balance this well (height limits of 0.6 to
   0.8 m above the ground).
@@ -33,7 +37,7 @@ built their targets. Two causes, both under investigation:
   Beach's shade, jetty and tiki bar (100° to 170°) are not. Open: A75 to A77.
 
 Done (2026-12-05): the probe `tools/autorun/probes/stock_props.xml`
-(A70 to A78, **not run yet**: `run_ingame.py assumptions --probes
+(A70 to A79, **not run yet**: `run_ingame.py assumptions --probes
 stock_props`), `maptools.py audit` (what a landmark is made of), the scene
 spec `tag` edit (tag official geometry in place), and
 [the jobs 7 to 20 landmark audit](missions/landmark-audit.md).
@@ -41,10 +45,14 @@ spec `tag` edit (tag official geometry in place), and
 Next, in order:
 
 1. Run the probe and record A70 to A78.
-2. Tooling session, shaped by the results. If standing props are ignored:
-   a condition that tracks tagged stock props (voxels left, top below a
-   limit, or moved out of the zone; whether fragments keep the tag is A73).
-   If turned triggers work: rotation in the harness and `footprint_grid.py`.
+2. Tooling session, shaped by the results. The likely shape is one
+   size-aware measurement shared by `height`, `lane`, `footprint` and
+   `bays`: standing static structure (the stock filter) **plus** every loose
+   or prop piece in the zone above a size threshold (A79), leaving out
+   vehicles. That one change makes large rubble count, forgives small scraps
+   (the corrected rubble rule above) and lets standing stock props be
+   targets. Ask the user for the threshold. If turned triggers work (A75 to
+   A77): rotation in the harness and `footprint_grid.py`.
 3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
    that the target is official geometry and the job layer adds only marks,
    triggers, seals, supplies, spawns and vehicles (a replacement needs a
@@ -78,10 +86,11 @@ Next, in order:
 - **Condition kinds:** `height`, `lane`, `seal`, `fire`, `footprint` (job 4:
   generated column triggers, `tools/footprint_grid.py`), `deliver` (job 5),
   `bays` (job 3: open either of several bays, keep the spare one's seals).
-- **Rubble does not count (A18), and that is accepted.** `IsTriggerEmpty(t,
-  true)`, which height, lane, footprint and bays use, ignores loose bodies of
-  every size probed (up to a 2 m steel strap and a fallen table top). So
-  briefings must not say loose rubble blocks a route or counts.
+- **No rubble counts yet (A18), which is not what the user wants.**
+  `IsTriggerEmpty(t, true)`, which height, lane, footprint and bays use,
+  ignores loose bodies of every size probed (up to a 2 m steel strap and a
+  fallen table top). Large pieces should count (design rules above); until a
+  size-aware measurement exists, briefings must not promise that they do.
 - **Co-op:** tested and works. The user played it with friends through a Steam
   Workshop upload (reported 2026-12-02; jobs and build not recorded). The
   automated checks only mock it.
