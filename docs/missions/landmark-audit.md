@@ -1,0 +1,38 @@
+## Landmark audit, jobs 7 to 20 (2026-12-05)
+
+What each brief's official landmark is made of, from
+`tools/maptools.py audit <map> '<landmark>'` (offline, from the map XML and
+.vox files). **Static** voxels are scenery the current conditions measure.
+**Prop** voxels are dynamic bodies: whether the conditions see them while they
+stand is the open question A70 to A72 in
+[stock-structures.md](../assumptions/stock-structures.md). **Square** means
+the landmark's frame is turned by a multiple of 90 degrees, which the current
+box triggers and footprint grids handle. Shares include shared floors and pads,
+so read the prop list as well (`audit` prints the largest props).
+
+| Job | Landmark | Square | Static share | Largest props |
+| --- | --- | --- | --- | --- |
+| 7 marinaboatdoor | `Boathouse` | yes | 36% | engine blocks and the jointed boat hanging structure |
+| 8 rockfishline | `fish_sorting` | yes | 87% | the conveyor belts themselves (jointed props) and boardwalk planks; `fishes_conveyor` is the fish on them |
+| 9 fruststage | `stage` | yes | 70% | the jointed lighting truss |
+| 10 islatents | `manufactering tent` / `chemical tent` | yes | 95% / 76% | tent fittings (jointed) |
+| 11 quilezbypass | `main_conveyor` / `machine_press` | yes | 100% / 100% | none |
+| 12 beachbar | `tiki bar` | **no (100°)** | 73% | buoys and fittings; the group's bounds also reach far-off buoys |
+| 13 leeoffice | `Platform Office` | yes | 97% | a fan blade |
+| 14 villapitlane | `Racing garage` | yes | 100% | none worth naming |
+| 15 cullhalfhouse | `Under construction` | yes | 27% | the timber framework walls (the house frame is props) |
+| 16 islaslipway | `boat workshop` | yes | 42% | the jointed shack panels |
+| 17 frustmarket | `Square` | yes | 100% | none worth naming |
+| 18 rockthreeshifts | `Shed 1` / `Shed 2` / `loadingdock` | yes | 40% / 25% / 21% | awnings (jointed), crates and pallets |
+| 19 mallreopen | `car stage` / `topcafe` | yes | 100% / 82% | café furniture |
+| 20 quilezsignoff | `bd_safe_factory` / `bd_warehouse` | yes | 92% / 93% | machinery and shelving |
+
+Jobs 2 to 6, for comparison: Lee's `fishing house` is 73% static but turned
+-102°, which is why job 3 rebuilt it. Cullington's bus shelter is all props
+(the 88% static is its concrete pad), which is why job 6 rebuilt it.
+
+**Reading.** Jobs 11, 13, 14, 17, 19 and 20 can target the official structure
+with today's conditions. Jobs 7, 8, 9, 15, 16 and 18 depend on how standing
+props are measured (A70 to A74). Job 12 depends on turned triggers (A75 to
+A77). Job 10 is mostly static, but its brief targets the tent structures, so
+check which parts the tents' frames are.

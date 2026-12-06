@@ -11,6 +11,7 @@ One file per job is in `docs/missions/`. Read this page, your job's file and the
 - [Objective rules for the coding agent](missions/objective-rules.md)
 - [Score and supplies](missions/score-and-supplies.md)
 - [Map sources](missions/map-sources.md)
+- [Landmark audit, jobs 7 to 20](missions/landmark-audit.md)
 - [Implementation order and acceptance](missions/implementation.md)
 
 ## The contracts

@@ -1,4 +1,4 @@
-# Handoff: state as of 2026-12-02
+# Handoff: state as of 2026-12-05
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
@@ -17,6 +17,38 @@ Files, interfaces, harness, map tools and pitfalls are in
 - **Size for four players.** A crew of four has four times the destructive
   power, so maps that already feel too small solo feel far smaller in co-op.
   Balance target size and amount of work around that.
+
+## Use the official structures (user, 2026-12-05)
+
+The user's intent is that contracts target **existing structures in the
+official maps**, not new buildings added to them. Jobs 1 to 6 drifted: jobs 3
+and 6 removed the stock structure and rebuilt a copy, and jobs 1, 2, 4 and 5
+built their targets. Two causes, both under investigation:
+
+- **Props.** Many stock structures are props (dynamic bodies, often jointed).
+  The demolition filter that `height`, `lane`, `footprint` and `bays` use may
+  ignore standing props as it ignores loose ones (A18). Open: A70 to A74.
+- **Turned landmarks.** Box triggers and footprint grids assume the landmark
+  is square to the world axes. Only Lee's fishing house (-102°) and Muratori
+  Beach's shade, jetty and tiki bar (100° to 170°) are not. Open: A75 to A77.
+
+Done (2026-12-05): the probe `tools/autorun/probes/stock_props.xml`
+(A70 to A78, **not run yet**: `run_ingame.py assumptions --probes
+stock_props`), `maptools.py audit` (what a landmark is made of), the scene
+spec `tag` edit (tag official geometry in place), and
+[the jobs 7 to 20 landmark audit](missions/landmark-audit.md).
+
+Next, in order:
+
+1. Run the probe and record A70 to A78.
+2. Tooling session, shaped by the results. If standing props are ignored:
+   a condition that tracks tagged stock props (voxels left, top below a
+   limit, or moved out of the zone; whether fragments keep the tag is A73).
+   If turned triggers work: rotation in the harness and `footprint_grid.py`.
+3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
+   that the target is official geometry and the job layer adds only marks,
+   triggers, seals, supplies, spawns and vehicles (a replacement needs a
+   stated reason), and brief wording that marks rather than builds.
 
 ## TODO
 
