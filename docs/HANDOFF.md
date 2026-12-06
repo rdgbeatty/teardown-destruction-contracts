@@ -11,10 +11,13 @@ Files, interfaces, harness, map tools and pitfalls are in
 - **Large rubble counts, small rubble is forgiven** (corrected 2026-12-05;
   the 2026-12-02 note said no rubble counts, which was captured wrongly).
   Blasting the big leftover chunks of a collapsed building down to nothing is
-  satisfying; hunting one missed scrap across a big area is not. So a large
-  piece left in a zone keeps it from clearing and small pieces never do. The
-  size threshold is not chosen yet. Today's conditions ignore every loose
-  piece (A18), so this needs a size-aware measurement.
+  satisfying; hunting one missed scrap across a big area is not. **Judge the
+  pile, not the piece** (user, 2026-12-05): a large pile of rubble must be
+  destroyed or blown up; small scattered pieces count as destroyed. Starting
+  value, to tune in playtesting and not a fixed rule: in every square metre
+  of floor, at most 0.25 m³ of loose material may remain (250 voxels, an
+  average depth of 0.25 m). Today's conditions ignore every loose piece
+  (A18), so this needs a pile-density measurement.
 - **Leave a reasonable margin.** Hunting for one or two spare voxels is not
   good gameplay. Jobs 1 and 2 balance this well (height limits of 0.6 to
   0.8 m above the ground).
@@ -48,10 +51,12 @@ Next, in order:
 2. Tooling session, shaped by the results. The likely shape is one
    size-aware measurement shared by `height`, `lane`, `footprint` and
    `bays`: standing static structure (the stock filter) **plus** every loose
-   or prop piece in the zone above a size threshold (A79), leaving out
-   vehicles. That one change makes large rubble count, forgives small scraps
-   (the corrected rubble rule above) and lets standing stock props be
-   targets. Ask the user for the threshold. If turned triggers work (A75 to
+   or prop material in the zone where it piles up past a density limit
+   (A79), leaving out vehicles: sum loose voxels per 1 m² floor cell, each
+   shape spread over the cells its bounds cover, and flag a cell over
+   0.25 m³ (tunable per contract). That one change makes large piles count,
+   forgives scattered scraps (the rubble rule above) and lets standing stock
+   props be targets. If turned triggers work (A75 to
    A77): rotation in the harness and `footprint_grid.py`.
 3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
    that the target is official geometry and the job layer adds only marks,
