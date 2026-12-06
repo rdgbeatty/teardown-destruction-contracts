@@ -21,10 +21,16 @@ SCENE = {
         {"remove_block": r'^\t+<group name="edge_2" pos="9\.0 0\.0 -0\.6" rot="0\.0 -90\.0 0\.0">'},
         {"remove_block": r'^\t+<group name="edge_2" pos="-9\.0 0\.0 -0\.6" rot="0\.0 -90\.0 0\.0">'},
         {"append": [
+            # Villa Gordon puts the whole map inside a moved and turned "Everything"
+            # group, and the job layer's numbers are in that group's frame (the
+            # Greenhouse group's own pos is 59.0 27.1 81.8 there). Without this group
+            # the greenhouse layer and arrival float about 20 m up, away from the map.
+            '<group name="Glass allowance frame" pos="46.3 -19.3 98.7" rot="0.0 -180.0 0.0">',
             # Inside the greenhouse by its west door, facing the screen and the aisle
             # into the marked half (see villaglass-site.xml).
-            '<spawnpoint name="Greenhouse arrival" pos="51.2 27.4 81.4" rot="0 -135 0"/>',
-            '<instance file="MOD/villaglass-site.xml"/>',
+            '\t<spawnpoint name="Greenhouse arrival" pos="51.2 27.4 81.4" rot="0 -135 0"/>',
+            '\t<instance file="MOD/villaglass-site.xml"/>',
+            '</group>',
             '<script file="MOD/scripts/career.lua" param0="scene=villaglass"/>',
         ]},
     ],
