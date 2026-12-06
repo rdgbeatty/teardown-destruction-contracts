@@ -473,9 +473,8 @@ with `scripts/assume/cullbus/physics.lua`. Only the lead session runs probes
   False). So a lane is "open" with rubble lying in it, and a footprint clears
   once its pieces fall loose.
 - **Design rules (user, 2026-12-02; rubble corrected 2026-12-05).** A large
-  rubble pile should count and scattered pieces be forgiven, judged by pile
-  density (start: 0.25 m³ of loose material per m² of floor, to tune). The
-  filter above forgives all of it, so a pile-density measurement is planned.
+  rubble pile should count and scattered pieces be forgiven. The filter above
+  forgives all of it; the measure is an open design question (HANDOFF.md).
   Until it exists, do not write briefings that say rubble blocks or counts.
   Leave a reasonable margin, as jobs 1 and 2 do
   (height limits 0.6 to 0.8 m). Size targets for a four-player crew.
@@ -629,8 +628,8 @@ Checked against the code. Nothing was changed in code by this document.
    A18 (Verified) and A42 (False) show it ignores loose bodies of every size
    probed. `docs/missions/objective-rules.md` also asks the footprint to
    "include substantial deposited rubble". That is the intended design
-   (user, corrected 2026-12-05: judged by pile density): the code is what
-   falls short, until that measurement exists.
+   (user, corrected 2026-12-05): the code is what falls short, until a
+   rubble measurement is chosen and built.
 3. **`scripts/missions/mallaisle.lua` instructions** say "debris in the
    corners blocks the cart route". Under A18 it does not yet.
    `docs/HANDOFF.md` already flags such briefings as wrong.

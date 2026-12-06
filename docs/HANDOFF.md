@@ -13,11 +13,9 @@ Files, interfaces, harness, map tools and pitfalls are in
   Blasting the big leftover chunks of a collapsed building down to nothing is
   satisfying; hunting one missed scrap across a big area is not. **Judge the
   pile, not the piece** (user, 2026-12-05): a large pile of rubble must be
-  destroyed or blown up; small scattered pieces count as destroyed. Starting
-  value, to tune in playtesting and not a fixed rule: in every square metre
-  of floor, at most 0.25 m³ of loose material may remain (250 voxels, an
-  average depth of 0.25 m). Today's conditions ignore every loose piece
-  (A18), so this needs a pile-density measurement.
+  destroyed or blown up; small scattered pieces count as destroyed. How to
+  measure it is open: see "Rubble: open design question" below. Today's
+  conditions ignore every loose piece (A18).
 - **Leave a reasonable margin.** Hunting for one or two spare voxels is not
   good gameplay. Jobs 1 and 2 balance this well (height limits of 0.6 to
   0.8 m above the ground).
@@ -40,28 +38,43 @@ built their targets. Two causes, both under investigation:
   Beach's shade, jetty and tiki bar (100° to 170°) are not. Open: A75 to A77.
 
 Done (2026-12-05): the probe `tools/autorun/probes/stock_props.xml`
-(A70 to A79, **not run yet**: `run_ingame.py assumptions --probes
-stock_props`), `maptools.py audit` (what a landmark is made of), the scene
+(A70 to A79, run 20261205-204045: turned triggers work; the filter ignores
+standing prop blocks and a jointed shelter but counts a metal shelf; see
+stock-structures.md), `maptools.py audit` (what a landmark is made of), the scene
 spec `tag` edit (tag official geometry in place), and
 [the jobs 7 to 20 landmark audit](missions/landmark-audit.md).
 
 Next, in order:
 
-1. Run the probe and record A70 to A79.
-2. Tooling session, shaped by the results. The likely shape is one
-   pile-density measurement shared by `height`, `lane`, `footprint` and
-   `bays`: standing static structure (the stock filter) **plus** every loose
-   or prop material in the zone where it piles up past a density limit
-   (A79), leaving out vehicles: sum loose voxels per 1 m² floor cell, each
-   shape spread over the cells its bounds cover, and flag a cell over
-   0.25 m³ (tunable per contract). That one change makes large piles count,
-   forgives scattered scraps (the rubble rule above) and lets standing stock
-   props be targets. If turned triggers work (A75 to
+1. ~~Run the probe and record A70 to A79.~~ Done. Open: what the filter's
+   rule really is (A72 against A70/A71), and A73 with a cut that severs.
+2. Tooling session, shaped by the results and by the user's choice of
+   rubble measure (below). Whichever is chosen, one measurement shared by
+   `height`, `lane`, `footprint` and `bays` should make large piles count,
+   forgive scattered scraps and let standing stock props be targets. If turned triggers work (A75 to
    A77): rotation in the harness and `footprint_grid.py`.
 3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
    that the target is official geometry and the job layer adds only marks,
    triggers, seals, supplies, spawns and vehicles (a replacement needs a
    stated reason), and brief wording that marks rather than builds.
+
+### Rubble: open design question (2026-12-05)
+
+Not decided. The user's intent is above; these are candidate measures, for
+discussion with the user before anything is built or written as a rule.
+
+- **Pile density** (the user's opening example): at most about 0.25 m³ of
+  loose material per square metre of floor. Needs new engine reads (A79) and
+  apportioning each piece over cells; cell edges can split one pile in two.
+- **Pile height**: loose material may not stand higher than an allowance
+  above the floor (for example 0.4 m), measured with the plain
+  `IsTriggerEmpty(t, false)` on the column grids the footprint kind already
+  generates (A18: the plain test sees loose bodies). Reuses verified engine
+  behaviour; vehicles must be out of the zone (A43), players in the plain
+  test are unprobed.
+- Per-piece size (rejected: the user wants piles judged, not pieces), share
+  of original material removed (cannot tell one heap from a scatter), and
+  pile clustering (closest in meaning, too costly and unstable).
 
 ## TODO
 
