@@ -6,3 +6,7 @@ tools/*
 README.md
 .venv/*
 .claude/*
+.codex/*
+.serena/*
+.luarc.json
+AGENTS.md
