@@ -1,7 +1,7 @@
 <scene version="2.0.0">
 	<!-- Stock structures: can a mission measure official map props and rotated landmarks?
 	     docs/assumptions/stock-structures.md A70 to A78.
-	     expect: A70 A71 A72 A73 A74 A75 A76 A77 A78
+	     expect: A70 A71 A72 A73 A74 A75 A76 A77 A78 A79
 	     A70: a standing shelter built like Cullington's stock bus shelter (prop voxboxes
 	          jointed to each other and to the static floor) under the demolition filter.
 	     A71: a standing, unjointed prop voxbox under the demolition filter
@@ -13,11 +13,13 @@
 	     A76: a box trigger inside a rotated group is tested as a rotated box.
 	     A77: GetTriggerBounds of a rotated trigger is the world box around it.
 	     A78: a tags attribute on a built-in <vox prop="true"> is found by FindShapes.
+	     A79: a script can list the loose pieces in a zone with their voxel counts and
+	          tell a vehicle's shapes apart (the base of a size-aware rubble measure).
 	     Script: scripts/assume/stockprops/props.lua. Floor top is y 0.
 	     Nothing here is copied from a Tuxedo Labs map: the shelter only follows the
 	     stock arrangement, and the shelf is referenced by its BUILT-IN path. -->
 	<environment template="sunny"/>
-	<spawnpoint pos="0 0 -8"/>
+	<spawnpoint pos="0 0 -5"/>
 	<voxbox pos="-16 -0.2 -16" size="320 2 320" template="concrete" tags="unbreakable"/>
 
 	<!-- A70: 2 x 3 m shelter. Four 0.3 m steel posts, 2.5 m tall, each jointed at the
@@ -76,6 +78,14 @@
 		<trigger tags="stockprobe_grp_d" pos="0 0.1 0" type="box" size="0.6 2 4"/>
 	</group>
 	<voxbox name="Cube D" pos="10.9 0 6.9" size="2 4 2" material="masonry"/>
+
+	<!-- A79: a loose 1 x 0.5 x 1 m block (500 voxels), two 0.2 m scraps (8 voxels each)
+	     and the stock small forklift, all inside one zone. -->
+	<trigger tags="stockprobe_rubble_zone" pos="-8 0.1 -10" type="box" size="6 2 4"/>
+	<voxbox name="Big chunk" pos="-10.5 0 -11" size="10 5 10" prop="true" material="wood" tags="stockprobe_chunk"/>
+	<voxbox name="Scrap" pos="-8.5 0 -11" size="2 2 2" prop="true" material="wood" tags="stockprobe_scrap"/>
+	<voxbox name="Scrap" pos="-8.5 0 -9.5" size="2 2 2" prop="true" material="wood" tags="stockprobe_scrap"/>
+	<instance pos="-6.5 0 -10" rot="0 0 0" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow.xml"/>
 
 	<script file="MOD/scripts/assume/stockprops/props.lua"/>
 </scene>

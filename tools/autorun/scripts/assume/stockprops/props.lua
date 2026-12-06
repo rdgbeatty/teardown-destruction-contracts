@@ -84,6 +84,36 @@ local function shapesText(tag)
 	return #shapes, total, table.concat(parts, "; ")
 end
 
+-- A79: every dynamic shape the zone's bounds touch, with voxels, vehicle and inside flags.
+local function readLoose()
+	local zone = trigger("stockprobe_rubble_zone")
+	local lower, upper = GetTriggerBounds(zone)
+	local shapes = QueryAabbShapes(lower, upper) or {}
+	local parts, chunk, scraps, vehicleShapes, unflagged = {}, false, 0, 0, 0
+	for i = 1, #shapes do
+		local shape = shapes[i]
+		local body = GetShapeBody(shape)
+		if IsBodyDynamic(body) then
+			local voxels = GetShapeVoxelCount(shape)
+			local vehicle = GetBodyVehicle(body) ~= 0
+			local inside = IsShapeInTrigger(zone, shape)
+			if vehicle then
+				vehicleShapes = vehicleShapes + 1
+			elseif HasTag(shape, "stockprobe_chunk") then
+				chunk = inside and voxels == 500
+			elseif HasTag(shape, "stockprobe_scrap") then
+				scraps = scraps + ((inside and voxels == 8) and 1 or 0)
+			else
+				unflagged = unflagged + 1
+			end
+			parts[#parts + 1] = string.format("%d vox%s%s", voxels, vehicle and " vehicle" or "", inside and "" or " outside")
+		end
+	end
+	ProbeLog.result("stockprops", "A79", chunk and scraps == 2 and vehicleShapes >= 1 and unflagged == 0,
+		string.format("%d shapes in the bounds, dynamic: %s; chunk ok %s, scraps ok %d/2, vehicle shapes %d, other %d",
+			#shapes, table.concat(parts, ", "), tostring(chunk), scraps, vehicleShapes, unflagged))
+end
+
 -- A75 to A77: occupancy of each turned trigger against IsPointInTrigger at its cube.
 local function turnedPair(tagA, cubeA, tagB, cubeB)
 	local a, b = trigger(tagA), trigger(tagB)
@@ -123,6 +153,7 @@ function server.tick(dt)
 		server.step = 1
 		readStanding()
 		readTurned()
+		readLoose()
 		-- A73: cut the split column through its middle.
 		local count, total, text = shapesText("stockprobe_split")
 		server.splitBefore = string.format("before: %d shape(s), %d voxels (%s)", count, total, text)
