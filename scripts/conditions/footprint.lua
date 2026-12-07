@@ -27,6 +27,8 @@ local boundsTolerance = 0.02
 local maxColumns = 2048
 -- Size of the blocks used to find the most occupied part for the marker.
 local markerBlock = 1
+-- Degrees within which zone triggers and columns count as turned alike.
+local turnTolerance = 0.5
 
 local function cellSize(condition)
 	return condition.cell or defaultCell
@@ -82,6 +84,33 @@ local function columnFits(column, area, bottom, ceiling, cell)
 		and insideArea(area, center[1], center[3])
 end
 
+-- A turned grid (a landmark at an odd angle: tools/footprint_grid.py lays the
+-- grid out in the zone's frame). No engine call returns a trigger's own size
+-- and GetTriggerBounds gives the world box around a turned one (A77), so the
+-- columns are checked for their turn, their height and lying inside the zone
+-- (IsPointInTrigger tests the turned box, A75); the column count is left to
+-- the offline grid check (tools/core_tests, every footprint grid).
+local function turnedColumnFits(column, zones, frame, bottom, ceiling)
+	local lower, upper = GetTriggerBounds(column)
+	if math.abs(lower[2] - bottom) > boundsTolerance or math.abs(upper[2] - ceiling) > boundsTolerance
+			or Objectives.quatAngle(GetTriggerTransform(column).rot, frame) > turnTolerance then
+		return false
+	end
+	local center = VecLerp(lower, upper, 0.5)
+	for _, zone in ipairs(zones) do
+		local zoneLower, zoneUpper = GetTriggerBounds(zone)
+		local zoneCenter = VecLerp(zoneLower, zoneUpper, 0.5)
+		-- Cell centres may lie up to boundsTolerance outside a zone edge.
+		local toward = VecSub(Vec(zoneCenter[1], 0, zoneCenter[3]), Vec(center[1], 0, center[3]))
+		local length = VecLength(toward)
+		local nudge = length > boundsTolerance and VecScale(toward, boundsTolerance / length) or toward
+		if IsPointInTrigger(zone, Vec(center[1] + nudge[1], zoneCenter[2], center[3] + nudge[3])) then
+			return true
+		end
+	end
+	return false
+end
+
 local function load(condition)
 	local cell = cellSize(condition)
 	local zones = FindTriggers(condition.zone, true)
@@ -99,6 +128,13 @@ local function load(condition)
 		maxX, maxZ = math.max(maxX, upper[1]), math.max(maxZ, upper[3])
 		ceiling = math.max(ceiling, upper[2])
 	end
+	local frame = GetTriggerTransform(zones[1]).rot
+	for _, zone in ipairs(zones) do
+		if Objectives.quatAngle(GetTriggerTransform(zone).rot, frame) > turnTolerance then
+			return nil, "The zone triggers of " .. condition.name .. " are turned by different angles."
+		end
+	end
+	local turned = Objectives.quatAngle(frame, Quat()) > turnTolerance
 	local origin = GetLocationTransform(ground).pos
 	local bottom = origin[2] + condition.cutoff + cutoffClearance
 	if ceiling <= bottom then
@@ -113,7 +149,7 @@ local function load(condition)
 	if #columns > maxColumns then
 		return nil, string.format("%s has %d footprint columns; the limit is %d.", condition.name, #columns, maxColumns)
 	end
-	local expected = expectedColumns(area, minX, minZ, maxX, maxZ, cell)
+	local expected = turned and #columns or expectedColumns(area, minX, minZ, maxX, maxZ, cell)
 	if #columns ~= expected then
 		return nil, string.format("The footprint grid is out of date (%d columns, expected %d).", #columns, expected) .. regenerate
 	end
@@ -122,7 +158,13 @@ local function load(condition)
 	local nearby = Measure.vehicles(areaLower, areaUpper)
 	local baseline = {}
 	for _, column in ipairs(columns) do
-		if not columnFits(column, area, bottom, ceiling, cell) then
+		local fits
+		if turned then
+			fits = turnedColumnFits(column, zones, frame, bottom, ceiling)
+		else
+			fits = columnFits(column, area, bottom, ceiling, cell)
+		end
+		if not fits then
 			return nil, "The footprint grid does not match the zone." .. regenerate
 		end
 		if Measure.top(column, nearby) then

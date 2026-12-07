@@ -19,8 +19,14 @@ changes; the kind refuses to load a grid that no longer matches.
 Grid rule (shared with footprint.lua): cells of `cell` metres from the lower
 X/Z corner of all zone triggers, kept when the cell centre lies inside one of
 them. Each column reaches from ground Y + cutoff + 0.05 m to the zone ceiling
-(the highest zone trigger top). Zone triggers and the ground location must not
-sit under a rotated group (the harness parser ignores rotation too).
+(the highest zone trigger top).
+
+Turned zones: the zone triggers may be turned about the vertical axis (their
+own `rot` or a group's), all by the same angle. The grid is then laid out in
+the zone's own frame and every column carries the same turn (`rot="0 a 0"`),
+so a landmark at an odd angle is measured square to itself. Tilted zones are
+refused. The layer's root group must not be moved or turned: the grid is
+written into it in layer coordinates.
 
 Usage:
     python3 tools/footprint_grid.py villaglass             # rewrite villaglass-site.xml
@@ -38,6 +44,7 @@ from lupa import lua51
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tdlua  # noqa: E402
+from map_scene import IDENTITY, _multiply, apply, euler, vector  # noqa: E402
 
 ROOT = tdlua.ROOT
 DEFAULT_CELL = 0.25
@@ -71,22 +78,31 @@ def footprint_conditions(contract_id):
 
 
 def tagged(path):
-    """Tagged triggers and locations in a layer: (element, world pos), with an
-    error if a rotated ancestor would make the summed position wrong."""
+    """Tagged triggers and locations in a layer: (element, world pos, world
+    rotation matrix). Positions and rotations compose through groups."""
     entries = []
 
-    def walk(element, offset, rotated):
-        position = [float(v) for v in element.get("pos", "0 0 0").split()]
-        world = [offset[i] + position[i] for i in range(3)]
-        rot = element.get("rot")
-        here_rotated = rotated or (rot is not None and any(abs(float(v)) > 1e-9 for v in rot.split()))
+    def walk(element, offset, matrix):
+        world = [offset[i] + apply(matrix, vector(element.get("pos")))[i] for i in range(3)]
+        here = _multiply(matrix, euler(vector(element.get("rot")))) if element.get("rot") else matrix
         if element.get("tags") and element.tag in ("trigger", "location"):
-            entries.append((element, world, rotated))
+            entries.append((element, world, here))
         for child in element:
-            walk(child, world, here_rotated)
+            walk(child, world, here)
 
-    walk(ET.parse(path).getroot(), [0.0, 0.0, 0.0], False)
+    root = ET.parse(path).getroot()
+    for top in root:
+        if top.tag == "group" and (any(vector(top.get("pos"))) or any(vector(top.get("rot")))):
+            raise GridError("%s: the root group is moved or turned" % os.path.basename(path))
+    walk(root, [0.0, 0.0, 0.0], IDENTITY)
     return entries
+
+
+def yaw_of(matrix):
+    """The turn about the vertical axis in degrees, or None if tilted."""
+    if apply(matrix, (0, 1, 0))[1] < 0.9999:
+        return None
+    return math.degrees(math.atan2(matrix[0][2], matrix[0][0]))
 
 
 def has_tag(element, tag):
@@ -104,22 +120,30 @@ def grid(condition, entries):
     cell = condition["cell"] or DEFAULT_CELL
     tag = condition["columns"] or condition["zone"] + "_column"
     area = []
-    for element, world, rotated in entries:
+    frame = None
+    for element, world, matrix in entries:
         if element.tag == "trigger" and has_tag(element, condition["zone"]):
-            if rotated or element.get("rot"):
-                raise GridError("%s: zone trigger under a rotation" % name)
             if element.get("type") != "box":
                 raise GridError("%s: zone triggers must be box triggers" % name)
+            yaw = yaw_of(matrix)
+            if yaw is None:
+                raise GridError("%s: zone trigger is tilted" % name)
+            if frame is None:
+                frame = (yaw, matrix)
+            elif abs((yaw - frame[0] + 180) % 360 - 180) > 0.01:
+                raise GridError("%s: zone triggers are turned by different angles" % name)
             size = [float(v) for v in element.get("size").split()]
-            area.append(([world[0] - size[0] / 2, world[1], world[2] - size[2] / 2],
-                         [world[0] + size[0] / 2, world[1] + size[1], world[2] + size[2] / 2]))
-    grounds = [(e, w, r) for e, w, r in entries if e.tag == "location" and has_tag(e, condition["ground"])]
+            # The zone's box in its own frame: rotate the world position back.
+            local = apply([list(row) for row in zip(*frame[1])], world)
+            area.append(([local[0] - size[0] / 2, world[1], local[2] - size[2] / 2],
+                         [local[0] + size[0] / 2, world[1] + size[1], local[2] + size[2] / 2]))
+    grounds = [(e, w) for e, w, _ in entries if e.tag == "location" and has_tag(e, condition["ground"])]
     if not area:
         raise GridError("%s: no trigger tagged %s" % (name, condition["zone"]))
     if len(grounds) != 1:
         raise GridError("%s: expected one location tagged %s, found %d" % (name, condition["ground"], len(grounds)))
-    if grounds[0][2]:
-        raise GridError("%s: ground location under a rotation" % name)
+    yaw, rotation = frame
+    turned = abs(yaw) > 1e-6
     bottom = grounds[0][1][1] + condition["cutoff"] + CUTOFF_CLEARANCE
     min_x = min(lower[0] for lower, _ in area)
     min_z = min(lower[2] for lower, _ in area)
@@ -136,14 +160,17 @@ def grid(condition, entries):
     nx = math.ceil((max_x - min_x) / cell - 1e-6)
     nz = math.ceil((max_z - min_z) / cell - 1e-6)
     height = ceiling - bottom
+    turn = ' rot="0 %s 0"' % number(yaw) if turned else ""
     lines = []
     for i in range(nx):
         for k in range(nz):
             x = min_x + (i + 0.5) * cell
             z = min_z + (k + 0.5) * cell
             if inside(x, z):
-                lines.append('<trigger tags="%s" pos="%s %s %s" type="box" size="%s %s %s"/>'
-                             % (tag, number(x), number(bottom), number(z), number(cell), number(height), number(cell)))
+                wx, _, wz = apply(rotation, (x, 0, z)) if turned else (x, 0, z)
+                lines.append('<trigger tags="%s" pos="%s %s %s"%s type="box" size="%s %s %s"/>'
+                             % (tag, number(wx), number(bottom), number(wz), turn, number(cell), number(height),
+                                number(cell)))
     if len(lines) > MAX_COLUMNS:
         raise GridError("%s: %d columns, the limit is %d; use a larger cell or a smaller zone"
                         % (name, len(lines), MAX_COLUMNS))

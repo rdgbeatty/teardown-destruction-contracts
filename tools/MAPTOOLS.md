@@ -47,9 +47,10 @@ and prop voxels, its joints, and its five largest props. Props are shapes with
 pattern audits the outermost matches only. Voxbox counts are full boxes. Vox
 counts are the stored voxels, or the bounding box for a compressed model
 (`approx` says how many). Shared ground such as a pad or floor slab counts as
-static, so read the prop list as well as the share. Whether the career's
-measurements see standing props, and whether they work in a turned frame, is
-in [stock-structures.md](../docs/assumptions/stock-structures.md).
+static, so read the prop list as well as the share. The career's
+measurements see standing props (pile height, `scripts/measure.lua`) and work
+in a turned frame (A75 to A77,
+[stock-structures.md](../docs/assumptions/stock-structures.md)).
 
 List the named objects of a `.vox` file with their sizes:
 

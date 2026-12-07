@@ -37,7 +37,10 @@ built their targets. Two causes, both under investigation:
   `scripts/measure.lua`, which sees standing props.
 - **Turned landmarks.** Box triggers and footprint grids assume the landmark
   is square to the world axes. Only Lee's fishing house (-102°) and Muratori
-  Beach's shade, jetty and tiki bar (100° to 170°) are not. Open: A75 to A77.
+  Beach's shade, jetty and tiki bar (100° to 170°) are not. Settled: turned
+  triggers work in game (A75 to A77), and since 2026-12-06 the harness and
+  `footprint_grid.py` follow turns (turned footprint grids are laid out in
+  the zone's own frame).
 
 Done (2026-12-05): the probe `tools/autorun/probes/stock_props.xml`
 (A70 to A79, run 20261205-204045: turned triggers work; the filter ignores
@@ -52,11 +55,10 @@ Next, in order:
    explained by mass (A85); A73 was settled by A81 (fragments lose tags).
 2. Tooling session (started 2026-12-06): the pile-height measure, the
    tallest-piece pointer and faster sampling are built (see the rubble
-   section); rotation in the offline tools is next. Shaped by the results and by the user's choice of
-   rubble measure (below). Whichever is chosen, one measurement shared by
+   section), and the offline tools follow turned frames. Not yet played in
+   game; the regression run and a short playtest of jobs 1 to 6 come next. Whichever is chosen, one measurement shared by
    `height`, `lane`, `footprint` and `bays` should make large piles count,
-   forgive scattered scraps and let standing stock props be targets. If turned triggers work (A75 to
-   A77): rotation in the harness and `footprint_grid.py`.
+   forgive scattered scraps and let standing stock props be targets.
 3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
    that the target is official geometry and the job layer adds only marks,
    triggers, seals, supplies, spawns and vehicles (a replacement needs a

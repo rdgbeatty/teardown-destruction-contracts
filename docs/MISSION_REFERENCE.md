@@ -244,9 +244,11 @@ Layer rules:
   `material="..."` both work. Wood and glass are soft (the sledge breaks
   them). Metal is medium: the blowtorch cuts it, the sledge does not (A30, A60;
   hand play still owed, A33).
-- Positions nest: a child `pos` adds to its parent's. Avoid rotating a group
-  that holds triggers or locations, because the harness and `footprint_grid.py`
-  ignore rotation.
+- Positions nest: a child `pos` adds to its parent's, turned by the parent's
+  `rot`. To mark a landmark at an odd angle, put its triggers in a group with
+  the landmark's turn (`rot="0 a 0"`): the engine tests turned triggers as
+  turned boxes (A75 to A77), and the harness and `footprint_grid.py` follow
+  the turn. Keep the layer's root group unmoved and unturned.
 - Tag the floor, posts and cabinets `unbreakable` where they must survive.
   Put the arrival, the abort post and any cabinet on retained
   ground, reachable on foot after a bad collapse.
@@ -301,8 +303,11 @@ Generated files:
 - `$V tools/footprint_grid.py <id>` writes the column triggers of every
   footprint condition into `<id>-site.xml`, between generated comments. Run it
   again after changing a zone, the ground, the cutoff or the cell. Use
-  `--check` to test for staleness. Zone triggers and the ground marker must
-  not sit under a rotated group. Needs `lupa`.
+  `--check` to test for staleness (`tools/tests/test_turned.py` checks every
+  contract's grids). A zone turned about the vertical axis (its own `rot` or
+  a group's) gets a grid laid out in its own frame, each column turned alike;
+  all of one condition's zone triggers must share the turn, and tilted zones
+  are refused. Needs `lupa`.
 
 ## 7. Map tools (`tools/maptools.py`)
 
@@ -349,9 +354,10 @@ check physics, placement or play time.
 
 **Layer parsing** (`tools/layer_parser.py`) turns every *tagged* element of
 the given layer files into an entity: `kind` (the element name), `tags`
-(dict; `a=1` gives `{"a": "1"}`), and `pos` (summed parent positions,
-**rotation ignored**). Triggers get `lower`/`upper` from bottom-centre and
-size. Voxboxes get `voxels` = x·y·z. Like the engine, a prefab keeps only its
+(dict; `a=1` gives `{"a": "1"}`), `pos` (world position, parent positions
+and `rot` composed) and `rot` (quaternion). Triggers get `lower`/`upper`, the
+world box around the turned box as `GetTriggerBounds` returns it (A77), and
+`axes`/`size` so the mock's `IsPointInTrigger` tests the turned box (A75). Voxboxes get `voxels` = x·y·z. Like the engine, a prefab keeps only its
 first root element, and tagged compound children are dropped. Handles are
 1-based indexes in document order. Lookup functions by entity kind:
 `FindTrigger(s)` takes `trigger`, `FindLocation(s)` takes `location`,

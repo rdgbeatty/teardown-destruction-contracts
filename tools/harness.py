@@ -104,14 +104,11 @@ class Engine:
             g.shared = self.lua.table()
 
     def to_lua(self, entity):
-        converted = {}
-        for key, value in entity.items():
-            if isinstance(value, dict):
-                value = self.lua.table_from(value)
-            elif isinstance(value, list):
-                value = self.lua.table_from(value)
-            converted[key] = value
-        return self.lua.table_from(converted)
+        if isinstance(entity, dict):
+            return self.lua.table_from({key: self.to_lua(value) for key, value in entity.items()})
+        if isinstance(entity, (list, tuple)):
+            return self.lua.table_from([self.to_lua(value) for value in entity])
+        return entity
 
     def load(self, script, before_main=None):
         """Run a script's chunks like the engine does. `before_main` is test Lua

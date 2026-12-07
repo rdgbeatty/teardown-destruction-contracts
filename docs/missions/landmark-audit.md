@@ -3,11 +3,12 @@
 What each brief's official landmark is made of, from
 `tools/maptools.py audit <map> '<landmark>'` (offline, from the map XML and
 .vox files). **Static** voxels are scenery the current conditions measure.
-**Prop** voxels are dynamic bodies: whether the conditions see them while they
-stand is the open question A70 to A72 in
-[stock-structures.md](../assumptions/stock-structures.md). **Square** means
-the landmark's frame is turned by a multiple of 90 degrees, which the current
-box triggers and footprint grids handle. Shares include shared floors and pads,
+**Prop** voxels are dynamic bodies: since 2026-12-06 the conditions measure
+them as they stand (pile height, `scripts/measure.lua`; the demolition filter
+alone ignored light ones, A70 to A72 in
+[stock-structures.md](../assumptions/stock-structures.md)). **Square** means
+the landmark's frame is turned by a multiple of 90 degrees; turned frames are
+handled too (A75 to A77, and the offline tools since 2026-12-06). Shares include shared floors and pads,
 so read the prop list as well (`audit` prints the largest props).
 
 | Job | Landmark | Square | Static share | Largest props |
@@ -31,8 +32,8 @@ Jobs 2 to 6, for comparison: Lee's `fishing house` is 73% static but turned
 -102°, which is why job 3 rebuilt it. Cullington's bus shelter is all props
 (the 88% static is its concrete pad), which is why job 6 rebuilt it.
 
-**Reading.** Jobs 11, 13, 14, 17, 19 and 20 can target the official structure
-with today's conditions. Jobs 7, 8, 9, 15, 16 and 18 depend on how standing
-props are measured (A70 to A74). Job 12 depends on turned triggers (A75 to
-A77). Job 10 is mostly static, but its brief targets the tent structures, so
+**Reading.** Jobs 11, 13, 14, 17, 19 and 20 could target the official
+structure under the old filter. Jobs 7, 8, 9, 15, 16 and 18 needed standing
+props to be measured, and job 12 needed turned triggers: both are handled
+since 2026-12-06 (pile height; turned frames), not yet played in game. Job 10 is mostly static, but its brief targets the tent structures, so
 check which parts the tents' frames are.

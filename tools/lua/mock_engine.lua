@@ -6,6 +6,7 @@ local function vec(t) return { t[1], t[2], t[3] } end
 function Vec(x, y, z) return { x or 0, y or 0, z or 0 } end
 function VecAdd(a, b) return { a[1] + b[1], a[2] + b[2], a[3] + b[3] } end
 function VecSub(a, b) return { a[1] - b[1], a[2] - b[2], a[3] - b[3] } end
+function VecScale(a, s) return { a[1] * s, a[2] * s, a[3] * s } end
 function VecLength(a) return math.sqrt(a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2) end
 function VecLerp(a, b, t) return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t } end
 function Quat() return { 0, 0, 0, 1 } end
@@ -116,10 +117,24 @@ function IsTriggerEmpty(h, filter)
 	end
 	return true, Vec()
 end
+-- A turned trigger (layer_parser axes and size) is tested as a turned box (A75).
 function IsPointInTrigger(h, p)
 	local e = E.entities[h]
+	if e.axes then
+		local d = VecSub(p, e.pos)
+		local l = {}
+		for i = 1, 3 do l[i] = e.axes[1][i] * d[1] + e.axes[2][i] * d[2] + e.axes[3][i] * d[3] end
+		local eps = 1e-6
+		return math.abs(l[1]) <= e.size[1] / 2 + eps and l[2] >= -eps and l[2] <= e.size[2] + eps
+			and math.abs(l[3]) <= e.size[3] / 2 + eps
+	end
 	return p[1] >= e.lower[1] and p[1] <= e.upper[1] and p[2] >= e.lower[2] and p[2] <= e.upper[2]
 		and p[3] >= e.lower[3] and p[3] <= e.upper[3]
+end
+-- The trigger's pos (bottom centre) and rotation; yaw logged in A77.
+function GetTriggerTransform(h)
+	local e = E.entities[h]
+	return Transform(vec(e.pos), e.rot and { e.rot[1], e.rot[2], e.rot[3], e.rot[4] } or Quat())
 end
 -- Vehicles: E.vehicles = { { vehicle, body, lower, upper } }, one body each.
 function QueryAabbBodies(lower, upper)
