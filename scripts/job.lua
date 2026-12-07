@@ -1,5 +1,5 @@
--- Contract flow on a job site: load the objectives, sample them every few
--- seconds, finish the contract, handle abort and interactions, and record the
+-- Contract flow on a job site: load the objectives, sample them (every
+-- second, and sooner after a hit), finish the contract, handle abort and interactions, and record the
 -- result.
 --
 -- Finishing: when every award passes (bonuses included) a countdown starts and
@@ -8,7 +8,7 @@
 -- holding interact while not aiming at anything usable.
 --
 -- Server state: server.contract, server.contractId, server.targets,
--- server.abortPost, server.sampleElapsed, server.hintTime, server.returnTime,
+-- server.abortPost, server.sampleElapsed, server.sampleSoon, server.hintTime, server.returnTime,
 -- server.autoTime, server.holdTime.
 -- Shared: shared.jobError, shared.jobHint, shared.result, shared.autoFinishIn,
 -- shared.finishHold, and the objective snapshot (shared.awards, shared.markers,
@@ -20,7 +20,13 @@ local readCareerRecord = CareerRecord.read
 local writeCareerRecord = CareerRecord.write
 local canInteract = Crew.canInteract
 
-local sampleInterval = 5
+-- Destruction feedback (a first step; the user revisits it after playtesting,
+-- docs/HANDOFF.md). A full sample every second, and a quicker one after an
+-- explosion or a shot lands (events arrive the tick after, A82/A83) or while a
+-- crew member holds the tool button (no engine event for the sledge or torch).
+-- Measurements see damage in the tick it happens (A84).
+local sampleInterval = 1
+local quickInterval = 0.25
 local hintDuration = 4
 local returnDelay = 4
 -- Seconds between every award passing and the contract completing: gives
@@ -182,6 +188,20 @@ local function handleInteractions(dt)
 	end
 end
 
+-- Something that may have changed the site this tick: a blast, a shot, or a
+-- crew member using a tool.
+local function destructionActivity()
+	if GetEventCount("explosion") > 0 or GetEventCount("projectilehit") > 0 then
+		return true
+	end
+	for player in Players() do
+		if Crew.member(player) and InputDown("usetool", player) then
+			return true
+		end
+	end
+	return false
+end
+
 local function handleRequest()
 	local request = GetString(requestKey)
 	if request ~= "" then
@@ -206,8 +226,10 @@ local function tick(dt)
 	if not shared.jobError then
 		Objectives.tick(server.contract, server.targets, dt)
 		server.sampleElapsed = server.sampleElapsed + dt
-		if server.sampleElapsed >= sampleInterval then
-			server.sampleElapsed = server.sampleElapsed % sampleInterval
+		server.sampleSoon = server.sampleSoon or destructionActivity()
+		if server.sampleElapsed >= sampleInterval or (server.sampleSoon and server.sampleElapsed >= quickInterval) then
+			server.sampleElapsed = 0
+			server.sampleSoon = false
 			if not sampleObjectives().allPass then
 				setAutoTime(nil)
 			elseif not server.autoTime then

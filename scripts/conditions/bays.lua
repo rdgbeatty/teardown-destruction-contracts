@@ -6,6 +6,7 @@
 --             "spare": passes while the spare bay keeps every frame seal
 --   frames    number of frame seals authored in each bay (checked at load)
 --   width, headroom, length   metres, for the briefing (the cells carry the geometry)
+--   rubble    optional: the lane kind's rubble allowance for every bay's gauge
 --
 -- The core ANDs the conditions of an award, so the OR between bays lives here.
 -- Measurement is delegated to the lane and seal kinds at call time: each bay's
@@ -27,7 +28,8 @@
 -- finish is the live state, as for every other kind.
 
 local function laneCondition(condition, bay)
-	return { name = bay.name, cells = bay.lane, width = condition.width, headroom = condition.headroom }
+	return { name = bay.name, cells = bay.lane, width = condition.width, headroom = condition.headroom,
+		rubble = condition.rubble }
 end
 
 local function sealCondition(condition, bay)

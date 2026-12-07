@@ -88,7 +88,8 @@ class Engine:
             "localPlayer": players[0],
             "health": self.lua.table(), "playerPos": self.lua.table(), "aim": self.lua.table(),
             "input": self.lua.table(), "tools": self.lua.table(), "ammo": self.lua.table(),
-            "occupied": self.lua.table(), "voxels": self.lua.table(), "fires": 0,
+            "occupied": self.lua.table(), "loose": self.lua.table(), "vehicles": self.lua.table(), "piles": self.lua.table(),
+            "rejected": self.lua.table(), "events": self.lua.table(), "voxels": self.lua.table(), "fires": 0,
             "entities": self.lua.table_from([self.to_lua(e) for e in entities]),
             "log": self.lua.table(), "texts": self.lua.table(), "clientCalls": self.lua.table(),
             "serverCalls": self.lua.table(), "screen": 0,
@@ -155,7 +156,7 @@ class Engine:
 
     def finish(self, player=0, aim=0):
         """Hold interact long enough to finish early (job.lua holdDuration),
-        aiming at `aim` (0: nothing usable). Measures first, as the 5 s sample
+        aiming at `aim` (0: nothing usable). Measures first, as the regular sample
         would, since the hold only counts once the required work shows done.
         Returns shared.result."""
         self.lua.globals().server.sampleElapsed = 5

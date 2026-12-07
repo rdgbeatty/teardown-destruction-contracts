@@ -92,8 +92,9 @@ How the code uses these fields:
   done, any crew member can hold interact for 1.5 s, aiming at nothing usable,
   to finish early. The HUD turns passing rows green and shows a banner for
   each state.
-- **Sampling.** `Job` measures every condition every 5 s and again, fresh, at
-  the finish. Every condition is **live at the finish**: nothing latches. Each kind's
+- **Sampling.** `Job` measures every condition every second, 0.25 s after an
+  explosion or shot or while a crew member holds the tool button, and again,
+  fresh, at the finish. Every condition is **live at the finish**: nothing latches. Each kind's
   `tick` runs every server tick. The career record stores `best.<id>`,
   `latest.<id>` and `gained.<id>`. A replay pays only the gain over the best.
 - **`earnedTools`** adds every rank tool whose threshold is at or below the
@@ -181,11 +182,11 @@ ObjectiveKinds.<kind> = {
 
 | Kind | Fields | Measures | Passes when |
 | --- | --- | --- | --- |
-| `height` | `zone` (trigger tag), `ground` (location tag), `limit` m | Highest point in the zone from `IsTriggerEmpty(zone, true)`, minus ground Y | height ≤ limit (+0.0001). Load fails if the ground is outside the zone's X/Z, if ground + limit is outside the zone's Y, or if the zone is **already clear** at load |
-| `lane` | `cells` (trigger tag with `=1..n`), `width`, `headroom` (briefing only) | `IsTriggerEmpty(cell, true)` per cell | every cell is empty. The marker sits on the first blocked cell |
+| `height` | `zone` (trigger tag), `ground` (location tag), `limit` m | Pile height: `Measure.top(zone)` (anything but players and vehicles) minus ground Y | height ≤ limit (+0.0001). Load fails if the ground is outside the zone's X/Z, if ground + limit is outside the zone's Y, or if the zone is **already clear** at load. Once most of the floor is within the limit the marker points at the tallest piece |
+| `lane` | `cells` (trigger tag with `=1..n`), `width`, `headroom` (briefing only), `rubble` m (optional) | Per cell: `IsTriggerEmpty(cell, true)`, and `Measure.top(cell)` against the cell bottom + `rubble` (default in `lane.lua`) | no cell is blocked by either. The marker sits over the first blocked cell's highest point |
 | `seal` | `seals` (shape tag), `count` (must equal the shapes found with >0 voxels), `keep` | Per shape: valid, ≥95% of its voxels, ≤0.25 m and ≤10° from its start pose | intact ≥ `keep`. `permanentLoss` |
 | `fire` | `zones` (trigger tag) | `QueryAabbFireCount` per box | 0 fires |
-| `footprint` | `zone` (trigger tag, may span several boxes), `ground`, `cutoff` m, `share` 0–1, `cell` (default 0.25), `columns` (default `<zone>_column`) | Generated column triggers (§6) occupied at load form the baseline. Counts the clear ones | cleared ≥ ceil(share × baseline). Load fails if the grid is missing, stale, over 2048 columns, or the baseline is empty. Logs `footprint: <name> baseline a of b columns, c to clear` |
+| `footprint` | `zone` (trigger tag, may span several boxes), `ground`, `cutoff` m, `share` 0–1, `cell` (default 0.25), `columns` (default `<zone>_column`) | Generated column triggers (§6) with anything in them at load (`Measure.top`) form the baseline. Counts the clear ones | cleared ≥ ceil(share × baseline). Load fails if the grid is missing, stale, over 2048 columns, or the baseline is empty. Logs `footprint: <name> baseline a of b columns, c to clear` |
 | `deliver` | `item` (exactly one body tag), `destination` (box trigger tag), `points` (≥2 body-local `{x,y,z}`), `dwell` s (default 2), `core`/`trim` (optional shape tags on the item), `tilt`° (optional), `place` (briefing name) | Every point inside the box, the body at rest (≤0.1 m/s, ≤0.2 rad/s), the core ≥95%, the trim within pose tolerance, the tilt; `tick` runs the dwell timer | all of these now and the dwell full. `permanentLoss` |
 | `bays` | `bays = { { name, short, lane, frames }, ... }` (≥2, the same list in each condition), `mode` `"open"`/`"spare"`, `frames` (seals per bay), `width`, `headroom`, `length` | Delegates to `lane` and `seal` | open: any bay's lane is clear. spare: the chosen spare bay keeps every frame |
 
@@ -375,11 +376,15 @@ hq = office(registry)                       # HQ scene, started, with dc_compute
 | Engine member | Use |
 | --- | --- |
 | `handle(tag, kind=None)` / `handles(tag)` | entity handle(s) by tag |
-| `tick(count=1, dt=1/60)` | `server.tick`. Input is cleared after each tick. `engine.lua.globals().server.tick(5.1)` forces one 5 s sample |
+| `tick(count=1, dt=1/60)` | `server.tick`. Input is cleared after each tick. `engine.lua.globals().server.tick(1.1)` forces one sample |
 | `press(player, "interact")` | input for the next tick. Aim first with `engine.e.aim[player] = handle` |
 | `draw()` | runs `client.draw()` (or the screen's `draw()`) and returns every `UiText` string |
 | `reg(key)` / `e.reg` | registry |
-| `e.occupied[h] = y` / `None` | trigger occupancy: `IsTriggerEmpty` returns `false, {0, y, 0}`, or empty when `None`. Drives height, lane, footprint, bays |
+| `e.occupied[h] = y` / `None` | trigger occupancy both tests see (structure, heavy pieces): `IsTriggerEmpty` returns `false, {cx, y, cz}`, or empty when `None`. Drives height, lane, footprint, bays |
+| `e.loose[h] = y` | light loose material or light props: only the plain test sees it |
+| `e.piles[n] = {lower, upper}` | light loose boxes in the world: the plain test sees the part inside a trigger, rays hit them (see `tools/tests/test_measure.py`) |
+| `e.vehicles[n] = {vehicle, body, lower, upper}` | vehicle boxes: the plain test sees them, `QueryRejectVehicle` hides them from the next ray |
+| `e.events[kind] = n` | `GetEventCount` (`explosion`, `projectilehit`) |
 | `e.voxels[h] = n` | a shape's current voxel count (seals, cores) |
 | `e.entities[h].pos = lua.table_from([x, y, z])` | move a location, body or shape (seal displacement) |
 | `e.fires = n` | what **every** `QueryAabbFireCount` returns |
@@ -466,16 +471,17 @@ with `scripts/assume/cullbus/physics.lua`. Only the lead session runs probes
 
 **Facts that shape missions**
 
-- **The stock filter ignores rubble (A18, Verified).** `IsTriggerEmpty(t,
-  true)`, which `height`, `lane`, `footprint` and `bays` all use, counts
-  standing (static-attached) structure and ignores loose bodies of every size
-  probed, up to a 2 m steel strap and a fallen table top (A34a/b, A42, A45
-  False). So a lane is "open" with rubble lying in it, and a footprint clears
-  once its pieces fall loose.
+- **Rubble counts by pile height (2026-12-06).** `height`, `lane`,
+  `footprint` and `bays` measure the highest point of anything in a zone
+  except players and vehicles (`scripts/measure.lua`): standing props and
+  heaps count, scraps lower than the allowance (the height limit, the
+  footprint cutoff, the lane's rubble allowance) do not. The stock demolition
+  filter `IsTriggerEmpty(t, true)` alone ignores light loose bodies and light
+  props (A18, A70, A71) and counts heavy ones (A85); lanes still apply it too.
+  A vehicle never blocks a zone (rays, A87). Not yet played in game.
 - **Design rules (user, 2026-12-02; rubble corrected 2026-12-05).** A large
-  rubble pile should count and scattered pieces be forgiven. The filter above
-  forgives all of it; the measure is an open design question (HANDOFF.md).
-  Until it exists, do not write briefings that say rubble blocks or counts.
+  rubble pile should count and scattered pieces be forgiven (pile height,
+  above).
   Leave a reasonable margin, as jobs 1 and 2 do
   (height limits 0.6 to 0.8 m). Size targets for a four-player crew.
 - Players (A44) and vehicles (A43) never occupy a trigger under the filter.
@@ -626,13 +632,11 @@ Checked against the code. Nothing was changed in code by this document.
 2. **`scripts/conditions/footprint.lua` header comment** says the demolition
    filter "ignores small debris and vehicles, counts substantial rubble".
    A18 (Verified) and A42 (False) show it ignores loose bodies of every size
-   probed. `docs/missions/objective-rules.md` also asks the footprint to
-   "include substantial deposited rubble". That is the intended design
-   (user, corrected 2026-12-05): the code is what falls short, until a
-   rubble measurement is chosen and built.
+   probed. Fixed 2026-12-06: the kind now measures pile height
+   (`scripts/measure.lua`), so heaps above the cutoff count.
 3. **`scripts/missions/mallaisle.lua` instructions** say "debris in the
-   corners blocks the cart route". Under A18 it does not yet.
-   `docs/HANDOFF.md` already flags such briefings as wrong.
+   corners blocks the cart route". Since 2026-12-06 it does, for pieces
+   standing higher than the lane's rubble allowance (not yet played).
 4. **`tools/tests/test_kind_deliver.py` / `test_mallaisle.py`** describe
    A50, A52 and A53 as unverified stubs. They were Verified on 2026-12-02 but
    are still stubbed locally, not modelled in `tools/lua/mock_engine.lua` (workflow

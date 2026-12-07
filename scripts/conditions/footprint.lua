@@ -9,12 +9,13 @@
 --
 -- Measurement (A40 to A45): the area is tiled with thin column triggers, one per
 -- grid cell, written into the job layer by tools/footprint_grid.py. Each column
--- reaches from ground + cutoff + half a voxel up to the ceiling and is tested
--- with the stock demolition filter, IsTriggerEmpty(column, true), as the height
--- and lane kinds do: it ignores small debris and vehicles, counts substantial
--- rubble, and the permanent deck stays below the column. At load the kind
--- records which columns are occupied; a sample counts how many of those are
--- clear, so one sample costs one IsTriggerEmpty call per baseline column.
+-- reaches from ground + cutoff + half a voxel up to the ceiling, so the cutoff
+-- is the pile-height allowance: a column is occupied while anything but players
+-- and vehicles stands in it (Measure.top, measure.lua), standing props and
+-- rubble heaps included, and the permanent deck stays below it. At load the
+-- kind records which columns are occupied; a sample counts how many of those
+-- are clear, so one sample costs one plain IsTriggerEmpty call per baseline
+-- column, plus rays for the few columns a vehicle reaches into.
 
 local defaultCell = 0.25
 -- Columns start half a voxel above the cutoff, so a voxel face lying exactly at
@@ -117,12 +118,14 @@ local function load(condition)
 		return nil, string.format("The footprint grid is out of date (%d columns, expected %d).", #columns, expected) .. regenerate
 	end
 
+	local areaLower, areaUpper = Vec(minX, bottom, minZ), Vec(maxX, ceiling, maxZ)
+	local nearby = Measure.vehicles(areaLower, areaUpper)
 	local baseline = {}
 	for _, column in ipairs(columns) do
 		if not columnFits(column, area, bottom, ceiling, cell) then
 			return nil, "The footprint grid does not match the zone." .. regenerate
 		end
-		if not IsTriggerEmpty(column, true) then
+		if Measure.top(column, nearby) then
 			baseline[#baseline + 1] = { trigger = column, center = Objectives.triggerCenter(column) }
 		end
 	end
@@ -136,6 +139,8 @@ local function load(condition)
 		baseline = baseline,
 		needed = needed,
 		ceiling = ceiling,
+		lower = areaLower,
+		upper = areaUpper,
 		origin = Vec(minX, ceiling, minZ),
 		middle = Vec((minX + maxX) / 2, ceiling, (minZ + maxZ) / 2),
 	}
@@ -162,8 +167,9 @@ end
 
 local function evaluate(condition, target)
 	local occupied = {}
+	local nearby = Measure.vehicles(target.lower, target.upper)
 	for _, column in ipairs(target.baseline) do
-		if not IsTriggerEmpty(column.trigger, true) then
+		if Measure.top(column.trigger, nearby) then
 			occupied[#occupied + 1] = column.center
 		end
 	end

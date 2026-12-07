@@ -1,4 +1,4 @@
-# Handoff: state as of 2026-12-05
+# Handoff: state as of 2026-12-06
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
@@ -14,8 +14,8 @@ Files, interfaces, harness, map tools and pitfalls are in
   satisfying; hunting one missed scrap across a big area is not. **Judge the
   pile, not the piece** (user, 2026-12-05): a large pile of rubble must be
   destroyed or blown up; small scattered pieces count as destroyed. How to
-  measure it is open: see "Rubble: open design question" below. Today's
-  conditions ignore every loose piece (A18).
+  measure it: pile height (below). Since 2026-12-06 the height, lane and
+  footprint kinds measure it (`scripts/measure.lua`); not yet played in game.
 - **Leave a reasonable margin.** Hunting for one or two spare voxels is not
   good gameplay. Jobs 1 and 2 balance this well (height limits of 0.6 to
   0.8 m above the ground).
@@ -32,7 +32,9 @@ built their targets. Two causes, both under investigation:
 
 - **Props.** Many stock structures are props (dynamic bodies, often jointed).
   The demolition filter that `height`, `lane`, `footprint` and `bays` use may
-  ignore standing props as it ignores loose ones (A18). Open: A70 to A74.
+  ignore standing props as it ignores loose ones (A18). Settled: it goes by
+  mass (A85), so the kinds now use the plain test through
+  `scripts/measure.lua`, which sees standing props.
 - **Turned landmarks.** Box triggers and footprint grids assume the landmark
   is square to the world axes. Only Lee's fishing house (-102°) and Muratori
   Beach's shade, jetty and tiki bar (100° to 170°) are not. Open: A75 to A77.
@@ -48,7 +50,9 @@ Next, in order:
 
 1. ~~Run the probe and record A70 to A79.~~ Done. A72 against A70/A71 is
    explained by mass (A85); A73 was settled by A81 (fragments lose tags).
-2. Tooling session, shaped by the results and by the user's choice of
+2. Tooling session (started 2026-12-06): the pile-height measure, the
+   tallest-piece pointer and faster sampling are built (see the rubble
+   section); rotation in the offline tools is next. Shaped by the results and by the user's choice of
    rubble measure (below). Whichever is chosen, one measurement shared by
    `height`, `lane`, `footprint` and `bays` should make large piles count,
    forgive scattered scraps and let standing stock props be targets. If turned triggers work (A75 to
@@ -68,17 +72,34 @@ faster destruction feedback than the 5 s survey (`sampleInterval` in
 [rubble-height.md](assumptions/rubble-height.md) (A80 to A87, run
 20261206-175319: height and instant feedback are feasible; vehicles need a
 ray or must leave the zone; tags do not follow fragments; the filter goes
-by mass). Proposals made to the user, awaiting
-decision:
+by mass).
 
-- Pointer: appears once most of a zone's floor (proposed 85% of its columns)
-  is within the limit, and points at the tallest remaining column.
-- Feedback: a faster full survey (proposed 1 s); an instant local re-check of
-  the columns around each explosion and gun hit (events, A82/A83) and around
-  the aim point of a player swinging or cutting (no engine event for the
-  sledge or torch); an immediate HUD reaction when a hit lowers a zone and a
-  warning when a hit damages a seal; an outline on tagged target shapes under
-  the crosshair.
+**Built 2026-12-06, not yet played in game.** The user chose rays for
+vehicles: "A crashed or immobile vehicle can be a major mission-blocking
+annoyance."
+
+- `scripts/measure.lua`: the highest point of anything in a trigger except
+  players and vehicles (plain test; downward rays rejecting the vehicle when
+  a vehicle could be the highest point). Height, lane and footprint use it;
+  bays through lane. Lanes still also use the demolition filter, so a gauge
+  never gets easier than before.
+- Pointer: the height kind's marker moves to the tallest remaining piece
+  once a coarse ray grid finds most of the zone's floor within the limit.
+  Footprint and lane markers already point at the fullest block and the
+  first blocked cell (now over its highest point).
+- Feedback: a full sample every second, and one 0.25 s after an explosion
+  or shot event or while a crew member holds the tool button.
+- Not built: an instant local re-check (instead of a full early sample), HUD
+  reactions to a hit, seal-damage warnings, outlines on target shapes.
+
+Values in the code are proposals awaiting playtest, not rules: the pointer
+share (`pointerShare` 0.85 in `height.lua`), the lane rubble allowance
+(`defaultRubble` 0.3 m above the cell bottom in `lane.lua`, overridable per
+condition with `rubble`), and the sample intervals (`sampleInterval` 1 s,
+`quickInterval` 0.25 s in `job.lua`). Unprobed: rejecting two vehicles in one
+query (A88) and a ray that starts inside material (A89): probe
+`measure_rays`. The cost of sampling every second on the largest footprints
+is unmeasured.
 
 Candidates that were considered:
 
@@ -123,11 +144,12 @@ Candidates that were considered:
 - **Condition kinds:** `height`, `lane`, `seal`, `fire`, `footprint` (job 4:
   generated column triggers, `tools/footprint_grid.py`), `deliver` (job 5),
   `bays` (job 3: open either of several bays, keep the spare one's seals).
-- **No rubble counts yet (A18), which is not what the user wants.**
-  `IsTriggerEmpty(t, true)`, which height, lane, footprint and bays use,
-  ignores loose bodies of every size probed (up to a 2 m steel strap and a
-  fallen table top). Large piles should count (design rules above); until a
-  pile-density measurement exists, briefings must not promise that they do.
+- **Rubble counts by pile height (2026-12-06, not yet played).** Height,
+  lane, footprint and bays measure the highest point of anything in a zone
+  except players and vehicles (`scripts/measure.lua`), so standing props and
+  heaps count and low scatter does not. Jobs 1 to 6 were tuned under the old
+  filter, which ignored light loose pieces and light props: their balance
+  needs a playtest.
 - **Co-op:** tested and works. The user played it with friends through a Steam
   Workshop upload (reported 2026-12-02; jobs and build not recorded). The
   automated checks only mock it.
@@ -154,7 +176,8 @@ their dependencies. New exported tables go in `MODULE_EXPORTS` in
 | `scripts/office.lua` | `Office` | HQ inbox: publish, read/launch validation, solo terminal, pause inbox, co-op inbox |
 | `scripts/office-ui.lua` | `OfficeUi` | Inbox drawing, shared by the HQ HUD and the terminal screen |
 | `scripts/terminal.lua` | `draw()` | Version 1 screen script (A5 false): writes requests to `level.democareer.office.request` |
-| `scripts/job.lua` | `Job` | Job site flow: load objectives, 5 s sampling, auto-finish countdown, hold-to-finish, abort, interactions, result |
+| `scripts/measure.lua` | `Measure` | Pile height: the highest point in a trigger except players and vehicles (`top`), vehicles near a box, and the low share of a zone's floor for the pointer |
+| `scripts/job.lua` | `Job` | Job site flow: load objectives, 1 s sampling (0.25 s after hits), auto-finish countdown, hold-to-finish, abort, interactions, result |
 | `scripts/hud.lua` | `Hud` | Job checklist (green rows when done), completion banner, world markers (pinned to the screen edge while open), result card, respawn countdown |
 | `scripts/supplies.lua` | `Supplies` | Career kit, crew locker, supply cabinets |
 | `scripts/crew.lua` | `Crew` | Player join, death, respawn, leave |
@@ -277,6 +300,7 @@ career record that unlocks them and restores `savegame.xml` afterwards.
 - **Marina keeps the stock `multiplayer` group** (ammo pickups, deathmatch
   spawns), unlike Beach. That reproduces the original hand-made copy; review it
   now that co-op is in use.
-- **Objective sampling is synchronous** (one full sample every 5 s and on
-  submit). The catalog asks for multi-tick surveys with two passing sweeps for
+- **Objective sampling is synchronous** (one full sample every second, every
+  0.25 s while the crew is hitting things, and on submit; it was every 5 s
+  before 2026-12-06, and the cost on the largest footprints is unmeasured). The catalog asks for multi-tick surveys with two passing sweeps for
   large footprints; add that to `objectives.lua` if a kind's cost requires it.

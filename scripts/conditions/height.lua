@@ -2,14 +2,24 @@
 --   zone    trigger tag; keep retained scenery and seals outside it
 --   ground  location tag inside the zone's footprint, at the local floor
 --   limit   metres above ground; the zone must reach above the limit
--- Uses the stock demolition filter, IsTriggerEmpty(zone, true), as demolish.lua does.
+--
+-- Measured as pile height (measure.lua): the highest point of anything in the
+-- zone, structure, props or rubble, players and vehicles left out. A heap
+-- standing above the limit holds the zone; scattered scraps lower than the
+-- limit do not.
+--
+-- Tallest-piece pointer: once most of the zone's floor is down to the limit
+-- (pointerShare, a proposal awaiting playtest: docs/HANDOFF.md), the marker
+-- moves from the zone to the tallest remaining piece.
 
-local function measureHeight(zone, groundY)
-	local empty, highest = IsTriggerEmpty(zone, true)
-	if empty then
+local pointerShare = 0.85
+
+local function measureTop(zone, groundY)
+	local top = Measure.top(zone)
+	if not top then
 		return 0
 	end
-	return math.max(0, highest[2] - groundY)
+	return math.max(0, top[2] - groundY), top
 end
 
 local function heightIsClear(height, limit)
@@ -31,19 +41,23 @@ local function load(condition)
 			or limitY < lower[2] or limitY >= upper[2] then
 		return nil, "The clearance limit is outside the zone for " .. condition.name .. "."
 	end
-	if heightIsClear(measureHeight(zone, origin[2]), condition.limit) then
+	if heightIsClear(measureTop(zone, origin[2]), condition.limit) then
 		return nil, "No material above the starting limit for " .. condition.name .. "."
 	end
 	return { zone = zone, origin = origin }
 end
 
 local function evaluate(condition, target)
-	local height = measureHeight(target.zone, target.origin[2])
+	local height, top = measureTop(target.zone, target.origin[2])
 	local clear = heightIsClear(height, condition.limit)
 	local shown = math.ceil(height * 10 - 0.0001) / 10
 	local text = string.format("%s / %.1f m limit", clear and "Clear" or string.format("%.1f m high", shown), condition.limit)
 	local marker = { pos = VecAdd(target.origin, Vec(0, math.max(height, condition.limit) + 0.55, 0)),
 		text = condition.name, pass = clear }
+	if not clear and Measure.lowShare(target.zone, target.origin[2] + condition.limit) >= pointerShare then
+		marker.pos = VecAdd(top, Vec(0, 0.55, 0))
+		marker.text = condition.name .. ": tallest piece"
+	end
 	return clear, text, { marker }
 end
 

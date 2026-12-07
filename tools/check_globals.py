@@ -42,7 +42,7 @@ import tdlua  # noqa: E402
 # functions the engine calls in version-1 scripts and screen scripts.
 # CareerCatalog and ObjectiveKinds are registries that many files add to.
 MODULE_EXPORTS = {"Contracts", "CareerRecord", "OfficeUi", "DebugLog", "Objectives",
-                  "CareerCatalog", "ObjectiveKinds",
+                  "CareerCatalog", "ObjectiveKinds", "Measure",
                   "Transition", "Supplies", "Crew", "Valuables", "Office", "Job", "Hud",
                   # Engine probes in the Autorun mod (tools/autorun):
                   "ProbeLog", "IncludeTarget", "NestedOuter", "NestedInner",

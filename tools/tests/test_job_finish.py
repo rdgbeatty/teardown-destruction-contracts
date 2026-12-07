@@ -50,7 +50,7 @@ def test_countdown():
           "the HUD asks for the amber items first")
     check("Required work done" not in texts, "no banner before the required work")
     do_required(engine)
-    seconds(engine, 5.05)
+    seconds(engine, 1.05)
     check(shared(engine).autoFinishIn == 5, "the countdown starts at 5 (%s)" % shared(engine).autoFinishIn)
     texts = engine.draw()
     check("All objectives complete" in texts and "Contract complete in 5" in texts, "the banner shows the countdown")
@@ -67,7 +67,7 @@ def test_countdown_cancelled():
     print("Job finish: a loss during the countdown cancels it")
     engine = beach()
     do_required(engine)
-    seconds(engine, 5.05)
+    seconds(engine, 1.05)
     check(shared(engine).autoFinishIn == 5, "the countdown starts")
     seconds(engine, 3)
     break_rail(engine)
@@ -90,7 +90,7 @@ def test_hold_to_finish():
           "holding does nothing before the required work is done")
     do_required(engine)
     break_rail(engine)
-    seconds(engine, 5.05)
+    seconds(engine, 1.05)
     check(shared(engine).requirementsMet and not shared(engine).allPass, "required done, bonus lost")
     engine.hold(0, "interact", 0.75)
     check(shared(engine).finishHold == 0.5, "the hold shows its progress (%s)" % shared(engine).finishHold)
@@ -109,10 +109,12 @@ def test_hold_requires_fresh_measurement():
     engine = beach()
     do_required(engine)
     break_rail(engine)
-    seconds(engine, 5.05)
-    engine.e.occupied[engine.lanes[1]] = 5.5  # the canopy fell into the walkway
+    seconds(engine, 1.05)
     engine.e.aim[0] = 0
-    engine.hold(0, "interact", 1.6)
+    # The 1 s sample runs about 0.95 s into the hold; the canopy falls after it.
+    engine.hold(0, "interact", 1.0)
+    engine.e.occupied[engine.lanes[1]] = 5.5  # the canopy fell into the walkway
+    engine.hold(0, "interact", 0.6)
     check(shared(engine).result is None, "rubble since the last sample blocks the finish")
     check("Complete every required item before finishing." in engine.draw(), "the HUD says why")
 
@@ -122,7 +124,7 @@ def test_coop_finish():
     engine = beach(multiplayer=True, players=(1, 2))
     do_required(engine)
     break_rail(engine)
-    seconds(engine, 5.05)
+    seconds(engine, 1.05)
     engine.e.aim[2] = 0
     engine.e.aim[1] = engine.rails[1]
     engine.hold(2, "interact", 1.6)

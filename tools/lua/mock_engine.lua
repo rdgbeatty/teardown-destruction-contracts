@@ -71,11 +71,101 @@ function RemoveTag(h, tag) E.entities[h].tags[tag] = nil end
 function GetLocationTransform(h) return Transform(vec(E.entities[h].pos)) end
 function GetBodyTransform(h) return Transform(vec(E.entities[h].pos)) end
 function GetTriggerBounds(h) return vec(E.entities[h].lower), vec(E.entities[h].upper) end
-function IsTriggerEmpty(h)
-	local high = E.occupied[h]
-	if high then return false, { 0, high, 0 } end
+-- Occupancy per trigger: E.occupied[h] is the top of material both tests see
+-- (structure, heavy pieces); E.loose[h] the top of light loose pieces and
+-- standing light props, which only the plain test sees (A18, A70, A85, A86).
+-- E.piles = { { lower, upper } } are light loose boxes placed in the world:
+-- the plain test sees the part inside a trigger, and rays hit them.
+-- Players are never seen (A44, A80). Vehicles are E.vehicles boxes, seen by
+-- the plain test only (A43, A87). The highest point is reported over the
+-- trigger's centre, or a pile's centre when a pile is highest.
+local function boxTop(h)
+	local top = E.occupied[h]
+	local loose = E.loose[h]
+	if loose and (not top or loose > top) then top = loose end
+	return top
+end
+local function boxesOverlap(aLower, aUpper, bLower, bUpper)
+	return aLower[1] <= bUpper[1] and aUpper[1] >= bLower[1] and aLower[2] <= bUpper[2]
+		and aUpper[2] >= bLower[2] and aLower[3] <= bUpper[3] and aUpper[3] >= bLower[3]
+end
+function IsTriggerEmpty(h, filter)
+	local e = E.entities[h]
+	local x, z = (e.lower[1] + e.upper[1]) / 2, (e.lower[3] + e.upper[3]) / 2
+	local top = filter and E.occupied[h] or (not filter and boxTop(h)) or nil
+	if not filter then
+		for _, box in ipairs(E.piles) do
+			if boxesOverlap(e.lower, e.upper, box.lower, box.upper) and box.upper[2] > e.lower[2] then
+				local y = math.min(box.upper[2], e.upper[2])
+				if not top or y > top then
+					top = y
+					x = math.max(e.lower[1], math.min(e.upper[1], (box.lower[1] + box.upper[1]) / 2))
+					z = math.max(e.lower[3], math.min(e.upper[3], (box.lower[3] + box.upper[3]) / 2))
+				end
+			end
+		end
+		for _, v in ipairs(E.vehicles) do
+			if boxesOverlap(e.lower, e.upper, v.lower, v.upper) then
+				local y = math.min(v.upper[2], e.upper[2])
+				if not top or y > top then top = y end
+			end
+		end
+	end
+	if top then
+		return false, { x, top, z }
+	end
 	return true, Vec()
 end
+function IsPointInTrigger(h, p)
+	local e = E.entities[h]
+	return p[1] >= e.lower[1] and p[1] <= e.upper[1] and p[2] >= e.lower[2] and p[2] <= e.upper[2]
+		and p[3] >= e.lower[3] and p[3] <= e.upper[3]
+end
+-- Vehicles: E.vehicles = { { vehicle, body, lower, upper } }, one body each.
+function QueryAabbBodies(lower, upper)
+	local found = {}
+	for _, v in ipairs(E.vehicles) do
+		if v.lower[1] <= upper[1] and v.upper[1] >= lower[1] and v.lower[2] <= upper[2] and v.upper[2] >= lower[2]
+				and v.lower[3] <= upper[3] and v.upper[3] >= lower[3] then
+			found[#found + 1] = v.body
+		end
+	end
+	return found
+end
+local function vehicleOfBody(body)
+	for _, v in ipairs(E.vehicles) do
+		if v.body == body then return v end
+	end
+end
+function GetBodyVehicle(body) local v = vehicleOfBody(body) return v and v.vehicle or 0 end
+function GetBodyBounds(body) local v = vehicleOfBody(body) return vec(v.lower), vec(v.upper) end
+-- QueryRejectVehicle applies to the next query only (A87). Rejecting more than
+-- one vehicle per query is A88 (unverified); no test relies on it.
+function QueryRejectVehicle(vehicle) E.rejected[vehicle] = true end
+-- A downward ray (the only direction the mod casts) through E.piles, the
+-- vehicle boxes, and each occupied trigger filled from its bottom to its top.
+function QueryRaycast(origin, direction, maxDist)
+	local rejected = E.rejected
+	E.rejected = {}
+	local x, z, best = origin[1], origin[3], nil
+	local function consider(lower, upper)
+		if x >= lower[1] and x <= upper[1] and z >= lower[3] and z <= upper[3] then
+			local y = math.min(upper[2], origin[2])
+			if y >= lower[2] and y >= origin[2] - maxDist and (not best or y > best) then best = y end
+		end
+	end
+	for _, pile in ipairs(E.piles) do consider(pile.lower, pile.upper) end
+	for h, e in ipairs(E.entities) do
+		if e.kind == "trigger" and boxTop(h) then consider(e.lower, { e.upper[1], boxTop(h), e.upper[3] }) end
+	end
+	for _, v in ipairs(E.vehicles) do
+		if not rejected[v.vehicle] then consider(v.lower, v.upper) end
+	end
+	if best then return true, origin[2] - best, Vec(0, 1, 0), 0 end
+	return false, maxDist, Vec(), 0
+end
+-- Events (A82, A83): E.events[kind] = count for the current tick.
+function GetEventCount(kind) return E.events[kind] or 0 end
 function GetShapeVoxelCount(h) return E.voxels[h] or E.entities[h].voxels end
 function GetShapeWorldTransform(h) return Transform(vec(E.entities[h].pos)) end
 function IsHandleValid(h) return E.entities[h] ~= nil and not E.entities[h].deleted end
