@@ -1,0 +1,19 @@
+<scene version="2.0.0">
+	<!-- Rays for the pile-height measure (scripts/measure.lua). docs/assumptions/rubble-height.md A88, A89.
+	     expect: A88 A89
+	     A88: QueryRejectVehicle called for two vehicles before one ray: are both rejected?
+	     A89: a downward ray that starts inside a static voxbox: does it report the box?
+	     Script: scripts/assume/rubble/rays.lua. Floor top is y 0. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 -12"/>
+	<voxbox pos="-16 -0.2 -16" size="320 2 320" template="concrete" tags="unbreakable"/>
+
+	<!-- A88: two stock small forklifts, 4 m apart. -->
+	<instance pos="0 0 6" rot="0 0 0" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow.xml"/>
+	<instance pos="4 0 6" rot="0 0 0" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow.xml"/>
+
+	<!-- A89: a static 0.6 x 2 x 0.6 m column; the ray starts at y 1.5 inside it. -->
+	<voxbox name="Inside column" pos="7.7 0 -0.3" size="6 20 6" material="wood" tags="ry_column"/>
+
+	<script file="MOD/scripts/assume/rubble/rays.lua"/>
+</scene>

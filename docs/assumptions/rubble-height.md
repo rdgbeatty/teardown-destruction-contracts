@@ -5,8 +5,9 @@ may not stand higher than an allowance above the floor, so a heap must be
 blasted down and a scatter is fine. A pointer should lead the crew to the
 tallest remaining piece near the end. The user also wants destruction
 feedback much faster than the 5 s survey. These rows ask what the engine
-gives for both. Probe scene `tools/autorun/probes/rubble_feedback.xml`,
-script `scripts/assume/rubble/feedback.lua`. PASS means the hypothesis as
+gives for both. Probe scenes `tools/autorun/probes/rubble_feedback.xml` (A80 to A87,
+script `scripts/assume/rubble/feedback.lua`) and `measure_rays.xml` (A88,
+A89, script `rays.lua`). PASS means the hypothesis as
 written holds; every reading is logged either way.
 
 **Results (run 20261206-175319).** The height measure stands on verified
@@ -28,3 +29,5 @@ demolition filter goes by mass (A85), which explains A72 against A70/A71.
 | A85 | The demolition filter counts a standing steel prop block (10 × 15 × 5 voxels) but not the same block in wood; a large wood block (20 × 15 × 20) and every body's mass are logged. Explains A72 against A70/A71 if mass or material decides. | Verified 2026-12-06 | run 20261206-175319: wood 750 voxels, mass 300: ignored; steel 750 voxels, mass 1125: counted; wood 6000 voxels, mass 2400: counted. The filter goes by **mass** (threshold between 300 and 1125), not material. A18's "every size" only probed light bodies | probe `A85` | knowing when the filter sees a prop at all |
 | A86 | The plain test's highest point is the top of a loose heap (three stacked 0.3 m cubes: about 0.9 m) and stays near the floor for a flat scatter of scraps (under 0.2 m). | Verified 2026-12-06 | run 20261206-175319: heap plain top 0.85 (filter empty); scatter plain top 0.05 (filter empty) | probe `A86` | rubble height allowance and the tallest-piece pointer |
 | A87 | A downward `QueryRaycast` with `QueryRejectVehicle` passes through a parked vehicle to the floor, and without it stops on the vehicle; whether `QueryRejectVehicle` also affects `IsTriggerEmpty` is logged. | Verified 2026-12-06 | run 20261206-175319: ray down from 4 m hits the forklift at 2.40, with `QueryRejectVehicle` the floor at 4.00. `IsTriggerEmpty` ignores `QueryRejectVehicle` (top 1.25 both ways) | probe `A87` | leaving vehicles out of a height measure without asking the crew to park outside |
+| A88 | `QueryRejectVehicle` called for two vehicles before one `QueryRaycast` rejects both: a ray down through either passes to the floor. | Unverified | | probe `A88` (`probes/measure_rays.xml`, two stock small forklifts) | `scripts/measure.lua` with two vehicles in one zone (with one rejection only, the other vehicle could hold a zone) |
+| A89 | A downward `QueryRaycast` that starts inside a static voxbox reports a hit within 0.1 m. | Unverified | | probe `A89` | `Measure.lowShare`: columns under material that pokes through the zone's top. If false they read as low and the pointer can show early; it never decides a pass |
