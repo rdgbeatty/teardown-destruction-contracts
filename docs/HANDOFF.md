@@ -1,10 +1,48 @@
-# Handoff: state as of 2026-12-06
+# Handoff: state as of 2026-12-07
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 `docs/missions/`) and the milestone plan is in `docs/PLAN.md`.
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
+
+## Start here (session ending 2026-12-07)
+
+The last session built the rubble and turned-landmark tooling; it is all
+committed and pushed (`main`, up to "Record the measure_rays probe").
+Offline checks are green; jobs 1 to 6 load in game with it (run
+20261207-205910, 23/23). **Nothing has been hand-played since.** Next, in
+order:
+
+1. **Ask the user for a short hand-play** of one or two jobs, cullbus and
+   villaglass first (most affected by the new measure). Questions for it:
+   does the tallest-piece pointer show at a sensible moment, does the 1 s /
+   0.25 s feedback feel instant enough, are the proposed values right
+   (pointer 85%, lane rubble 0.3 m), did any job get too hard now that light
+   rubble and standing props count, and any frame-rate cost on the big
+   footprints. The user wants to revisit feedback after this playtest
+   (ideas not built yet are listed in "Rubble: measure by pile height").
+   Do not turn proposed values into rules without the user's say.
+2. **Check the next run's footprint load lines** (any `jobs`/`full` run):
+   `baseline N ... (filter alone M, vehicles near V)`. N should be ≥ M on
+   every footprint; if not, investigate `Measure.top`'s ray path (it only
+   runs when a vehicle's bounds reach a column).
+3. **Docs #1 and #2** (approved by the user, not started): a rule in
+   `docs/MISSION_CATALOG.md` and `docs/MISSION_AGENT_BRIEF.md` that the target
+   is official map geometry and the job layer adds only marks, triggers,
+   seals, supplies, spawns and vehicles (a replacement needs a stated
+   reason), and brief wording that marks rather than builds. Tools for it:
+   `maptools.py audit`, the scene-spec `tag` edit,
+   [landmark-audit.md](missions/landmark-audit.md). Jobs 1 to 6 drifted from
+   this; whether to rework them is the user's call.
+
+Running the game: only the lead session runs it, and the user must press
+Play. The user runs `~/.demolition-career-venv/bin/python
+tools/run_ingame.py full --probes <names> --timeout 600` (or `jobs`, or
+`assumptions --probes <names>`), then clicks into Teardown and presses Play
+on Demolition Career. If Play is not pressed, the runner times out and
+prints the **previous** run's save data: check the run ID in the output
+before reading any result. Results land in `tools/runs/`.
 
 ## Design rules from the user (2026-12-02)
 
@@ -28,7 +66,7 @@ Files, interfaces, harness, map tools and pitfalls are in
 The user's intent is that contracts target **existing structures in the
 official maps**, not new buildings added to them. Jobs 1 to 6 drifted: jobs 3
 and 6 removed the stock structure and rebuilt a copy, and jobs 1, 2, 4 and 5
-built their targets. Two causes, both under investigation:
+built their targets. Two causes, both now handled in the tooling:
 
 - **Props.** Many stock structures are props (dynamic bodies, often jointed).
   The demolition filter that `height`, `lane`, `footprint` and `bays` use may
@@ -49,20 +87,9 @@ stock-structures.md), `maptools.py audit` (what a landmark is made of), the scen
 spec `tag` edit (tag official geometry in place), and
 [the jobs 7 to 20 landmark audit](missions/landmark-audit.md).
 
-Next, in order:
-
-1. ~~Run the probe and record A70 to A79.~~ Done. A72 against A70/A71 is
-   explained by mass (A85); A73 was settled by A81 (fragments lose tags).
-2. Tooling session (started 2026-12-06): the pile-height measure, the
-   tallest-piece pointer and faster sampling are built (see the rubble
-   section), and the offline tools follow turned frames. Not yet played in
-   game; the regression run and a short playtest of jobs 1 to 6 come next. Whichever is chosen, one measurement shared by
-   `height`, `lane`, `footprint` and `bays` should make large piles count,
-   forgive scattered scraps and let standing stock props be targets.
-3. Then the docs: a rule in `MISSION_CATALOG.md` and `MISSION_AGENT_BRIEF.md`
-   that the target is official geometry and the job layer adds only marks,
-   triggers, seals, supplies, spawns and vehicles (a replacement needs a
-   stated reason), and brief wording that marks rather than builds.
+Done since: the probes (A70 to A89), the tooling session (2026-12-06/07:
+pile-height measure, pointer, faster sampling, turned frames in the offline
+tools). Remaining: the playtest and docs #1/#2 in "Start here".
 
 ### Rubble: measure by pile height (user, 2026-12-06)
 
@@ -107,7 +134,8 @@ also logs the filter-alone count and the vehicles near the zone, to confirm
 on the next run that the new measure never sees less. Not yet measured: the
 cost of sampling every second on the largest footprints; not yet hand-played.
 
-Candidates that were considered:
+Candidates that were considered (as proposed before the probes; the built
+version differs as described above):
 
 - **Pile density** (the user's opening example): at most about 0.25 m³ of
   loose material per square metre of floor. Needs new engine reads (A79) and
@@ -212,13 +240,19 @@ All tools run from WSL in the mod folder and need `lupa`, from the venv
 | `tools/tdlua.py` | Engine loading rules shared by all tools (install path, include resolution, chunk splitting) |
 | `tools/harness.py` | Mocked engine shared by the tests. `ENGINE` (`tools/lua/mock_engine.lua`) models only verified behaviour; layers are parsed by `tools/layer_parser.py`; `Engine(..., extra_lua=...)` for local stubs. `office()`, `job()`, `start()`, `check()` |
 | `tools/test_career.py` | Core career tests and scene-spec checks (`tools/core_tests/`), then every `tools/tests/test_*.py` `run()`. `test_career.py <name>` filters the discovered files |
-| `tools/maptools.py` | Compact read-only map queries: `find`, `tree`, `box`, `plan`, `vox` (`tools/MAPTOOLS.md`) |
+| `tools/maptools.py` | Compact read-only map queries: `find`, `tree`, `box`, `plan`, `vox`, `audit` (`tools/MAPTOOLS.md`). Job scenes instance their `<id>-site.xml`, which these queries do not follow, and scene coordinates are world coordinates (job layers may sit in a moved frame) |
+| `tools/footprint_grid.py` | Writes footprint column grids into a job layer; turned zones get turned grids. `--check` for staleness; `tools/tests/test_turned.py` checks every contract |
 | `tools/check_globals.py` | Compiles every script with Lua 5.1 and reads globals from the bytecode: undefined or accidental globals, broken includes, duplicate includes, missing scene script paths. `--mod tools/autorun` checks the autorun mod |
 | `tools/test_autorun.py` | Offline test of the autorun state machine |
 | `tools/import_map.py` | Copies an official map into `maps/<namespace>/` with namespaced `MOD/` paths. Editor metadata (`name="instance=..."`) is ignored |
 | `tools/career_scene.py` | Builds each career scene from `tools/scenes/<scene>.py` (removals, then the arrival spawn, job layer and controller). `--import` imports missing maps; `--check` writes nothing |
 | `tools/run_ingame.py` | In-game runner (below) |
 | `tools/autorun/` | Source of the Demolition Career Autorun mod (deployed by the runner) |
+
+Tests of the 2026-12-06 tooling: `tools/tests/test_measure.py` (pile height
+through height, lane and footprint; the mock's `e.piles`, `e.loose`,
+`e.vehicles`) and `tools/tests/test_turned.py` (turned layers and grids).
+Also run `career_scene.py --check` after scene-spec changes.
 
 The three offline checks are `check_globals.py` (plus `--mod tools/autorun`),
 `test_career.py` and `test_autorun.py`. Keep them green after every step.
