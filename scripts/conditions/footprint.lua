@@ -172,8 +172,16 @@ local function load(condition)
 		end
 	end
 	local needed = math.ceil(condition.share * #baseline - 1e-6)
-	DebugLog.line("footprint", string.format("%s baseline %d of %d columns, %d to clear",
-		condition.name, #baseline, #columns, needed))
+	-- For comparing with the demolition filter alone (the measure before
+	-- 2026-12-06) and spotting vehicles that send columns to the ray path.
+	local filtered = 0
+	for _, column in ipairs(columns) do
+		if not IsTriggerEmpty(column, true) then
+			filtered = filtered + 1
+		end
+	end
+	DebugLog.line("footprint", string.format("%s baseline %d of %d columns, %d to clear (filter alone %d, vehicles near %d)",
+		condition.name, #baseline, #columns, needed, filtered, #nearby))
 	if #baseline == 0 then
 		return nil, "No material above the cutoff in " .. condition.name .. "."
 	end

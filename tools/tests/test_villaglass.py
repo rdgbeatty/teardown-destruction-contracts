@@ -102,7 +102,7 @@ def test_required_and_bonus():
     shared = engine.lua.globals().shared
     check(shared.jobError is None, "job 4 loads without errors (%s)" % shared.jobError)
     needed = math.ceil(0.75 * len(baseline))
-    check(any(l == "footprint: Planting bay baseline %d of 1100 columns, %d to clear" % (len(baseline), needed)
+    check(any(l.startswith("footprint: Planting bay baseline %d of 1100 columns, %d to clear (" % (len(baseline), needed))
               for l in debug_lines(engine)), "the footprint kind logs its baseline at load")
     engine.tick()
     check(engine.e.tools["0:blowtorch"] is True and engine.e.tools["0:shotgun"] is False, "score 9 brings the blowtorch only")

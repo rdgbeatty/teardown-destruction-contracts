@@ -98,10 +98,14 @@ Values in the code are proposals awaiting playtest, not rules: the pointer
 share (`pointerShare` 0.85 in `height.lua`), the lane rubble allowance
 (`defaultRubble` 0.3 m above the cell bottom in `lane.lua`, overridable per
 condition with `rubble`), and the sample intervals (`sampleInterval` 1 s,
-`quickInterval` 0.25 s in `job.lua`). Unprobed: rejecting two vehicles in one
-query (A88) and a ray that starts inside material (A89): probe
-`measure_rays`. The cost of sampling every second on the largest footprints
-is unmeasured.
+`quickInterval` 0.25 s in `job.lua`). A88 and A89 are verified (run
+20261207-205910), and in the same run jobs 1 to 6 all load with the new
+measure. Job 4's planting bay baseline read 532 of 1100 columns; the only
+earlier in-game figure (585, run 20261202-082204) dates from when the layer
+floated above the map, so they do not compare. The footprint load line now
+also logs the filter-alone count and the vehicles near the zone, to confirm
+on the next run that the new measure never sees less. Not yet measured: the
+cost of sampling every second on the largest footprints; not yet hand-played.
 
 Candidates that were considered:
 

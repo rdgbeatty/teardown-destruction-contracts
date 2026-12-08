@@ -127,7 +127,7 @@ def test_load(folder):
     check(ok, "the zone loads with six occupied columns (%s)" % error)
     check(engine.lua.eval("#_T.t.baseline") == 6 and engine.lua.eval("_T.t.needed") == 5,
           "baseline is the 6 occupied columns and 5 must clear")
-    check(any(line == "footprint: Test bay baseline 6 of 8 columns, 5 to clear" for line in debug_lines(engine)),
+    check(any(line.startswith("footprint: Test bay baseline 6 of 8 columns, 5 to clear (") for line in debug_lines(engine)),
           "load logs the baseline count")
 
     stale = engine_for(write_layer(folder, [ZONE], drop=1))
