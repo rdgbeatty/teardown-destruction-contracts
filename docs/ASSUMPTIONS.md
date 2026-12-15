@@ -45,6 +45,6 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 3 · leeboatslot (A30 to A39)](assumptions/job-leeboatslot.md) | A30, A31, A32, A33, A34a, A34b |
 | [Job 4 · villaglass and the footprint kind (A40 to A49)](assumptions/job-villaglass.md) | A40, A41, A42, A43, A44, A45, A46 |
 | [Job 5 · mallaisle and the deliver kind (A50 to A59)](assumptions/job-mallaisle.md) | A50, A51, A52, A53, A54, A55 |
-| [Job 6 · cullbus (A60 to A69)](assumptions/job-cullbus.md) | A60, A61, A62, A63 |
+| [Job 6 · cullbus (A60 to A69)](assumptions/job-cullbus.md) | A60, A61, A62, A63, A64, A65, A66 |
 | [Stock structures (A70 to A79)](assumptions/stock-structures.md) | A70, A71, A72, A73, A74, A75, A76, A77, A78, A79 |
 | [Rubble height and instant feedback (A80 to A89)](assumptions/rubble-height.md) | A80, A81, A82, A83, A84, A85, A86, A87, A88, A89 |

@@ -1,4 +1,4 @@
-# Handoff: state as of 2026-12-07
+# Handoff: state as of 2026-12-15
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
@@ -6,35 +6,39 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
-## Start here (session ending 2026-12-07)
+## Start here (session ending 2026-12-15)
 
-The last session built the rubble and turned-landmark tooling; it is all
-committed and pushed (`main`, up to "Record the measure_rays probe").
-Offline checks are green; jobs 1 to 6 load in game with it (run
-20261207-205910, 23/23). **Nothing has been hand-played since.** Next, in
-order:
+The user hand-played cullbus (results below) and asked for it to target the
+stock geometry and be harder. **Cullbus is reworked** (committed): the stock
+jointed bus shelter, plus the stock Beige house garage north of the pad
+(user's choice over breaking up the pad or a stricter shelter-only job);
+required seal on the stock bus stop sign; bonus = garage slab footprint
+(0.5 m cells) and seals on the power pole and the two fence runs that meet
+the garage. No stock structure is removed; the layer builds nothing.
+Offline checks green, including a build of the real scene. **Not run in game
+since the rework.** Next, in order:
 
-1. **Ask the user for a short hand-play** of one or two jobs, cullbus and
-   villaglass first (most affected by the new measure). Questions for it:
-   does the tallest-piece pointer show at a sensible moment, does the 1 s /
-   0.25 s feedback feel instant enough, are the proposed values right
-   (pointer 85%, lane rubble 0.3 m), did any job get too hard now that light
-   rubble and standing props count, and any frame-rate cost on the big
-   footprints. The user wants to revisit feedback after this playtest
-   (ideas not built yet are listed in "Rubble: measure by pile height").
-   Do not turn proposed values into rules without the user's say.
-2. **Check the next run's footprint load lines** (any `jobs`/`full` run):
-   `baseline N ... (filter alone M, vehicles near V)`. N should be ≥ M on
-   every footprint; if not, investigate `Measure.top`'s ray path (it only
-   runs when a vehicle's bounds reach a column).
+1. **Ask the user to run `run_ingame.py jobs --jobs cullbus`** (or a full
+   `jobs` run). Expect `job init, error nil`: that verifies A65 (the four
+   seal tags on stock shapes are found). Read the garage footprint baseline
+   (416 columns; most should start occupied: walls and roof) and check
+   `baseline N ≥ filter alone M` on every footprint (old item 2).
+2. **Then a hand-play of cullbus**: does the garage break with the sledge
+   (A64), how does the stock shelter come down and is the fuel enough (A66),
+   is the length right for solo and for four, is the tallest-piece pointer
+   seen now (it was not seen in the 2026-12-15 playtest; reason unknown).
+   The garage zone's west edge (x -45.95) sits inside the west wall by a few
+   centimetres; if a stub left there reads above 0.6 m, move it.
 3. **Docs #1 and #2** (approved by the user, not started): a rule in
    `docs/MISSION_CATALOG.md` and `docs/MISSION_AGENT_BRIEF.md` that the target
    is official map geometry and the job layer adds only marks, triggers,
    seals, supplies, spawns and vehicles (a replacement needs a stated
    reason), and brief wording that marks rather than builds. Tools for it:
-   `maptools.py audit`, the scene-spec `tag` edit,
-   [landmark-audit.md](missions/landmark-audit.md). Jobs 1 to 6 drifted from
-   this; whether to rework them is the user's call.
+   `maptools.py audit`, the scene-spec `tag` edit, reading stock voxscripts
+   (`data/built-in/voxscript/*.lua`) for built buildings,
+   [landmark-audit.md](missions/landmark-audit.md). Job 6 now follows the
+   rule; jobs 1 to 5 drifted from it, and whether to rework them is the
+   user's call.
 
 ### Playtest 2026-12-15 (user, cullbus, solo)
 
@@ -49,7 +53,8 @@ order:
 - The contract shelter **looks unnatural** next to the stock scenery (flat
   one-colour voxboxes against hand-painted `.vox` assets). The user asked
   for cullbus to be **reworked to target the stock shelter** (docs #1 in
-  practice).
+  practice) and chose to add the stock garage to make it harder. Done the
+  same day; see "Start here".
 
 Running the game: only the lead session runs it, and the user must press
 Play. The user runs `~/.demolition-career-venv/bin/python
@@ -81,7 +86,8 @@ before reading any result. Results land in `tools/runs/`.
 The user's intent is that contracts target **existing structures in the
 official maps**, not new buildings added to them. Jobs 1 to 6 drifted: jobs 3
 and 6 removed the stock structure and rebuilt a copy, and jobs 1, 2, 4 and 5
-built their targets. Two causes, both now handled in the tooling:
+built their targets (job 6 reworked onto stock geometry 2026-12-15). Two
+causes, both now handled in the tooling:
 
 - **Props.** Many stock structures are props (dynamic bodies, often jointed).
   The demolition filter that `height`, `lane`, `footprint` and `bays` use may

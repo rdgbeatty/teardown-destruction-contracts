@@ -281,8 +281,8 @@ loudly.
 
 Always remove the map's `main.lua`, `sandbox.lua`, the stock spawnpoint, and
 the `multiplayer` group (ammo pickups, deathmatch spawns). Also remove any
-alarm or heist scripts, plus stock geometry your layer replaces (cullbus
-removes the stock shelter). The arrival `<spawnpoint>` lives in the spec, not
+alarm or heist scripts. Do not remove stock geometry to rebuild it: target it
+where it stands and `tag` what a condition must find (cullbus). The arrival `<spawnpoint>` lives in the spec, not
 in the layer.
 
 `tag` marks official geometry where it stands, so a condition can find it
@@ -532,77 +532,101 @@ with `scripts/assume/cullbus/physics.lua`. Only the lead session runs probes
 
 ## 10. Worked example: job 6, `cullbus`
 
-The most complete job: `height`, `lane`, `seal`, `footprint`, a cabinet,
-earned tools. Read these files in full when you need detail.
+The most complete job, and the model for targeting **official geometry**:
+`height` twice, `lane`, `seal` on stock shapes, `footprint`, a cabinet,
+earned tools. Reworked 2026-12-15 from a contract-built shelter to the stock
+one plus a stock garage. Read these files in full when you need detail.
 
-1. **Spec** (`docs/missions/cullbus.md`): tear down the bus shelter, clear the
-   boarding strip, keep the stop flag. Bonus: clear the shelter footprint.
+1. **Spec** (`docs/missions/cullbus.md`): take down the stock bus shelter and
+   the Beige house garage, clear the boarding strip, keep the stock bus stop
+   sign. Bonus: clear the garage slab, keep the power pole and two fence runs.
    Required 5, bonus 2.
-2. **Site** (`maptools.py find cullington "bus stop"`, then `tree` and
-   `box`): the "bus stop" group's foundation is the pad,
-   x −41.8..−36.8, z −16.1..−1.2, top y 12.5. Cullington's root is not
-   rotated, so world coordinates equal layer coordinates. The derivation is
-   the comment at the top of `cullbus-site.xml`.
+2. **Site** (`maptools.py find cullington "bus stop"`, then `tree`, `audit`
+   and `box`): the "bus stop" group's foundation is the pad, x −41.8..−36.8,
+   z −16.1..−1.2, top y 12.5; the shelter is jointed metal and glass props.
+   The garage (`#1258`) is built by voxscripts: its extents and materials come
+   from reading `data/built-in/voxscript/{foundation,walls,roof}.lua` with the
+   group's parameters (slab top y 12.5, walls x −46.0..−38.1, z 1.3..14.1,
+   ridge about y 17.7; wood and plaster). Cullington's root is not rotated, so
+   world coordinates equal layer coordinates. The derivation is the comment at
+   the top of `cullbus-site.xml`.
 3. **Mission file** (`scripts/missions/cullbus.lua`):
 
    ```lua
    earnedTools = true,
    supplies = { { tag = "dc_cullbus_fuel", name = "Fuel cabinet", items = { blowtorch = 10 } } },
    awards = {
-   	{ name = "Rebuild the stop", required = true, points = 5, conditions = {
+   	{ name = "Clear the stop and the lot", required = true, points = 5, conditions = {
    		{ kind = "height", name = "Shelter", zone = "dc_cullbus_shelter_zone", ground = "dc_cullbus_ground", limit = 0.6 },
    		{ kind = "lane", name = "Boarding strip", cells = "dc_cullbus_strip", width = 2, headroom = 2.5 },
-   		{ kind = "seal", name = "Stop flag", seals = "dc_cullbus_flag", count = 1, keep = 1 },
+   		{ kind = "height", name = "Garage", zone = "dc_cullbus_garage_zone", ground = "dc_cullbus_lot_ground", limit = 0.6 },
+   		{ kind = "seal", name = "Bus stop sign", seals = "dc_cullbus_sign", count = 1, keep = 1 },
    	} },
-   	{ name = "Shelter footprint", required = false, points = 2, conditions = {
-   		{ kind = "footprint", name = "Shelter footprint", zone = "dc_cullbus_footprint",
-   			ground = "dc_cullbus_ground", cutoff = 0.2, share = 0.9, cell = 0.25 },
+   	{ name = "Clean handover", required = false, points = 2, conditions = {
+   		{ kind = "footprint", name = "Garage slab", zone = "dc_cullbus_lot_footprint",
+   			ground = "dc_cullbus_lot_ground", cutoff = 0.2, share = 0.9, cell = 0.5 },
+   		{ kind = "seal", name = "Power pole", seals = "dc_cullbus_pole", count = 1, keep = 1 },
+   		{ kind = "seal", name = "Fence runs", seals = "dc_cullbus_fence", count = 2, keep = 2 },
    	} },
    },
    ```
 
-4. **Layer** (`cullbus-site.xml`, one root group "Keep the bus running"):
+4. **Layer** (`cullbus-site.xml`, one root group "Keep the bus running"): only
+   marks, triggers, the cabinet and spawns; it builds nothing.
 
    ```xml
-   <trigger tags="dc_cullbus_shelter_zone" pos="-39.3 12.55 -11.5" type="box" size="3.8 3.45 8.6"/>
-   <trigger tags="dc_cullbus_footprint"    pos="-39.25 12.55 -11.5" type="box" size="3.5 3.15 8.4"/>
-   <location tags="dc_cullbus_ground" pos="-39.3 12.5 -11.5"/>          <!-- pad top -->
-   <trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.55" type="box" size="2 2.35 2.1"/>  <!-- ... =4 -->
-   <voxbox name="Stop flag seal" ... material="metal" tags="dc_cullbus_flag"/>   <!-- plain, not in a compound -->
+   <voxbox ... color=".93 .78 .24"/>   <!-- strip paint, below the gauge cells -->
+   <trigger tags="dc_cullbus_shelter_zone" pos="-39.7 12.55 -12.1" type="box" size="4.2 3.85 8.4"/>
+   <location tags="dc_cullbus_ground" pos="-39.7 12.5 -12.1"/>          <!-- pad top -->
+   <trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.95" type="box" size="2 2.35 2.1"/>  <!-- ... =4 -->
+   <trigger tags="dc_cullbus_garage_zone" pos="-41.85 12.55 7.575" type="box" size="8.2 5.45 13.15"/>
+   <trigger tags="dc_cullbus_lot_footprint" pos="-41.95 12.55 7.65" type="box" size="7.9 5.45 12.9"/>
+   <location tags="dc_cullbus_lot_ground" pos="-41.9 12.5 7.6"/>        <!-- slab top -->
    <body name="Fuel cabinet" tags="dc_cullbus_fuel unbreakable" pos="-27.3 12.2 -7.45"> ... </body>
    <group name="Career Co-op arrival" layer="careercoop"> 4× dc_spawn, dc_abort </group>
-   <!-- footprint grid dc_cullbus_footprint_column: generated by tools/footprint_grid.py -->
+   <!-- footprint grid dc_cullbus_lot_footprint_column: generated by tools/footprint_grid.py -->
    ```
 
-   The shelter's steel posts (0.2 m, `material="metal"`) need the torch: eight
-   members on 20 + 10 fuel (A63, unverified until played). The strip cells
-   start 0.15 m above the pad, so the paint stays below them. The flag stands
-   0.5–2 m past the strip's end, outside every volume.
+   The stock front supports (0.3 m metal) start in the strip's end cells and
+   must be cut flush; the strip cells start 0.15 m above the pad, so the paint
+   stays below them. The garage volumes stop at x −45.95 and z 14.15 so the
+   fence runs that meet its corners stay outside; every seal is outside every
+   volume.
 5. **Scene spec** (`tools/scenes/cullbus.py`): removes `main.lua`,
-   `sandbox.lua`, the spawnpoint, the `multiplayer` group and the eight stock
-   shelter blocks. It then appends the arrival spawn
+   `sandbox.lua`, the spawnpoint and the `multiplayer` group, and removes no
+   stock structure. Four `tag` edits mark the seals where they stand: the sign
+   pole voxbox (`dc_cullbus_sign`; the sign plates are a compound, A61), the
+   electric pole vox (`dc_cullbus_pole`) and two fence brush voxboxes
+   (`dc_cullbus_fence`). It then appends the arrival spawn
    `pos="-39.6 12.5 -2.6"`, the instance and the controller with
    `param0="scene=cullbus"`. `.gitignore` lists `/cullbus.xml`.
 6. **Generate**:
    - `$V tools/footprint_grid.py cullbus` (needs `lupa`, §11)
    - `python3 tools/career_scene.py --import cullbus.xml`
-7. **Tests** (`tools/tests/test_cullbus.py`): `site()` builds the engine with
-   an 18-point `MIN_RECORD`. It occupies the shelter zone at y 15.5 and every
-   strip cell, occupies the footprint baseline, then calls `start`. Helpers:
+7. **Tests** (`tools/tests/test_cullbus.py`): the maps are not committed, so
+   `STOCK_SEALS` adds stand-in shapes with the seal tags at the stock shapes'
+   world corners, and the stock boxes the layout checks use are constants
+   from `maptools.py`. When `maps/cullington` is imported, `test_layout` also
+   builds the scene and counts the tags. `site()` builds the engine with an
+   18-point `MIN_RECORD`, occupies the shelter zone at y 16.1, the garage zone
+   at the ridge and the two end strip cells, occupies the footprint baseline,
+   then calls `start`. Helpers:
    - `finish_required()` clears the occupancy;
    - `submit()` calls `engine.finish()`: a fresh sample, then interact held
      for 1.6 s aiming at nothing;
    - `sample()` ticks 5.1 s.
 
    Test functions: `test_layout`, `test_briefing`, `test_load_kit_and_hud`,
-   `test_cabinet`, `test_required_blocks_handoff`, `test_flag_loss`,
-   `test_footprint_bonus`, `test_coop_stock`, all called from `run()`.
-8. **Probes** (`probes/cullbus_physics.xml`, A60–A62): material tiers, the
-   flag seal moving when its pole is cut, and the compound shelter falling.
-   They ran in game on 2026-12-02. Rows: `docs/assumptions/job-cullbus.md`.
-9. **In game** (lead): `run_ingame.py jobs --jobs cullbus` loaded the job
-   with `job init, error nil` and logged
-   `footprint ... baseline 476 of 476`.
+   `test_cabinet`, `test_required_blocks_handoff`, `test_sign_loss`,
+   `test_bonus`, `test_coop_stock`, all called from `run()`.
+8. **Probes** (`probes/cullbus_physics.xml`, A60–A62): material tiers and the
+   compound behaviour behind the first, contract-built version; A60's tiers
+   still apply (steel supports need the torch, glass the sledge). The rework's
+   own assumptions (A64 to A66) are checked by the job run and hand play.
+   Rows: `docs/assumptions/job-cullbus.md`.
+9. **In game** (lead): `run_ingame.py jobs --jobs cullbus` should log
+   `job init, error nil` (all four seal tags found) and a garage slab
+   footprint baseline near its 416 columns. Not run since the rework.
 
 ## 11. Verification commands
 

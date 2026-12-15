@@ -1,110 +1,84 @@
 <prefab version="2.0.0">
 	<!-- Job 6 · Keep the bus running. World coordinates on Cullington.
 
+	     Targets are official map geometry: this layer adds only marks, triggers,
+	     a supply cabinet and spawns. tools/scenes/cullbus.py tags the stock seals.
+
 	     Where the numbers come from (official map main.xml, transforms summed
-	     with rotations; every parent group on the way has rot 0):
-	       "bus stop" group      -22.1 4.7 -11.7 in BEFORE GROUND (-16.4 8.0 -1.5)
-	                              = world -38.5 12.7 -13.2
-	       its "foundation"       masonry voxbox 50 7 149 at -3.3 -0.9 -2.9
-	                              = the stop pad, x -41.8..-36.8, z -16.1..-1.2,
-	                                y 11.8..12.5. Pad top y 12.5 is the job floor
-	                                (the stock sandbox ammo spawn on it sits at 12.5).
-	       its "sign" group       sign pole 2 35 2 at world -37.2 12.3 -1.7 (kept)
-	     The stock shelter (roof, four corner supports, back and side panels:
-	     jointed props) is removed by tools/scenes/cullbus.py; the contract
-	     shelter below replaces it on the same pad. The pad's east edge, x -36.8,
-	     is the curb. The road (assets/road2.vox, decoded offline) runs north and
-	     south east of the pad, top about y 12.3, and its far side ends near
-	     x -28.6. Terrain east of the road is flat at about y 12.2; the hill
-	     west of the pad starts near x -41.4 and pokes slightly through the pad's
-	     west strip, so every measured volume here starts at x -41.2 or east of it
-	     (the footprint at x -41.0).
+	     with rotations; maptools.py tree/audit cullington "bus stop" and "#1258"):
+	       "bus stop" group      world -38.5 12.7 -13.2, not turned
+	         "foundation"         masonry voxbox, the stop pad, x -41.8..-36.8,
+	                              z -16.1..-1.2, y 11.8..12.5. Pad top y 12.5 is the
+	                              stop's floor. Its east edge, x -36.8, is the curb.
+	         stock shelter        all props, jointed: metal roof (tilted 5.5 deg, with
+	                              a light) x -41.71..-37.82, z -16.2..-8.1, top y 16.07;
+	                              four metal corner supports (0.3 m) at x -41.6..-41.3
+	                              and -38.5..-38.2; a metal back panel; two glass sides
+	                              reaching x -38.7. Front supports and side glass stand
+	                              inside the boarding strip.
+	         "sign" group         metal sign pole 2 35 2 at world -37.2 12.3 -1.7 with
+	                              the blue B sign on top: the required seal
+	                              (dc_cullbus_sign, on the pole; the sign plates are a
+	                              compound and cannot be tagged, A61).
+	       Beige house "Garage"  (#1258) voxscripts, yaw 180 in world (decoded from
+	                              data/built-in/voxscript/*.lua):
+	         foundation.lua       83 4 132 at -37.9 12.1 14.3: masonry slab x -46.1..-38.0,
+	                              z 1.2..14.2, top y 12.5: the lot's floor.
+	         walls.lua            79 38 128 at -38.1 12.5 14.1: wood framework, beige
+	                              plank cladding outside, plaster inside, x -46.0..-38.1,
+	                              z 1.3..14.1 (cladding a little further out), y 12.5..16.3.
+	         roof.lua             82 12 129 at -38.1 16.3 14.2, no roof brush: plaster deck
+	                              on wood trusses, eaves x -46.7..-37.7, z 0.9..14.6,
+	                              ridge about y 17.7.
+	                              Wood and plaster are soft (sledge); the slab stays.
+	         also inside          two wood-plated windows (to x -46.4 and -37.7), two
+	                              stock doors, a light, and the SANDBOX green muscle car
+	                              (vehicles are never measured, A88/A89).
+	       Beige house "fence"   wood_plank brush voxboxes; the south run x -54.9..-46.0,
+	                              z 1.1..1.5 meets the garage's south-west corner, the
+	                              east run x -38.3..-37.9, z 14.2..21 its north-east
+	                              corner: bonus seals (dc_cullbus_fence).
+	       electric pole         electric_pole1.vox at world -40.3 12.3 0.3, x -41.3..-39.3,
+	                              z 0.2..0.5, 0.4 m south of the garage eave; its line to
+	                              the house runs over the garage at about y 19.5: bonus
+	                              seal (dc_cullbus_pole).
+	     The garage volumes stop at x -45.95 and z 14.15 so neither fence run is
+	     inside them. The hill west of the pad pokes slightly through the pad's west
+	     strip (x -41.4 and west), far below the 0.6 m limit.
 	     Box triggers are centred in X/Z and extend upward from their position. -->
 	<group name="Keep the bus running">
 
 		<group name="Boarding strip paint">
 			<!-- Painted on the pad (y 12.5 to 12.6), below the gauge cells, which start at 12.65. -->
-			<voxbox pos="-38.8 12.5 -15.6" size="1 1 84" material="masonry" color=".93 .78 .24"/>
-			<voxbox pos="-36.9 12.5 -15.6" size="1 1 84" material="masonry" color=".93 .78 .24"/>
-			<voxbox pos="-38.7 12.5 -15.6" size="18 1 1" material="masonry" color=".93 .78 .24"/>
-			<voxbox pos="-38.7 12.5 -7.3" size="18 1 1" material="masonry" color=".93 .78 .24"/>
+			<voxbox pos="-38.8 12.5 -16.0" size="1 1 84" material="masonry" color=".93 .78 .24"/>
+			<voxbox pos="-36.9 12.5 -16.0" size="1 1 84" material="masonry" color=".93 .78 .24"/>
+			<voxbox pos="-38.7 12.5 -16.0" size="18 1 1" material="masonry" color=".93 .78 .24"/>
+			<voxbox pos="-38.7 12.5 -7.7" size="18 1 1" material="masonry" color=".93 .78 .24"/>
 		</group>
 
-		<group name="Contract shelter">
-			<!-- One static compound, like the beach sunshade: steel posts (torch), timber
-			     beams, roof deck and wall boards, glass panes (sledge). The walls tie the
-			     roof to the pad, so the roof only drops once the posts are cut and the
-			     wall panels are broken. Footprint x -40.9..-37.9, z -15.5..-7.5; roof
-			     overhang x -41.1..-37.5, z -15.7..-7.3, top y 15.5. The front posts
-			     stand inside the boarding strip and must be cut flush. -->
-			<compound>
-				<voxbox name="Back post S" pos="-40.9 12.5 -15.5" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Back post M" pos="-40.9 12.5 -11.6" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Back post N" pos="-40.9 12.5 -7.7" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Front post S" pos="-38.1 12.5 -15.5" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Front post M" pos="-38.1 12.5 -11.6" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Front post N" pos="-38.1 12.5 -7.7" size="2 26 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Back eave" pos="-40.9 15.1 -15.5" size="2 3 80" material="wood" color=".45 .33 .22"/>
-				<voxbox name="Front eave" pos="-38.1 15.1 -15.5" size="2 3 80" material="wood" color=".45 .33 .22"/>
-				<voxbox name="Cross beam S" pos="-40.7 15.1 -15.5" size="26 3 2" material="wood" color=".45 .33 .22"/>
-				<voxbox name="Cross beam M" pos="-40.7 15.1 -11.6" size="26 3 2" material="wood" color=".45 .33 .22"/>
-				<voxbox name="Cross beam N" pos="-40.7 15.1 -7.7" size="26 3 2" material="wood" color=".45 .33 .22"/>
-				<voxbox name="Roof deck" pos="-41.1 15.4 -15.7" size="36 1 84" material="wood" color=".30 .40 .36"/>
-				<voxbox name="Back boards S" pos="-40.85 12.5 -15.3" size="1 10 37" material="wood" color=".52 .38 .26"/>
-				<voxbox name="Back boards N" pos="-40.85 12.5 -11.4" size="1 10 37" material="wood" color=".52 .38 .26"/>
-				<voxbox name="Back glass S" pos="-40.85 13.5 -15.3" size="1 16 37" material="glass" color=".79 .89 .89 .5"/>
-				<voxbox name="Back glass N" pos="-40.85 13.5 -11.4" size="1 16 37" material="glass" color=".79 .89 .89 .5"/>
-				<voxbox name="South boards" pos="-40.7 12.5 -15.45" size="26 5 1" material="wood" color=".52 .38 .26"/>
-				<voxbox name="South glass" pos="-40.7 13.0 -15.45" size="26 21 1" material="glass" color=".79 .89 .89 .5"/>
-				<voxbox name="North boards" pos="-40.7 12.5 -7.65" size="26 5 1" material="wood" color=".52 .38 .26"/>
-				<voxbox name="North glass" pos="-40.7 13.0 -7.65" size="26 21 1" material="glass" color=".79 .89 .89 .5"/>
-			</compound>
-			<!-- Timber bench, 0.5 m high: under the height limit, inside the footprint. -->
-			<compound>
-				<voxbox name="Bench seat" pos="-40.6 12.9 -14.8" size="5 1 64" material="wood" color=".58 .42 .27"/>
-				<voxbox name="Bench leg" pos="-40.6 12.5 -14.8" size="5 4 2" material="wood" color=".40 .30 .20"/>
-				<voxbox name="Bench leg" pos="-40.6 12.5 -11.7" size="5 4 2" material="wood" color=".40 .30 .20"/>
-				<voxbox name="Bench leg" pos="-40.6 12.5 -8.6" size="5 4 2" material="wood" color=".40 .30 .20"/>
-			</compound>
-			<!-- Timetable board on 0.7 m steel legs, outside the strip (x -40.0..-38.9). -->
-			<compound>
-				<voxbox name="Timetable leg" pos="-40.0 12.5 -15.1" size="2 7 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Timetable leg" pos="-39.1 12.5 -15.1" size="2 7 2" material="metal" color=".22 .32 .28"/>
-				<voxbox name="Timetable board" pos="-40.0 13.2 -15.1" size="11 16 2" material="wood" color=".16 .24 .45"/>
-				<voxbox name="Timetable glass" pos="-40.0 13.3 -14.9" size="11 14 1" material="glass" color=".79 .89 .89 .5"/>
-			</compound>
-			<trigger tags="dc_cullbus_shelter_zone" pos="-39.3 12.55 -11.5" type="box" size="3.8 3.45 8.6"/>
-			<trigger tags="dc_cullbus_footprint" pos="-39.25 12.55 -11.5" type="box" size="3.5 3.15 8.4"/>
-			<location tags="dc_cullbus_ground" pos="-39.3 12.5 -11.5"/>
+		<group name="Shelter">
+			<!-- The stock shelter: roof, supports, back panel, glass sides and light,
+			     x -41.8..-37.6, z -16.3..-7.9, up to y 16.4. -->
+			<trigger tags="dc_cullbus_shelter_zone" pos="-39.7 12.55 -12.1" type="box" size="4.2 3.85 8.4"/>
+			<location tags="dc_cullbus_ground" pos="-39.7 12.5 -12.1"/>
 		</group>
 
 		<group name="Curbside loading strip">
-			<!-- Old timber railing along the curb, inside the strip. -->
-			<compound>
-				<voxbox name="Railing post" pos="-37.2 12.5 -15.4" size="2 9 2" material="wood" color=".86 .84 .78"/>
-				<voxbox name="Railing post" pos="-37.2 12.5 -12.9" size="2 9 2" material="wood" color=".86 .84 .78"/>
-				<voxbox name="Railing post" pos="-37.2 12.5 -10.4" size="2 9 2" material="wood" color=".86 .84 .78"/>
-				<voxbox name="Railing post" pos="-37.2 12.5 -7.9" size="2 9 2" material="wood" color=".86 .84 .78"/>
-				<voxbox name="Railing" pos="-37.15 12.9 -15.4" size="1 1 77" material="wood" color=".78 .26 .20"/>
-				<voxbox name="Railing" pos="-37.15 13.3 -15.4" size="1 1 77" material="wood" color=".78 .26 .20"/>
-			</compound>
-			<!-- 2 m wide x 2.5 m headroom gauge, x -38.8..-36.8, z -15.6..-7.2, from
-			     y 12.65 (0.15 m floor allowance for cut stubs) to 15.0. -->
-			<trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.55" type="box" size="2 2.35 2.1"/>
-			<trigger tags="dc_cullbus_strip=2" pos="-37.8 12.65 -12.45" type="box" size="2 2.35 2.1"/>
-			<trigger tags="dc_cullbus_strip=3" pos="-37.8 12.65 -10.35" type="box" size="2 2.35 2.1"/>
-			<trigger tags="dc_cullbus_strip=4" pos="-37.8 12.65 -8.25" type="box" size="2 2.35 2.1"/>
+			<!-- 2 m wide x 2.5 m headroom gauge, x -38.8..-36.8, z -16.0..-7.6, from
+			     y 12.65 (0.15 m floor allowance for cut stubs) to 15.0. The
+			     stock front supports (z -16.0..-15.7 and -8.6..-8.3) start in cells 1 and 4. -->
+			<trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.95" type="box" size="2 2.35 2.1"/>
+			<trigger tags="dc_cullbus_strip=2" pos="-37.8 12.65 -12.85" type="box" size="2 2.35 2.1"/>
+			<trigger tags="dc_cullbus_strip=3" pos="-37.8 12.65 -10.75" type="box" size="2 2.35 2.1"/>
+			<trigger tags="dc_cullbus_strip=4" pos="-37.8 12.65 -8.65" type="box" size="2 2.35 2.1"/>
 		</group>
 
-		<group name="Stop flag">
-			<!-- Timber pole with the yellow flag plate (the seal) facing the road, 1.2 m past
-			     the north end of the strip and 1.3 m from the shelter roof: outside the
-			     height zone and the gauge, close enough for a careless drop to hit it. -->
-			<!-- Two plain voxboxes, not a compound: a compound merges its children into
-			     one shape and drops their tags (A61, run 20261202-081131). Touching
-			     shapes still support each other (A31), so cutting the pole drops the plate. -->
-			<voxbox name="Flag pole" pos="-37.7 12.5 -6.0" size="2 24 2" material="wood" color=".90 .90 .88"/>
-			<voxbox name="Stop flag seal" pos="-37.5 14.2 -6.0" size="5 6 2" material="metal" color=".95 .74 .15" tags="dc_cullbus_flag"/>
+		<group name="Garage lot">
+			<!-- The Beige house garage, x -45.95..-37.75, z 1.0..14.15, up to y 18.0.
+			     The footprint is the slab inside the walls' reach, x -45.9..-38.0, z 1.2..14.1. -->
+			<trigger tags="dc_cullbus_garage_zone" pos="-41.85 12.55 7.575" type="box" size="8.2 5.45 13.15"/>
+			<trigger tags="dc_cullbus_lot_footprint" pos="-41.95 12.55 7.65" type="box" size="7.9 5.45 12.9"/>
+			<location tags="dc_cullbus_lot_ground" pos="-41.9 12.5 7.6"/>
 		</group>
 
 		<!-- 10-fuel cabinet across the street, on the grass corner north of the side
@@ -117,7 +91,8 @@
 			<voxbox pos="-.3 1.1 -.25" size="6 3 5" material="metal" color=".72 .24 .16"/>
 		</body>
 
-		<!-- Arrival on the north end of the pad (z -4.1..-1.2), retained ground. -->
+		<!-- Arrival on the north end of the pad (z -4.1..-1.2), retained ground between
+		     the shelter and the sign. -->
 		<group name="Career Co-op arrival" layer="careercoop">
 			<location tags="dc_spawn" pos="-40.0 12.5 -3.4" rot="0 0 0"/>
 			<location tags="dc_spawn" pos="-39.2 12.5 -3.4" rot="0 0 0"/>
@@ -129,485 +104,425 @@
 				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
 			</body>
 		</group>
-		<!-- footprint grid dc_cullbus_footprint_column: generated by tools/footprint_grid.py; do not edit -->
-		<group name="Footprint grid: Shelter footprint">
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.875 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.625 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.375 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-40.125 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.875 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.625 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.375 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-39.125 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.875 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.625 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.375 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-38.125 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.875 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -15.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -15.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -15.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -14.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -14.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -14.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -14.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -13.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -13.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -13.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -13.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -12.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -12.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -12.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -12.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -11.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -11.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -11.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -11.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -10.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -10.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -10.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -10.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -9.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -9.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -9.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -9.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -8.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -8.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -8.325" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -8.075" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -7.825" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -7.575" type="box" size="0.25 2.95 0.25"/>
-			<trigger tags="dc_cullbus_footprint_column" pos="-37.625 12.75 -7.325" type="box" size="0.25 2.95 0.25"/>
+		<!-- footprint grid dc_cullbus_lot_footprint_column: generated by tools/footprint_grid.py; do not edit -->
+		<group name="Footprint grid: Garage slab">
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-45.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-44.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-43.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-42.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-41.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-40.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-39.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.65 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 1.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 1.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 2.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 2.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 3.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 3.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 4.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 4.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 5.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 5.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 6.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 6.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 7.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 7.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 8.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 8.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 9.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 9.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 10.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 10.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 11.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 11.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 12.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 12.95" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 13.45" type="box" size="0.5 5.25 0.5"/>
+			<trigger tags="dc_cullbus_lot_footprint_column" pos="-38.15 12.75 13.95" type="box" size="0.5 5.25 0.5"/>
 		</group>
-		<!-- end footprint grid dc_cullbus_footprint_column -->
+		<!-- end footprint grid dc_cullbus_lot_footprint_column -->
 	</group>
 </prefab>

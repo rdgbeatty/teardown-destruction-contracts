@@ -1,5 +1,7 @@
 # Job 6 · cullbus · Cullington. Job layer: cullbus-site.xml.
 # Build with: python3 tools/career_scene.py cullbus.xml
+# The targets (the stock bus shelter and the Beige house garage) stay as the
+# map has them; this spec only tags the stock seals. See cullbus-site.xml.
 SCENE = {
     "file": "cullbus.xml",
     "map": "cullington",
@@ -12,18 +14,16 @@ SCENE = {
         # Multiplayer ammo pickups and deathmatch spawns.
         {"remove_block": r'^\t<group name="multiplayer">'},
 
-        # The stock shelter of the "bus stop" group: roof (with its light), four
-        # corner supports, back panel and two side panels, all jointed props. The
-        # contract shelter in cullbus-site.xml replaces it on the same pad. The
-        # pad ("foundation") and the "sign" stay.
-        {"remove_block": r'<voxbox name="roof" pos="-3\.2 2\.9 -3\.0" '},
-        {"remove_block": r'<voxbox name="corner support" pos="0\.0 -0\.2 4\.6" '},
-        {"remove_block": r'<voxbox name="corner support" pos="-3\.1 -0\.2 4\.6" '},
-        {"remove_block": r'<voxbox name="corner support" pos="-3\.1 -0\.2 -2\.8" '},
-        {"remove_block": r'<voxbox name="corner support" pos="0\.0 -0\.2 -2\.8" '},
-        {"remove_block": r'<group name="back" pos="-3\.0 0\.0 1\.0">'},
-        {"remove_block": r'<group name="side" pos="-1\.5 -0\.1 4\.7">'},
-        {"remove_block": r'<group name="side" pos="-1\.5 -0\.1 -2\.7">'},
+        # Required seal: the bus stop sign's pole (a plain voxbox; the sign plates
+        # on top are a compound, whose children cannot be tagged, A61).
+        {"tag": r'<voxbox name="sign pole" pos="-0\.1 0\.0 -0\.1" ', "tags": "dc_cullbus_sign"},
+        # Bonus seals: the power pole south of the garage, whose line to the house
+        # runs over the garage, and the two Beige house fence runs that meet the
+        # garage's corners (south run x -54.9..-46.0, east run z 14.2..21).
+        {"tag": r'<vox pos="-23\.9 4\.3 1\.8" rot="0\.0 0\.0 0\.0" file="BUILT-IN/vox/prop/industrial/electric_pole1\.vox">',
+         "tags": "dc_cullbus_pole"},
+        {"tag": r'<voxbox pos="-13\.0 0\.0 4\.9" rot="0\.0 -90\.0 0\.0" size="89 24 4" ', "tags": "dc_cullbus_fence"},
+        {"tag": r'<voxbox pos="6\.5 -0\.0 -2\.8" rot="0\.0 -180\.0 0\.0" size="68 24 4" ', "tags": "dc_cullbus_fence"},
 
         {"append": [
             # North end of the bus stop pad (top y 12.5), facing south (-Z) along

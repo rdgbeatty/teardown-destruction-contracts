@@ -30,7 +30,9 @@ so read the prop list as well (`audit` prints the largest props).
 
 Jobs 2 to 6, for comparison: Lee's `fishing house` is 73% static but turned
 -102°, which is why job 3 rebuilt it. Cullington's bus shelter is all props
-(the 88% static is its concrete pad), which is why job 6 rebuilt it.
+(the 88% static is its concrete pad), which is why job 6 rebuilt it. Since
+2026-12-15 job 6 targets the stock shelter and the stock Beige house garage
+(100% static voxscripts) instead.
 
 **Reading.** Jobs 11, 13, 14, 17, 19 and 20 could target the official
 structure under the old filter. Jobs 7, 8, 9, 15, 16 and 18 needed standing

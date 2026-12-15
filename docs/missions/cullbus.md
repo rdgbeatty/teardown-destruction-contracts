@@ -1,5 +1,5 @@
 **06 · Keep the bus running** — Cullington · `cullbus`  
-Rebuild the stop around the existing `bus stop` and `sign`. Mark the shelter to come down, its curbside loading strip, and the stop flag passengers still need to find.  
-**Required +5.** Lower the shelter to 0.6 m, open the full 2 × 2.5 m boarding strip and retain the marked stop-flag seal in place. This is the first job where losing a clearly marked item costs the run.  
-**Bonus +2.** Clear 90% of the marked shelter footprint above 0.2 m.  
-**Supply.** One 10-fuel refill across the street. The guaranteed route uses the torch and sledge. Keep the flag outside the boarding gauge.
+Cullington Transit has bought the garage lot behind the bus stop to widen the stop. Take down the stock `bus stop` shelter and the Beige house `Garage`, clear the painted boarding strip along the curb, and leave the stock bus stop `sign` where it stands. Every target is official map geometry; the job layer adds only the strip paint, triggers, the fuel cabinet and spawns (reworked 2026-12-15 after the user's playtest: the old contract-built shelter looked out of place and the job was too easy).  
+**Required +5.** Lower the shelter to 0.6 m above the pad and the garage to 0.6 m above its slab, open the full 2 × 2.5 m boarding strip, and keep the bus stop sign intact. This is the first job where losing a clearly marked item costs the run.  
+**Bonus +2.** Clear 90% of the garage slab above 0.2 m (0.5 m cells), and keep the power pole south of the garage and the two neighbour's fence runs that meet its corners intact.  
+**Supply.** One 10-fuel refill across the street. The guaranteed route uses the torch on the shelter's four steel supports and the sledge on the glass and the timber and plaster garage. The owner's car is still parked in the garage (vehicles are never measured).
