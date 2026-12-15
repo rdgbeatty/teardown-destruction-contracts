@@ -36,6 +36,21 @@ order:
    [landmark-audit.md](missions/landmark-audit.md). Jobs 1 to 6 drifted from
    this; whether to rework them is the user's call.
 
+### Playtest 2026-12-15 (user, cullbus, solo)
+
+- Tallest-piece pointer: **never seen**. Not diagnosed; it only shows once
+  85% of the zone floor is within the limit and something still stands
+  above it, so a shelter that drops in one go may never reach that state.
+- 1 s / 0.25 s feedback: **feels great**, no delay noticed. Keep it.
+- 0.6 m shelter height limit: **perfect**. (The 0.3 m lane rubble
+  allowance is a separate value; not commented on, still a proposal.)
+- Difficulty: **too easy**, "should have been harder".
+- Frame rate: no cost seen, on an over-spec machine; weaker machines untested.
+- The contract shelter **looks unnatural** next to the stock scenery (flat
+  one-colour voxboxes against hand-painted `.vox` assets). The user asked
+  for cullbus to be **reworked to target the stock shelter** (docs #1 in
+  practice).
+
 Running the game: only the lead session runs it, and the user must press
 Play. The user runs `~/.demolition-career-venv/bin/python
 tools/run_ingame.py full --probes <names> --timeout 600` (or `jobs`, or
