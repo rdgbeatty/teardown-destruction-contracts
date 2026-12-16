@@ -6,9 +6,76 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
-## Economy work queued
+## Morning handoff: overnight economy session (2026-12-15/16)
 
-The [economy design](ECONOMY.md) and [overnight coding brief](ECONOMY_HANDOFF.md) are ready. Implementation and playtesting are pending.
+The [economy](ECONOMY.md) is implemented and green offline. **None of it has been run in game.**
+The progress log is at the end of [ECONOMY_HANDOFF.md](ECONOMY_HANDOFF.md), and engine
+beliefs are A100–A106 in [economy.md](assumptions/economy.md).
+
+**Commits on `main` (pushed):**
+
+| Commit | What |
+| --- | --- |
+| e92866d | `scripts/economy.lua` and its wiring: contract and rank cash at handoff, HQ catch-up, capacity shop on all three HQ views |
+| 7f74f78 | Finds: `tools/valuables_audit.py`, the scene builder's `find` edit, four finds each at Marina and Beach, inbox and HUD counts |
+| aa22c68 | `tools/economy_report.py` balance report and its regression test |
+
+**Checks at the last commit:** `check_globals` (65 + 22 scripts, 0 problems),
+`test_career` (0 failures; economy 197 checks, finds 60+, report 4),
+`test_autorun` (0 failures), `career_scene --check` (all 6 specs ok),
+`git diff --check` clean. Local `marina.xml` and `beach.xml` were rebuilt with
+the finds. They are generated and ignored by git. Run `python3 tools/career_scene.py marina.xml beach.xml` on another machine.
+
+**What works offline**
+
+- Handoff pays the first-completion fee and the first full bonus once each
+  ($50/$25 for jobs 1–2 up to $500/$250 for 17–20), plus every newly reached
+  `gRanks` cash award, in the same single record write. The result card shows
+  fee, bonus, earlier work, rank award, balance and "Finds already banked".
+- HQ entry pays anything owed (legacy $35 save → $160) once and shows "Back pay
+  credited $N" in the header. Records with unknown payments, impossible upgrade
+  steps or a future version show an error and are never written.
+- Equipment tab (solo terminal, solo pause inbox, co-op computer): rows from
+  `gRanks`/`gTools`; only **capacity (ammo)** rows are for sale. Other rows show
+  "Not available yet". Flow: select, Buy upgrade, Confirm/Cancel, then Purchasing...,
+  then the answer. Each request carries the shop revision, so a repeated or stale
+  request debits nothing. Co-op: left/right switch Mail/Equipment, up/down
+  choose. The host's interact quotes and a second interact buys; guests only browse.
+  Mail stepping in co-op is now up/down only; left/right used to step mail too.
+- Jobs with `earnedTools` start with the bought capacity as the runtime
+  maximum, carry limit and one crew-wide starting stock (job 3: 30 fuel
+  after one step). Jobs 1–2 keep the starter kit.
+- Finds: Marina has the painting ($35) plus a computer ($50), vase ($100),
+  records box ($150) and drill ($200). Muratori Beach has a life ring ($50),
+  bedside lamp ($100), snorkel ($150) and megaphone ($200). The props and the
+  `where` notes are in `tools/scenes/_finds.py`. The inbox shows "Finds on this site: n of m" and a clue; the job HUD shows the count.
+
+**Open problems and decisions for you**
+
+1. **Balance:** both bonus routes buy every capacity step ($15,450) and still
+   end with $7k–12k unspent (`python3 tools/economy_report.py`). Either verify
+   more upgrade properties for sale or trim the late rank cash before release.
+2. Every find placement is a desk choice from the map XML (A106). Walk to each,
+   judge the approach and clue, and swap any that feel wrong (one line each in
+   `_finds.py` and `scripts/finds.lua`).
+3. Co-op controls changed (left/right are now tabs). Say if you want another
+   binding.
+4. I can't read `/usage` from inside a session, so I couldn't monitor the
+   allowance directly. I worked milestone by milestone and pushed each one when green.
+
+**Playtest on a disposable profile (in this order)**
+
+1. New career. Finish jobs 1 and 2 at required only, without finds: expect 5 points and
+   $100 on the second card. At HQ buy blowtorch fuel (Equipment, Confirm):
+   expect $0 and "Owned 30". Launch job 3: the torch should hold 30 fuel (A100).
+2. Replay Marina, take the painting, abandon: expect $35. Replay to perfect:
+   +$25 bonus only. Repeat perfect: $0 ("No new contract cash").
+3. Walk to each new find at Marina and Beach. Check the highlight, the "Picked up"
+   notice text (A105), the HUD count and the inbox clue. Replay and confirm the
+   objectives still measure the same.
+4. Co-op: a guest tries to buy (nothing happens), then the host buys once. Check one debit
+   and one shared 30-fuel stock. Reconnect or die: no extra stock. Check that the tool
+   and upgrade names in the Equipment list read as words, not `loc@` keys (A101).
 
 ## Start here (session ending 2026-12-15)
 
