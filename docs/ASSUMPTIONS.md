@@ -49,3 +49,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Stock structures (A70 to A79)](assumptions/stock-structures.md) | A70, A71, A72, A73, A74, A75, A76, A77, A78, A79 |
 | [Rubble height and instant feedback (A80 to A89)](assumptions/rubble-height.md) | A80, A81, A82, A83, A84, A85, A86, A87, A88, A89 |
 | [Stock-target rework of jobs 1 to 5 (A90 to A99)](assumptions/stock-rework.md) | A90 to A94 |
+| [Career economy (A100 to A109)](assumptions/economy.md) | A100, A101, A102, A103 |

@@ -13,6 +13,7 @@
 #include "contracts.lua"
 #include "mission-files.lua"
 #include "record.lua"
+#include "economy.lua"
 #include "objectives.lua"
 #include "condition-files.lua"
 #include "office-ui.lua"
@@ -43,7 +44,8 @@ function server.init()
 	server.transitioning = false
 	Crew.init()
 	local record, recordError = readCareerRecord()
-	Supplies.prepareKit(record, contract)
+	recordError = recordError or Economy.check(record)
+	Supplies.prepareKit(not recordError and record or nil, contract)
 	if contract then
 		Job.init(contractId, contract, recordError)
 	else

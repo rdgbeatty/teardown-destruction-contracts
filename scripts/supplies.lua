@@ -4,9 +4,10 @@
 -- Server state: server.kit (enabled tools), server.capacity (finite tools and
 -- their ammo capacity), server.locker (crew stock), server.lockerBody,
 -- server.cabinets. Shared: shared.supplies (HUD lines).
-assert(Contracts and CareerRecord, "supplies.lua: include contracts.lua and record.lua first")
+assert(Contracts and CareerRecord and Economy, "supplies.lua: include contracts.lua, record.lua and economy.lua first")
 local starterKit = Contracts.starterKit
 local careerScore = CareerRecord.score
+local effectiveCapacity = Economy.capacity
 
 local stockNames = {
 	blowtorch = "fuel", shotgun = "shells", plank = "planks", pipebomb = "pipe bombs", gun = "rounds",
@@ -14,17 +15,10 @@ local stockNames = {
 	explosive = "nitro", rifle = "rifle rounds", steroid = "bottles",
 }
 
-local function ammoCapacity(toolId)
-	for _, upgrade in ipairs(gTools[toolId].upgrades) do
-		if upgrade.id == "ammo" then
-			return upgrade.default
-		end
-	end
-end
-
 -- Starter kit everywhere. Contracts with earnedTools add every rank tool the
--- host career has reached at stock upgrade levels, with one crew-wide starting
--- stock per finite tool.
+-- host career has reached, at stock levels except for the capacity steps the
+-- career bought (Economy.capacity), with one crew-wide starting stock per
+-- finite tool.
 local function prepareKit(record, contract)
 	server.kit = {}
 	server.capacity = {}
@@ -47,8 +41,9 @@ local function prepareKit(record, contract)
 		for _, upgrade in ipairs(gTools[toolId].upgrades) do
 			SetInt("game.tool." .. toolId .. "." .. upgrade.id, upgrade.default, true)
 		end
-		local capacity = ammoCapacity(toolId)
+		local capacity = effectiveCapacity(record, toolId)
 		if capacity then
+			SetInt("game.tool." .. toolId .. ".ammo", capacity, true)
 			SetInt("game.tool." .. toolId .. ".ammo.max", capacity, true)
 			server.capacity[toolId] = capacity
 			server.locker[toolId] = capacity

@@ -13,8 +13,8 @@
 -- Shared: shared.jobError, shared.jobHint, shared.result, shared.autoFinishIn,
 -- shared.finishHold, and the objective snapshot (shared.awards, shared.markers,
 -- shared.requirementsMet, shared.allPass, shared.requiredLost).
-assert(Contracts and CareerRecord and Objectives and Supplies and Crew and Valuables and Transition and DebugLog,
-	"job.lua: include contracts, record, objectives, supplies, crew, valuables, transition and debuglog first")
+assert(Contracts and CareerRecord and Economy and Objectives and Supplies and Crew and Valuables and Transition and DebugLog,
+	"job.lua: include contracts, record, economy, objectives, supplies, crew, valuables, transition and debuglog first")
 local contractPlayable = Contracts.playable
 local readCareerRecord = CareerRecord.read
 local writeCareerRecord = CareerRecord.write
@@ -91,7 +91,8 @@ local function finish(early)
 	end
 	local points = snapshot.points
 	local record, errorMessage = readCareerRecord()
-	if not record then
+	errorMessage = errorMessage or (record and Economy.check(record))
+	if errorMessage then
 		shared.jobError = errorMessage
 		return
 	end
@@ -104,9 +105,18 @@ local function finish(early)
 	record[bestKey] = best
 	record["latest." .. contractId] = points
 	record["gained." .. contractId] = gained
+	-- Contract fees, bonus and rank cash, credited once each, in the same write.
+	local receipt = Economy.settle(record, contractId)
 	writeCareerRecord(record)
+	-- Rank names are loc@ keys, which do not translate inside a longer string.
+	local rankScores = {}
+	for _, rank in ipairs(receipt.ranks) do
+		rankScores[#rankScores + 1] = tostring(rank.score)
+	end
 	shared.result = { points = points, best = best, gained = gained, allPass = snapshot.allPass,
-		finishedBy = early and IsMultiplayer() and GetPlayerName(early) or nil }
+		finishedBy = early and IsMultiplayer() and GetPlayerName(early) or nil,
+		fee = receipt.fee, bonusCash = receipt.bonus, rankCash = receipt.rank, arrears = receipt.arrears,
+		rankScores = table.concat(rankScores, ", "), cash = record.cash or 0 }
 	setAutoTime(nil)
 	shared.finishHold = nil
 	server.returnTime = returnDelay

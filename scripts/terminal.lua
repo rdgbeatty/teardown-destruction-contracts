@@ -16,8 +16,10 @@ local officeKey = Contracts.officeKey
 local contracts = Contracts.catalog
 local newestMail = OfficeUi.newestMail
 local drawInbox = OfficeUi.drawInbox
+local drawShop = OfficeUi.drawShop
+local shopAction = OfficeUi.shopAction
 
-local view = { page = 0 }
+local view = { page = 0, tab = "mail", shop = { page = 0 } }
 
 DebugLog.line("terminal", "loaded")
 
@@ -34,11 +36,26 @@ local function drawTerminal()
 			view.selected = newestMail()
 			view.page = 0
 		end
+		-- Focus lost or regained: drop any quote or wait, and start on the mail.
+		view.tab = "mail"
+		view.shop = { page = 0 }
 		view.focused = focused
 	end
 
-	local action, argument = drawInbox(view.selected, focused, nil, view.page)
-	if action == "page" then
+	local action, argument
+	if view.tab == "equipment" then
+		action, argument = drawShop(view.shop, focused, nil)
+		action, argument = shopAction(view.shop, action, argument)
+	else
+		action, argument = drawInbox(view.selected, focused, nil, view.page)
+	end
+	if action == "tab" then
+		view.tab = argument
+		view.shop = { page = 0 }
+	elseif action == "buy" and focused then
+		SetString(officeKey .. "request", "buy:" .. argument)
+		DebugLog.line("terminal", "request buy:" .. argument)
+	elseif action == "page" then
 		view.page = argument
 	elseif action and focused and contracts[argument] then
 		if action == "read" then

@@ -239,10 +239,36 @@ local function drawBanner(now)
 	UiPop()
 end
 
+-- The cash lines of a handoff receipt (job.lua finish). Finds were banked when
+-- they were picked up, so they are not part of it.
+local function receiptLines(result)
+	local lines = {}
+	local parts = {}
+	if (result.fee or 0) > 0 then
+		parts[#parts + 1] = "Fee $" .. result.fee
+	end
+	if (result.bonusCash or 0) > 0 then
+		parts[#parts + 1] = "Bonus $" .. result.bonusCash
+	end
+	if (result.arrears or 0) > 0 then
+		parts[#parts + 1] = "Earlier work $" .. result.arrears
+	end
+	if #parts == 0 then
+		parts[1] = "No new contract cash"
+	end
+	lines[1] = table.concat(parts, "   |   ")
+	if (result.rankCash or 0) > 0 then
+		lines[#lines + 1] = "Rank award $" .. result.rankCash .. "  (career score " .. (result.rankScores or "") .. ")"
+	end
+	lines[#lines + 1] = "Balance $" .. (result.cash or 0) .. "   |   Finds already banked"
+	return lines
+end
+
 local function drawResult(contract)
 	local result = shared.result
 	local budget = contractBudget(contract)
-	local height = result.finishedBy and 214 or 186
+	local cashLines = receiptLines(result)
+	local height = (result.finishedBy and 214 or 186) + #cashLines * 28
 	UiPush()
 	UiTranslate(UiCenter(), UiMiddle())
 	UiAlign("center middle")
@@ -266,6 +292,12 @@ local function drawResult(contract)
 		UiTranslate(0, 30)
 		UiText("Finished by " .. result.finishedBy)
 	end
+	UiFont("regular.ttf", 20)
+	for _, line in ipairs(cashLines) do
+		UiTranslate(0, 28)
+		UiText(line)
+	end
+	UiFont("regular.ttf", 22)
 	UiTranslate(0, 40)
 	UiText("Returning to headquarters")
 	UiPop()

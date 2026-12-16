@@ -1,6 +1,8 @@
 # Career economy
 
-Proposed implementation for the [overnight handoff](ECONOMY_HANDOFF.md). This is a design, not a report of shipped features. It sets the policy for [plan §3](PLAN.md#3-add-career-tools-upgrades-and-valuables).
+Proposed implementation for the [overnight handoff](ECONOMY_HANDOFF.md).
+
+**Status (2026-12-15):** contract cash, rank cash, HQ catch-up and the capacity shop are implemented and pass the offline tests (`tools/tests/test_economy.py`). None of it has been run in game; see [A100–A103](assumptions/economy.md). It sets the policy for [plan §3](PLAN.md#3-add-career-tools-upgrades-and-valuables).
 
 ## What the player experiences
 

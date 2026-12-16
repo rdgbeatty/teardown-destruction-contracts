@@ -66,3 +66,7 @@ For scene edits also run `"$V" tools/career_scene.py --check` with local imports
 2. Replay Marina. Collect the painting and abort. Expect $35 and no second painting. Improve the first job to perfect for another $25. Repeat for $0. Check that the original campaign save is untouched.
 3. Collect a new find on each pilot map. Verify the approach, clue, highlight and count, then replay and check that removal leaves objectives unchanged.
 4. In co-op, try a guest purchase, then a host purchase. Verify one debit, one shared starting allocation and no extra stock after reconnect. Inspect UI scaling, controller navigation and stale price feedback.
+
+## Progress log
+
+- 2026-12-15 · Milestones 1–3 (offline green): `scripts/economy.lua` (payout table, settlement, HQ catch-up, offers, purchase), wired into `job.lua`, `office.lua`, `supplies.lua`, `hud.lua`, `office-ui.lua`, `terminal.lua`. Tests: `tools/tests/test_economy.py`. Engine rows: [A100–A103](assumptions/economy.md). Not run in game.
