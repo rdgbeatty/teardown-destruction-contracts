@@ -1,10 +1,48 @@
-# Handoff: state as of 2026-12-15
+# Handoff: state as of 2026-12-16
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 `docs/missions/`) and the milestone plan is in `docs/PLAN.md`.
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
+
+## Job 7 built offline; job 8 needs design calls (2026-12-16)
+
+**Job 7 `marinaboatdoor` is playable in the career (commit 28886ac). It has not been run in game.**
+It is built on the stock Boathouse at West Point Marina:
+
+- cut a 3 m water door through the red frontage;
+- take the jointed hanging frame down;
+- keep a launch channel clear down the slipway;
+- float the stock small motorboat to a berth west of the slipway;
+- clear the repair bay and walkways to 85%.
+
+The bonus is the boat delivered with its hull intact.
+
+The survey read the map's heightmap offline (slipway, walkways, deep water) and the
+stock voxscripts (walls, roof). It changed the brief in five places. They are listed
+under "As built" in [marinaboatdoor.md](missions/marinaboatdoor.md); confirm or revert
+each. Engine beliefs are A120–A129 in
+[job-marinaboatdoor.md](assumptions/job-marinaboatdoor.md).
+
+`career_scene.py` gained an `inline` edit. It expands a BUILT-IN prefab at build time,
+so a job can tag a stock vehicle. Generated `marinaboatdoor.xml` is git-ignored; rebuild
+it with `python3 tools/career_scene.py marinaboatdoor.xml`.
+
+**Playtest job 7** (a record with jobs 1–6 done, for example via `run_ingame.py jobs --jobs marinaboatdoor`):
+1. The job loads with no error and the arrival is on the apron facing the Boathouse door.
+2. The HUD shows Water door blocked, Hanging frame 0.9 m, Launch channel (cradle cell
+   blocked or open: A129) and the boat's distance to the berth.
+3. Cut the frontage above the stock hole with the torch: does 20 + 15 fuel do it (A124)?
+4. Drop the frame into the slip: floating wood should block the channel (A128).
+5. Drive the boat down the slipway, through the door, into the berth, and step off. The
+   Boat row should turn green within a few seconds (A126, A127).
+6. Clear the walkways and bay, then hand in: 6 points, 8 with an undamaged hull.
+
+**Job 8 `rockfishline` is not built.** Hollowrock Island is imported (local, git-ignored).
+The survey is in [rockfishline.md](missions/rockfishline.md). The brief's rollers do not
+exist on the map, and recovering them is the core of the job. Deciding what replaces
+them is a design call for you. Jobs 9–20 remain stubs; 10, 11 and 13 have surveys.
 
 ## Morning handoff: overnight economy session (2026-12-15/16)
 
