@@ -1,4 +1,6 @@
 -- mallaisle: see docs/missions/mallaisle.md. Job layer: mallaisle-site.xml.
+-- The target is the stock pallet rack and the clutter in the stock room;
+-- the layer adds the triggers, the cart, the bay tape and the cabinet.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.mallaisle = {
 	sceneId = "demolitioncareermallaisle",
@@ -6,19 +8,16 @@ CareerCatalog.mallaisle = {
 	title = "The Evertides Mall",
 	sender = "Evertides Grocery",
 	subject = "Aisle six is moving",
-	message = "We are merging two aisles in the grocery stock room. Take out the two marked shelf runs and open a cart route from the doorway, through both runs and around the pillar, to the new end bay. Then park our orange stock cart inside the yellow outline.",
-	instructions = "Shelving and cartons piled above knee height on a run still count, and debris in the corners blocks the cart route. Keep the cart clear of falling shelves. Shells are in the red cabinet by the door.",
+	message = "We are merging the two aisles of the grocery stock room. Take down the pallet rack that splits the west side, and open a cart route from the doorway through where it stood to the new end bay at the back. Then park our orange stock cart inside the yellow outline.",
+	instructions = "The rack is steel: cut or shoot its uprights, and anything left piled above 0.6 m still counts. The pallet trucks, the tank and the fallen crates block the route until they are moved; the tank spills when broken. The forklift parked by the pillar can help. Shells are in the red cabinet by the door.",
 	earnedTools = true,
 	supplies = {
 		{ tag = "dc_mall_shells", name = "Shell cabinet", items = { shotgun = 6 } },
 	},
 	awards = {
 		{ name = "Merge the aisles", required = true, points = 5, conditions = {
-			{ kind = "footprint", name = "Shelf run A", zone = "dc_mall_run_a", ground = "dc_mall_floor_a",
-				cutoff = 0.4, share = 0.8, cell = 0.25 },
-			{ kind = "footprint", name = "Shelf run B", zone = "dc_mall_run_b", ground = "dc_mall_floor_b",
-				cutoff = 0.4, share = 0.8, cell = 0.25 },
-			{ kind = "lane", name = "Cart dogleg", cells = "dc_mall_lane", width = 2, headroom = 2 },
+			{ kind = "height", name = "Pallet rack", zone = "dc_mall_rack_zone", ground = "dc_mall_rack_floor", limit = 0.6 },
+			{ kind = "lane", name = "Cart route", cells = "dc_mall_lane", width = 2, headroom = 2 },
 		} },
 		{ name = "Park the stock cart", required = false, points = 2, conditions = {
 			-- Points are in the cart body's frame (mallaisle-site.xml): the four

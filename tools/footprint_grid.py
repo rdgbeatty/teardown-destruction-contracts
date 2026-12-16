@@ -31,7 +31,7 @@ written into it in layer coordinates.
 Usage:
     python3 tools/footprint_grid.py villaglass             # rewrite villaglass-site.xml
     python3 tools/footprint_grid.py villaglass --check     # exit 1 if a grid is stale
-    python3 tools/footprint_grid.py mallaisle --layer mall-aisle-site.xml
+    python3 tools/footprint_grid.py cullbus --layer other-site.xml   # another layer file
 """
 
 import math

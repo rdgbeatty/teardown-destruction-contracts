@@ -1,5 +1,5 @@
 **05 · Aisle six is moving** — The Evertides Mall · `mallaisle`  
-The grocery tenant is merging two aisles. Use `grocery_store` and two nearby `shelf_row` runs. Give the player a stock cart and a visible parking outline at the far end.  
-**Required +5.** Clear 80% of each marked shelf run above 0.4 m and open a continuous 2 × 2 m dogleg between them. Loose shelving left around the corner can block the turn.  
-**Bonus +2.** Park the intact tagged cart in the new end bay.  
-**Supply.** One 6-shell refill at the store entrance. Choose shelving the sledge or base shotgun can remove.
+The grocery tenant is merging the two aisles of its stock room (the `loading bay` behind `grocery_store`). Every target is official map geometry: the stock pallet rack, its crates, the pallet trucks and the liquid tank stay where the map has them. The job layer adds only the triggers, the orange stock cart, the parking-bay tape, a shell cabinet and the arrival (reworked 2026-12-15: the old layer removed the rack, pallets, trucks, a tank and the forklift and built two wooden shelf runs instead).  
+**Required +5.** Take the steel pallet rack that splits the west side (x -22.9..-17.5, z 46.7..47.8, 3.3 m) and its crates down to 0.6 m, and open a continuous 2 × 2 m cart route from the doorway, past the east pallet truck, west along the dock wall, and north through the west truck, the tank and the rack line to the back aisle.  
+**Bonus +2.** Park the intact stock cart in the end bay in front of the back rack.  
+**Supply.** One 6-shell refill from the cabinet in the room's south-west corner. The rack is a static storage-shelf voxbox, very likely metal: the torch or shotgun cuts its uprights, not the sledge. The parked electric forklift can shift the trucks and the tank.

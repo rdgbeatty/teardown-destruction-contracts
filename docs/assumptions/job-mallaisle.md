@@ -1,5 +1,10 @@
 # Job 5 · mallaisle and the deliver kind (A50 to A59)
 
+The deliver-kind rows still hold. A54 was written for the first layer's
+shelf-run dogleg; since 2026-12-15 job 5 targets the stock rack and room
+(A94 in [stock-rework.md](stock-rework.md)), and the cart's route is the new
+2 m cart route.
+
 | ID | Assumption | Status | Evidence | Test | Relied on by |
 | --- | --- | --- | --- | --- | --- |
 | A50 | A dynamic body's frame is its `<body>` element: (a) `GetBodyTransform` at init returns the authored pos; (b) a child voxbox's `GetShapeLocalTransform` pos is its authored pos; (c) after the body tumbles, `TransformToParentPoint(GetBodyTransform(b), p)` maps a body-local point onto the matching shape's world position, and `QuatRotateVec(rot, up)` agrees with it. | Verified 2026-12-02 | run 20261202-081131: probes A50a, A50b, A50c | probe `A50a`/`A50b`/`A50c` (`probes/deliver_cart.xml`) | `deliver` extremities and tilt; mallaisle cart points |
