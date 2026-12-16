@@ -2,6 +2,8 @@
 # Build with: python3 tools/career_scene.py marina.xml
 # Job 7 (marinaboatdoor) will need its own scene file and spec; gate the
 # marina-yard.xml instance to job 1 then (docs/missions/implementation.md, step 2).
+from _finds import find_edits
+
 SCENE = {
     "file": "marina.xml",
     "map": "westpointmarina",
@@ -18,6 +20,8 @@ SCENE = {
         # stands; nothing is removed for it. The arrival spawn and job layer are
         # appended at the scene root in world coordinates (marina-yard.xml). The
         # multiplayer group is kept, as in the original hand-made copy.
+        # Career finds on loose stock props, shared with later jobs on this map.
+        *find_edits("westpointmarina"),
         {"append": [
             '<spawnpoint name="Harbour park arrival" pos="-51.8 10.9 -7.4" rot="0 50 0"/>',
             '<instance file="MOD/marina-yard.xml"/>',

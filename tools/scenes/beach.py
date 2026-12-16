@@ -2,6 +2,8 @@
 # Build with: python3 tools/career_scene.py beach.xml
 # The target (the bungalow's sun deck: its shade, furniture and screens) stays
 # as the map has it; this spec only tags the stock seals. See beach-shade.xml.
+from _finds import find_edits
+
 SCENE = {
     "file": "beach.xml",
     "map": "muratoribeach",
@@ -17,6 +19,8 @@ SCENE = {
         # second carries the shade beam).
         {"tag": r'<voxbox pos="7\.2 3\.2 -3\.3" rot="180\.0 180\.0 90\.0" size="36 3 3" ', "tags": "dc_beach_post"},
         {"tag": r'<voxbox pos="7\.2 -1\.6 -7\.3" rot="0\.0 -360\.0 90\.0" size="84 3 3" ', "tags": "dc_beach_post"},
+        # Career finds on loose stock props, shared with later jobs on this map.
+        *find_edits("muratoribeach"),
         {"append": [
             # On the bungalow veranda (y 5.5) at the top of the deck stair, facing
             # east toward the sun deck.

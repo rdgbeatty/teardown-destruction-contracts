@@ -34,6 +34,12 @@ game update that moves things fails loudly instead of silently.
         instead (a whole stock structure), skipping shapes inside a <compound>,
         whose tags the game does not find (A61). Tagging one such shape fails. Lets a job measure or seal official
         geometry where it stands (docs/assumptions/stock-structures.md).
+    {"find": pattern, "id": id, "value": cash, "name": description}   # wraps
+        the one loose prop vox (prop="true") opening on the matched line in a
+        dynamic <body tags="valuable=<id> value=<cash>" desc=<name>>, as the stock
+        Marina painting is declared, so the career's valuables code finds it.
+        Refuses a vox inside a <body> or <compound>, or one with a <joint>,
+        <vox> or <body> inside it. Finds are listed in tools/scenes/_finds.py.
 
 Remove the stock controllers that conflict with the career (sandbox.lua, the
 map's main.lua, alarms, ammo pickups and deathmatch spawns in the
@@ -67,6 +73,8 @@ class SpecError(Exception):
 
 
 def load_specs():
+    if SPECS not in sys.path:
+        sys.path.insert(0, SPECS)  # shared spec helpers such as _finds.py
     specs = {}
     for path in sorted(glob.glob(os.path.join(SPECS, "*.py"))):
         name = os.path.splitext(os.path.basename(path))[0]
@@ -151,6 +159,43 @@ def tag_line(lines, index, tags):
     return add_tags(lines[index], tags)
 
 
+def ancestors(lines, index):
+    """The opening lines of the elements enclosing lines[index], innermost first,
+    found from indentation."""
+    def indent(line):
+        return len(line) - len(line.lstrip())
+    level = indent(lines[index])
+    found = []
+    for i in range(index - 1, -1, -1):
+        line = lines[i]
+        if line.strip() and indent(line) < level:
+            level = indent(line)
+            found.append(line)
+    return found
+
+
+def wrap_find(lines, index, edit):
+    line = lines[index]
+    if not re.match(r"\s*<vox\b", line) or 'prop="true"' not in line:
+        raise SpecError("a find must be a loose prop vox (prop=\"true\"): line %d" % (index + 1))
+    for parent in ancestors(lines, index):
+        if re.match(r"\s*<(body|compound)\b", parent):
+            raise SpecError("the find on line %d is inside a <body> or <compound>" % (index + 1))
+    end = block_end(lines, index)
+    for inner in lines[index + 1:end]:
+        if re.match(r"\s*<(joint|vox|voxbox|body)\b", inner):
+            raise SpecError("the find on line %d holds a joint or another shape" % (index + 1))
+    if not re.fullmatch(r"[a-z0-9_]+", edit["id"]) or not isinstance(edit["value"], int) or edit["value"] <= 0:
+        raise SpecError("bad find id or value: %r" % (edit,))
+    if '"' in edit["name"] or "<" in edit["name"]:
+        raise SpecError("bad find name: %r" % (edit,))
+    indent = line[: len(line) - len(line.lstrip())]
+    vox = re.sub(r'\s+desc="[^"]*"', "", line).replace('prop="true"', 'prop="false"')
+    opening = indent + '<body tags="valuable=%s value=%d" dynamic="true" desc="%s">' % (
+        edit["id"], edit["value"], edit["name"])
+    return lines[:index] + [opening, vox] + lines[index + 1:end + 1] + [indent + "</body>"] + lines[end + 1:]
+
+
 def apply_edit(lines, edit):
     if "remove_line" in edit:
         found = matches(lines, edit["remove_line"])
@@ -192,6 +237,10 @@ def apply_edit(lines, edit):
             for index in shapes:
                 result[index] = tag_line(result, index, edit["tags"])
         return result
+    if "find" in edit:
+        found = matches(lines, edit["find"])
+        expect(found, 1, edit)
+        return wrap_find(lines, found[0], edit)
     if "append" in edit:
         found = matches(lines, r"^</scene>\s*$")
         expect(found, 1, edit)

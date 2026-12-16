@@ -319,7 +319,7 @@ local function draw(contract)
 	end
 
 	local supplies = shared.supplies or {}
-	local height = shared.jobError and 172 or (88 + #rows * 28 + #supplies * 22)
+	local height = shared.jobError and 172 or (88 + #rows * 28 + (#supplies + (shared.finds and 1 or 0)) * 22)
 	UiPush()
 	UiTranslate(27, 28)
 	UiAlign("left top")
@@ -337,6 +337,11 @@ local function draw(contract)
 		end
 		for _, line in ipairs(supplies) do
 			officeText(17, y, 16, line, false, true)
+			y = y + 22
+		end
+		if shared.finds then
+			officeText(17, y, 16, string.format("Finds on this site: %d of %d left", shared.finds.left,
+				shared.finds.total), false, true)
 			y = y + 22
 		end
 		local hint = shared.jobHint

@@ -13,8 +13,8 @@
 -- Shared: shared.jobError, shared.jobHint, shared.result, shared.autoFinishIn,
 -- shared.finishHold, and the objective snapshot (shared.awards, shared.markers,
 -- shared.requirementsMet, shared.allPass, shared.requiredLost).
-assert(Contracts and CareerRecord and Economy and Objectives and Supplies and Crew and Valuables and Transition and DebugLog,
-	"job.lua: include contracts, record, economy, objectives, supplies, crew, valuables, transition and debuglog first")
+assert(Contracts and CareerRecord and Economy and Finds and Objectives and Supplies and Crew and Valuables and Transition and DebugLog,
+	"job.lua: include contracts, record, economy, finds, objectives, supplies, crew, valuables, transition and debuglog first")
 local contractPlayable = Contracts.playable
 local readCareerRecord = CareerRecord.read
 local writeCareerRecord = CareerRecord.write
@@ -125,6 +125,16 @@ local function finish(early)
 	end
 end
 
+-- The HUD's find count for this map (shared.finds = { left, total }).
+local function publishFinds()
+	local record = readCareerRecord()
+	local left, total = 0, 0
+	if record then
+		left, total = Finds.remaining(record, server.contractId)
+	end
+	shared.finds = total > 0 and { left = left, total = total } or nil
+end
+
 local function abort()
 	if not Transition.pending() and not shared.result then
 		Transition.toOffice()
@@ -152,6 +162,7 @@ local function init(contractId, contract, recordError)
 		Supplies.load(contract)
 	end
 	Valuables.load()
+	publishFinds()
 	if shared.jobError then
 		DebugPrint("Demolition Career: " .. shared.jobError)
 	end
@@ -168,7 +179,9 @@ local function handleInteractions(dt)
 		if state and canInteract(player) and InputPressed("interact", player) then
 			if body ~= 0 and body == server.abortPost and IsPlayerHost(player) then
 				abortRequested = true
-			elseif not Valuables.take(player, body) then
+			elseif Valuables.take(player, body) then
+				publishFinds()
+			else
 				Supplies.use(player, body, state)
 			end
 		end

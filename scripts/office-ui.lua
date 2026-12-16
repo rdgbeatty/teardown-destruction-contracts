@@ -66,6 +66,7 @@ local function mailState(id)
 		bonusCash = GetInt(prefix .. "bonuscash"),
 		finds = GetInt(prefix .. "finds"),
 		findsTotal = GetInt(prefix .. "findstotal"),
+		clue = GetString(prefix .. "clue"),
 	}
 end
 
@@ -115,8 +116,11 @@ local function drawBriefing(id, read, briefingHint)
 	end
 	y = y + 4 + officeText(x, y + 4, 18, cashLine(state), true, true)
 	if state.findsTotal > 0 then
-		officeText(x, y + 2, 17, string.format("Finds on this site: %d of %d still to collect",
-			state.finds, state.findsTotal), false, true)
+		local finds = string.format("Finds on this site: %d of %d still to collect", state.finds, state.findsTotal)
+		if state.clue ~= "" then
+			finds = finds .. "  •  " .. state.clue
+		end
+		officeText(x, y + 2, 17, finds, false, true)
 	end
 	UiPop()
 

@@ -14,6 +14,7 @@
 #include "mission-files.lua"
 #include "record.lua"
 #include "economy.lua"
+#include "finds.lua"
 #include "objectives.lua"
 #include "condition-files.lua"
 #include "office-ui.lua"

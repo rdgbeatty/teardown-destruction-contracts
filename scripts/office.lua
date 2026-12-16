@@ -13,8 +13,8 @@
 -- shared.shopViewers[player] = { row, quote } while on the Equipment tab (co-op).
 -- Client state: client.inbox, client.selected, client.page, client.tab,
 -- client.shop (solo pause inbox).
-assert(Contracts and CareerRecord and Economy and OfficeUi and Transition and Crew and DebugLog,
-	"office.lua: include contracts, record, economy, office-ui, transition, crew and debuglog first")
+assert(Contracts and CareerRecord and Economy and Finds and OfficeUi and Transition and Crew and DebugLog,
+	"office.lua: include contracts, record, economy, finds, office-ui, transition, crew and debuglog first")
 local officeKey = Contracts.officeKey
 local contractOrder = Contracts.order
 local contracts = Contracts.catalog
@@ -103,6 +103,10 @@ local function publish()
 		local fee, bonus = Economy.outstanding(record, id)
 		SetInt(prefix .. "fee", fee, true)
 		SetInt(prefix .. "bonuscash", bonus, true)
+		local left, total, clue = Finds.remaining(record, id)
+		SetInt(prefix .. "finds", left, true)
+		SetInt(prefix .. "findstotal", total, true)
+		SetString(prefix .. "clue", clue or "", true)
 	end
 	SetInt(officeKey .. "mail.count", count, true)
 end
