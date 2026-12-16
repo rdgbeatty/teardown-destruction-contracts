@@ -40,6 +40,14 @@ STOCK = {
         {"kind": "voxbox", "tags": {"dc_lee_keep": ""}, "pos": [-76.79, 5.6, 60.3], "voxels": 387,
          "box": ([-76.79, 5.6, 60.3], [-72.07, 8.3, 61.4])},       # fish_sign vox
     ],
+    # Job 4, tools/scenes/villaglass.py: the four planter_5 props on the kept
+    # mid_1 table row (layer frame: Villa Gordon's "Everything" group). They are vox props;
+    # "voxbox" is the mock engine's one shape kind.
+    "villaglass-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_villa_keep": ""}, "pos": [x0, 28.1, 78.6], "voxels": 245,
+         "box": ([x0, 28.1, 78.6], [x0 + 1.3, 29.3, 79.4])}
+        for x0 in (54.4, 55.7, 57.8, 59.1)
+    ],
 }
 
 

@@ -1,5 +1,10 @@
 # Job 4 · villaglass and the footprint kind (A40 to A49)
 
+The footprint-kind rows (A40 to A46) still hold for the kind. The job-specific
+rows were written for the first, contract-built planting bay; since 2026-12-15
+job 4 surveys the stock greenhouse tables, which is A93 in
+[stock-rework.md](stock-rework.md).
+
 The footprint kind tiles its marked area with thin box triggers (one per
 0.25 m cell, written into the job layer by `tools/footprint_grid.py`) and
 tests each with `IsTriggerEmpty(column, true)`, the stock demolition filter

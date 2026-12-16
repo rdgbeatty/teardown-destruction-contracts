@@ -48,4 +48,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 6 · cullbus (A60 to A69)](assumptions/job-cullbus.md) | A60, A61, A62, A63, A64, A65, A66 |
 | [Stock structures (A70 to A79)](assumptions/stock-structures.md) | A70, A71, A72, A73, A74, A75, A76, A77, A78, A79 |
 | [Rubble height and instant feedback (A80 to A89)](assumptions/rubble-height.md) | A80, A81, A82, A83, A84, A85, A86, A87, A88, A89 |
-| [Stock-target rework of jobs 1 to 5 (A90 to A99)](assumptions/stock-rework.md) | A90, A91, A92 |
+| [Stock-target rework of jobs 1 to 5 (A90 to A99)](assumptions/stock-rework.md) | A90 to A93 |

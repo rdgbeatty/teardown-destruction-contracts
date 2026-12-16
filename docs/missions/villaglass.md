@@ -1,5 +1,5 @@
 **04 · Glass allowance** — Villa Gordon · `villaglass`  
-The estate wants the marked side of the `Greenhouse` stripped while its gardener keeps working in the other half. Falling frames can cover ground the crew has already cleared.  
-**Required +4.** Clear 75% of the marked planting-bay footprint above 0.4 m and take the marked dividing screen below 1 m.  
-**Bonus +2.** Keep all three marked panes on the retained side intact.  
-**Supply.** One 10-fuel refill at the garden entrance. The sledge works on the glazing and timber.
+The estate wants new beds in the north half of the stock `Greenhouse` while its gardener keeps the south half. Every target is official map geometry: the north half's tables, planters and pots stay where the map has them, and the job layer adds only the survey trigger and its footprint grid, a fuel cabinet and the arrival (reworked 2026-12-15: the old layer removed the north table rows and built benches, cold frames, glazed racks, a dividing screen and gold panes in their place).  
+**Required +4.** Clear 85% of the north beds (x 49.6..68.4, z 84.4..92.8 in the map's "Everything" frame: ten 3 × 1 m tables in four rows, with their plants and planters) above 0.4 m. The survey stops at 0.9 m, under the greenhouse's static glazed rib, so standing tables count and the plants on them count once they fall. Anything knocked to the floor in the beds counts again.  
+**Bonus +2.** Keep the four planters on the kept middle table (mid_1, just south of the aisle) intact and in place (stock props tagged by the scene spec).  
+**Supply.** One 10-fuel refill from the cabinet by the west door. The tables are wood and every piece of furniture is a prop, so the sledge and hauling out by the west door both work.
