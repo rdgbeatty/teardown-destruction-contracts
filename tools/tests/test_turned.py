@@ -130,7 +130,7 @@ def test_contract_grids():
         contract = os.path.basename(mission)[:-4]
         if not footprint_grid.footprint_conditions(contract):
             continue
-        layer = contract + "-site.xml"
+        layer = footprint_grid.layer_name(contract)
         new, old = footprint_grid.render(contract, layer)
         check(new == old, "%s: %s grid is current" % (contract, layer))
 

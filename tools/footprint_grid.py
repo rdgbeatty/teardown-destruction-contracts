@@ -57,6 +57,14 @@ class GridError(Exception):
     pass
 
 
+# Jobs 1 and 2 keep their original layer names; every later job is <id>-site.xml.
+LAYERS = {"marinaclearance": "marina-yard.xml", "beachshade": "beach-shade.xml"}
+
+
+def layer_name(contract_id):
+    return LAYERS.get(contract_id, contract_id + "-site.xml")
+
+
 def footprint_conditions(contract_id):
     """The footprint conditions of a contract, as Python dicts."""
     path = os.path.join(ROOT, "scripts", "missions", contract_id + ".lua")
@@ -231,7 +239,7 @@ def main(args):
     if len(names) != 1:
         sys.exit(__doc__)
     contract_id = names[0]
-    layer = layer or contract_id + "-site.xml"
+    layer = layer or layer_name(contract_id)
     try:
         new, old = render(contract_id, layer)
     except GridError as error:

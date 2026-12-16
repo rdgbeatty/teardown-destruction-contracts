@@ -1,6 +1,6 @@
 # Demolition Career missions 2 through 20
 
-Keep **Make room at the dock** (`marinaclearance`) as mission 1. Its service shed and kiosk pay two required points, and its timber rack pays one optional point. Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
+Keep **Make room at the dock** (`marinaclearance`) as mission 1. Since 2026-12-15 it targets the stock picnic shed in the harbour park: the shed pays two required points and a cleared shed floor one optional point ([spec](missions/marinaclearance.md)). Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
 
 **Design rules (2026-12-02, rubble corrected 2026-12-05).** A large pile of rubble must be destroyed; small scattered pieces count as destroyed. It is measured by pile height (HANDOFF.md, "Rubble: measure by pile height"; `scripts/measure.lua`). Leave a reasonable margin, as jobs 1 and 2 do. Size maps and targets for a crew of four, who bring four times the destructive power. The job specs have not been revised for this yet.
 
@@ -21,6 +21,7 @@ Each **required** award is paid as a bundle if all its conditions pass. Each **b
 
 ### First contracts
 
+- [01 · Make room at the dock](missions/marinaclearance.md) — West Point Marina · `marinaclearance`
 - [02 · Last shade of summer](missions/beachshade.md) — Muratori Beach · `beachshade`
 - [03 · Gone fishing](missions/leeboatslot.md) — Lee Chemicals · `leeboatslot`
 - [04 · Glass allowance](missions/villaglass.md) — Villa Gordon · `villaglass`

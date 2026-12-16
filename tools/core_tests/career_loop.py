@@ -1,6 +1,6 @@
 """Core tests: the solo office -> job -> office loop (a worked job test) and Marina."""
 
-from harness import Engine, RECORD, check, job, office, start
+from harness import Engine, RECORD, check, job, occupy_footprint, office, set_footprint_share, start
 
 
 def test_solo_loop():
@@ -113,24 +113,40 @@ def test_solo_loop():
           "an unbuilt contract can be read but not launched")
 
 
+def marina_site(registry=None):
+    """Job 1 with its starting geometry: the stock picnic shed's ridge 5.3 m
+    above its floor and every column of the shed floor occupied."""
+    marina = job({} if registry is None else registry, "marinaclearance", "marina-yard.xml")
+    marina.e.occupied[marina.handle("dc_shed_zone")] = 16.3
+    occupy_footprint(marina, "dc_shed_floor")
+    start(marina)
+    return marina
+
+
 def test_marina_regression():
     print("Marina regression")
-    marina = job({}, "marinaclearance", "marina-yard.xml")
-    for tag in ("dc_shed_zone", "dc_kiosk_zone", "dc_rack_zone"):
-        marina.e.occupied[marina.handle(tag)] = 9.0
-    start(marina)
+    marina = marina_site()
     check(marina.lua.globals().shared.jobError is None, "Marina loads (%s)" % marina.lua.globals().shared.jobError)
-    marina.e.occupied[marina.handle("dc_shed_zone")] = 7.0
-    marina.e.occupied[marina.handle("dc_kiosk_zone")] = None
+    marina.tick()
+    check(marina.e.tools["0:sledge"] is True and marina.e.tools["0:blowtorch"] is False, "job 1 uses the starter kit")
+    marina.e.occupied[marina.handle("dc_shed_zone")] = 12.0
+    marina.finish()
+    check(marina.lua.globals().shared.result is None, "the shed standing 1 m above its floor blocks the handoff")
+    marina.e.occupied[marina.handle("dc_shed_zone")] = 11.7
+    set_footprint_share(marina, "dc_shed_floor", 0.85)
     marina.finish()
     result = marina.lua.globals().shared.result
-    check(result is not None and result.points == 2, "two required targets pay 2")
+    check(result is not None and result.points == 2, "the shed down to 0.7 m pays the 2 required points")
+
+    clean = marina_site()
+    clean.e.occupied[clean.handle("dc_shed_zone")] = 11.3
+    set_footprint_share(clean, "dc_shed_floor", 0.9)
+    clean.finish()
+    result = clean.lua.globals().shared.result
+    check(result is not None and result.points == 3, "a cleared shed floor adds the bonus point")
 
     # The runner's abort request leaves a solo job like the pause menu does.
-    aborted = job({}, "marinaclearance", "marina-yard.xml")
-    for tag in ("dc_shed_zone", "dc_kiosk_zone", "dc_rack_zone"):
-        aborted.e.occupied[aborted.handle(tag)] = 9.0
-    start(aborted)
+    aborted = marina_site()
     aborted.e.reg["level.democareer.job.request"] = "abort"
     aborted.tick()
     check(aborted.e.started is not None and aborted.e.started[1] == "demolitioncareerhq",
