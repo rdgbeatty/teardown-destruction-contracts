@@ -65,7 +65,7 @@ def check_layer(job, layer, heights, allowed_builders):
         if stock:
             check(inside(stock[0], stock[1], [zone["lower"][0], -999, zone["lower"][2]], zone["upper"]),
                   "%s: %s holds its stock target" % (job, zone_tag))
-    for seal in stock_tags.STOCK.get(layer, []):
+    for seal in [s for s in stock_tags.STOCK.get(layer, []) if not s.get("item")]:
         name = list(seal["tags"])[0]
         check(not any(overlaps(seal["box"][0], seal["box"][1], v["lower"], v["upper"]) for v in volumes),
               "%s: the stock seal %s at %s is outside every work volume" % (job, name, seal["box"][0]))

@@ -133,7 +133,7 @@ def launch_steps(contracts=None):
 
 # Minimum required points per job (docs/missions/score-and-supplies.md); other jobs count 1.
 REQUIRED_POINTS = {"marinaclearance": 2, "beachshade": 3, "leeboatslot": 4, "villaglass": 4,
-                   "mallaisle": 5, "cullbus": 5}
+                   "mallaisle": 5, "cullbus": 5, "marinaboatdoor": 6}
 
 
 def fixture_record(contracts):

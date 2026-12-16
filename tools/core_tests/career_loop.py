@@ -100,16 +100,25 @@ def test_solo_loop():
     check(back.e.started is not None and back.e.started[1] == "demolitioncareerleeboatslot",
           "job 3 launches from the HQ")
 
-    # A catalog stub (job 7) can be read once unlocked but not launched.
+    # Job 7 launches once job 6 is done; a catalog stub (job 8) can be read once
+    # unlocked but not launched.
     unlocked = ";".join("best.%s=1" % i for i in ("beachshade", "cullbus", "leeboatslot", "mallaisle",
                                                    "marinaclearance", "villaglass"))
-    stub = office({RECORD: "1;" + unlocked})
+    built = office({RECORD: "1;" + unlocked})
+    built.e.screen = 2
+    built.e.reg["level.democareer.office.request"] = "read:marinaboatdoor"
+    built.tick()
+    built.e.reg["level.democareer.office.request"] = "launch:marinaboatdoor"
+    built.tick()
+    check(built.e.started is not None and built.e.started[1] == "demolitioncareermarinaboatdoor"
+          and built.e.started[2] == "MOD/marinaboatdoor.xml", "job 7 launches the Boathouse scene")
+    stub = office({RECORD: "1;" + unlocked + ";best.marinaboatdoor=1"})
     stub.e.screen = 2
-    stub.e.reg["level.democareer.office.request"] = "read:marinaboatdoor"
+    stub.e.reg["level.democareer.office.request"] = "read:rockfishline"
     stub.tick()
-    stub.e.reg["level.democareer.office.request"] = "launch:marinaboatdoor"
+    stub.e.reg["level.democareer.office.request"] = "launch:rockfishline"
     stub.tick()
-    check("mail.marinaboatdoor=1" in stub.reg(RECORD) and stub.e.started is None,
+    check("mail.rockfishline=1" in stub.reg(RECORD) and stub.e.started is None,
           "an unbuilt contract can be read but not launched")
 
 

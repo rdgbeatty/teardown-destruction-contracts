@@ -51,3 +51,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Stock-target rework of jobs 1 to 5 (A90 to A99)](assumptions/stock-rework.md) | A90 to A94 |
 | [Career economy (A100 to A109)](assumptions/economy.md) | A100 to A106 |
 | [Seeded fires and drive circuits (A110 to A119)](assumptions/kinds-fire-circuit.md) | A110 to A114 |
+| [Job 7 · marinaboatdoor (A120 to A129)](assumptions/job-marinaboatdoor.md) | A120 to A129 |

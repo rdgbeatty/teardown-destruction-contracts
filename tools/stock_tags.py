@@ -11,6 +11,15 @@ checks (seals outside every measured volume); it is not passed to the mock.
 """
 
 STOCK = {
+    # Job 7, tools/scenes/marinaboatdoor.py: the stock small motorboat on the
+    # Boathouse slipway, inlined from its prefab with its body and hull tagged.
+    # Not seals: "item" leaves them out of the seal layout checks.
+    "marinaboatdoor-site.xml": [
+        {"kind": "body", "tags": {"dc_mbd_boat": ""}, "pos": [47.05, 2.41, 40.14], "item": True,
+         "box": ([46.0, 0.85, 37.07], [48.3, 4.14, 42.5])},
+        {"kind": "voxbox", "tags": {"dc_mbd_hull": ""}, "pos": [47.2, 1.74, 40.06], "voxels": 2866, "item": True,
+         "box": ([46.0, 0.85, 37.07], [48.3, 4.14, 42.5])},  # motorboat_small_blue_light.vox, 2866 voxels
+    ],
     # Job 6, tools/scenes/cullbus.py.
     "cullbus-site.xml": [
         {"kind": "voxbox", "tags": {"dc_cullbus_sign": ""}, "pos": [-37.2, 12.3, -1.7], "voxels": 2 * 35 * 2,
@@ -54,5 +63,5 @@ STOCK = {
 def stand_ins(layer_file):
     """The stand-in entities for one job layer, without their layout boxes."""
     import os
-    return [{key: value for key, value in shape.items() if key != "box"}
+    return [{key: value for key, value in shape.items() if key not in ("box", "item")}
             for shape in STOCK.get(os.path.basename(layer_file), [])]

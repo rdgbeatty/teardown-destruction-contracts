@@ -40,6 +40,14 @@ game update that moves things fails loudly instead of silently.
         Marina painting is declared, so the career's valuables code finds it.
         Refuses a vox inside a <body> or <compound>, or one with a <joint>,
         <vox> or <body> inside it. Finds are listed in tools/scenes/_finds.py.
+    {"inline": pattern, "body": "dc_a", "vox": "dc_b"}   # replaces the one
+        self-closing BUILT-IN prefab <instance> on the matched line with the
+        prefab's content, so the job can tag a stock vehicle: a <group> at the
+        instance's pos and rot holding the children of the prefab's first
+        top-level element (A17; that element's own pos is ignored, as the
+        game places instances), with the tags added to its first <body> and to
+        that body's first <vox>. Read at build time, so the prefab stays out of
+        the repository. Assumption A120 (docs/assumptions/job-marinaboatdoor.md).
 
 Remove the stock controllers that conflict with the career (sandbox.lua, the
 map's main.lua, alarms, ammo pickups and deathmatch spawns in the
@@ -196,6 +204,44 @@ def wrap_find(lines, index, edit):
     return lines[:index] + [opening, vox] + lines[index + 1:end + 1] + [indent + "</body>"] + lines[end + 1:]
 
 
+def inline_prefab(lines, index, edit):
+    import xml.etree.ElementTree as ET
+    line = lines[index]
+    instance = re.match(r'(\s*)<instance\b(.*)/>\s*$', line)
+    if not instance:
+        raise SpecError("an inline must be a self-closing <instance>: line %d" % (index + 1))
+    attributes = dict(re.findall(r'(\w+)="([^"]*)"', instance.group(2)))
+    source = attributes.get("file", "")
+    if not source.startswith("BUILT-IN/prefab/"):
+        raise SpecError("an inline takes a BUILT-IN prefab: line %d" % (index + 1))
+    path = os.path.join(tdlua.DATA, "built-in", source[len("BUILT-IN/"):])
+    if not os.path.isfile(path):
+        raise SpecError("prefab not found: %s" % path)
+    root = ET.parse(path).getroot()
+    first = list(root)[0] if root.tag == "prefab" and len(root) else None
+    if first is None:
+        raise SpecError("empty prefab: %s" % source)
+    bodies = first.findall(".//body")
+    if not bodies or bodies[0].find("vox") is None:
+        raise SpecError("the prefab %s has no <body> with a <vox>" % source)
+    body, vox = bodies[0], bodies[0].find("vox")
+    for element, tags in ((body, edit["body"]), (vox, edit["vox"])):
+        have = (element.get("tags") or "").split()
+        element.set("tags", " ".join(have + [t for t in tags.split() if t not in have]))
+    indent = instance.group(1)
+    opening = indent + '<group name="inline=%s"' % source
+    for key in ("pos", "rot"):
+        if key in attributes:
+            opening += ' %s="%s"' % (key, attributes[key])
+    out = [opening + ">"]
+    for child in first:
+        ET.indent(child, space="\t", level=0)
+        text = ET.tostring(child, encoding="unicode").rstrip()
+        out.extend(indent + "\t" + part for part in text.split("\n"))
+    out.append(indent + "</group>")
+    return lines[:index] + out + lines[index + 1:]
+
+
 def apply_edit(lines, edit):
     if "remove_line" in edit:
         found = matches(lines, edit["remove_line"])
@@ -241,6 +287,10 @@ def apply_edit(lines, edit):
         found = matches(lines, edit["find"])
         expect(found, 1, edit)
         return wrap_find(lines, found[0], edit)
+    if "inline" in edit:
+        found = matches(lines, edit["inline"])
+        expect(found, 1, edit)
+        return inline_prefab(lines, found[0], edit)
     if "append" in edit:
         found = matches(lines, r"^</scene>\s*$")
         expect(found, 1, edit)

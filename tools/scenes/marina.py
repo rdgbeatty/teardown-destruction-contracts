@@ -1,7 +1,7 @@
 # Job 1 · marinaclearance · West Point Marina. Job layer: marina-yard.xml.
 # Build with: python3 tools/career_scene.py marina.xml
-# Job 7 (marinaboatdoor) will need its own scene file and spec; gate the
-# marina-yard.xml instance to job 1 then (docs/missions/implementation.md, step 2).
+# Job 7 (marinaboatdoor) has its own scene file, marinaboatdoor.xml, so
+# marina-yard.xml loads with job 1 only.
 from _finds import find_edits
 
 SCENE = {
