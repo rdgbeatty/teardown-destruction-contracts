@@ -50,3 +50,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Rubble height and instant feedback (A80 to A89)](assumptions/rubble-height.md) | A80, A81, A82, A83, A84, A85, A86, A87, A88, A89 |
 | [Stock-target rework of jobs 1 to 5 (A90 to A99)](assumptions/stock-rework.md) | A90 to A94 |
 | [Career economy (A100 to A109)](assumptions/economy.md) | A100 to A106 |
+| [Seeded fires and drive circuits (A110 to A119)](assumptions/kinds-fire-circuit.md) | A110 to A114 |

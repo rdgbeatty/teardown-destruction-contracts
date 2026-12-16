@@ -187,10 +187,11 @@ ObjectiveKinds.<kind> = {
 | `footprint` | `zone` (trigger tag, may span several boxes), `ground`, `cutoff` m, `share` 0–1, `cell` (default 0.25), `columns` (default `<zone>_column`) | Generated column triggers (§6) with anything in them at load (`Measure.top`) form the baseline. Counts the clear ones | cleared ≥ ceil(share × baseline). Load fails if the grid is missing, stale, over 2048 columns, or the baseline is empty. Logs `footprint: <name> baseline a of b columns, c to clear` |
 | `deliver` | `item` (exactly one body tag), `destination` (box trigger tag), `points` (≥2 body-local `{x,y,z}`), `dwell` s (default 2), `core`/`trim` (optional shape tags on the item), `tilt`° (optional), `place` (briefing name) | Every point inside the box, the body at rest (≤0.1 m/s, ≤0.2 rad/s), the core ≥95%, the trim within pose tolerance, the tilt; `tick` runs the dwell timer | all of these now and the dwell full. `permanentLoss` |
 | `bays` | `bays = { { name, short, lane, frames }, ... }` (≥2, the same list in each condition), `mode` `"open"`/`"spare"`, `frames` (seals per bay), `width`, `headroom`, `length` | Delegates to `lane` and `seal` | open: any bay's lane is clear. spare: the chosen spare bay keeps every frame |
+| `seededfire` | `zones` (as `fire`), `seeds` (location tag, each inside a zone) | Starts one fire per seed at load (`SpawnFire`), then as `fire` | 0 fires in its boxes. One condition per yard. A110, A111 unverified in game |
+| `circuit` | `vehicle` (exactly one tagged vehicle), `gates` (trigger tag `=1..n`), `park` (trigger tag), `place` (briefing name) | `tick`: the next gate counts when a player drives the vehicle into it; the completed drive latches; a replaced vehicle starts over | drive complete and the vehicle in the park box at rest (live). A112 to A114 unverified |
 
 Not in the framework yet, though later briefs ask for them: phases and ordered
-inspections, latched drive circuits and vehicle checkpoints, item reset
-interactions (job 7), scripted fire seeding, and multi-tick surveys with two
+inspections, item reset interactions (job 7), and multi-tick surveys with two
 passing sweeps. A job that needs one adds it as a new kind (new behaviour in
 a new file). If the core in `objectives.lua` or `job.lua` must change, write up
 the change instead of making it.

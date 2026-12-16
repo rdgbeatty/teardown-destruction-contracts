@@ -10,3 +10,5 @@
 #include "conditions/footprint.lua"
 #include "conditions/deliver.lua"
 #include "conditions/bays.lua"
+#include "conditions/seededfire.lua"
+#include "conditions/circuit.lua"

@@ -1,0 +1,17 @@
+<scene version="2.0.0">
+	<!-- seededfire and circuit kind probes (docs/assumptions/kinds-fire-circuit.md, A110 to A114).
+	     expect: A110 A112a A112b A112c A113
+	     A wooden pallet pad with a fire seed point, a stock electric forklift
+	     inside a parking trigger, and a gate trigger 6 m away. A114 (driving
+	     through gates in order) needs a player: drive the forklift into the
+	     gate and read the "A114 info" lines. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<voxbox pos="4 0 -4" size="20 2 20" template="wood"/>
+	<location tags="probe_fire_seed" pos="5 0.3 -3"/>
+	<instance pos="-4 0 -4" file="BUILT-IN/prefab/vehicle/land/forklift_small_yellow_electric.xml"/>
+	<trigger tags="probe_park" pos="-4 0 -4" type="box" size="5 3 6"/>
+	<trigger tags="probe_gate" pos="-4 0 -12" type="box" size="5 3 1"/>
+	<script file="MOD/scripts/assume/kinds/fire_circuit.lua"/>
+</scene>
