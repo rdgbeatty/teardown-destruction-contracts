@@ -1,5 +1,19 @@
-**20 · Hand back the factory** — Quilez Security · `quilezsignoff`  
-Recommission the safe factory from the receiving dock inward. Mark the receiving gates at `Low dock`, two production bays at `bd_safe_factory`, and a final collection pad at `bd_warehouse`. Picking where to put each load of rubble matters again when the finished test pallet comes back through the site.  
-**Required +12.** (1) Open two 3 × 3 m receiving gates while keeping both dock-edge seals. (2) Lower the marked machine-bay surround below 0.5 m and clear 95% of the adjoining assembly footprint above 0.3 m while retaining three press seals. (3) Use the supplied forklift to take the intact test pallet through both receiving checkpoints to the collection pad. Open the entire 3 × 3 m return route and extinguish all fires in the factory work bays. Reinspect both gates and both production bays at final handoff. Seed one contained work-bay fire at phase 2.  
-**Bonus +6.** Deliver the second, fragile stamp die intact to the pad and keep both warehouse-door seals.  
+**20 · Hand back the factory** — Quilez Security · `quilezsignoff`
+
+The last contract is a working acceptance test. Open receiving, strip two production bays and bring a test load back through the factory. Inspect in order. The forklift will need the space used to move scrap out.
+
+**Playtest target** · 30–40 min solo · 17–24 min with four · required work only
+
+**Required +12.** All of the following must pass at handoff.
+
+1. **Receiving.** Open two 3 × 3 m gates at `Low dock`. Empty the occupied receiving apron to 90% above 0.4 m and open the connecting turn. Retain both dock-edge seals. Inspect at the inner gate.
+2. **Production.** In `bd_safe_factory`, lower the machine-bay surround to 0.5 m. Clear 90% of its occupied equipment bed above 0.35 m and 95% of the separate assembly footprint above 0.3 m. Retain three press seals. Open the 3 × 3 m cross-aisle between bays. Seed a contained work-bay fire on phase entry. Extinguish all factory work-bay fires before inspection.
+3. **Collection.** Clear 90% of the occupied warehouse staging strip above 0.4 m. Carry the intact test pallet on the player-driven forklift through the inner then outer receiving checkpoint to the `bd_warehouse` pad. Open the full 3 × 3 m return route, including the warehouse turn. At collection reinspect both gates, both production bays, the apron, all routes, seals, pallet and fires.
+
+**Bonus +6.** Deliver the second, fragile stamp die intact to the pad and keep both warehouse-door seals.
+
 **Supply.** One 20-fuel and 3-wire allocation at receiving. The first inspection releases 3 bombs in the factory. The second releases 15 fuel and 2 wires at collection. Put the cabinets on the retained side of the travel route. Give the forklift a reachable replacement pad and reserve a second aisle for a player on foot.
+
+**Crew split.** Split receiving between the gates and apron while a fourth player clears the warehouse approach. During production, separate precision work by the press from clearing the equipment bed and assembly line.
+
+**Playtest.** Drive through empty, then move the pallet separately. Neither earns a crossing. Replace the forklift mid-trip and verify the pallet can be recovered. A late blockage at receiving must require cleanup without replaying a valid delivery.

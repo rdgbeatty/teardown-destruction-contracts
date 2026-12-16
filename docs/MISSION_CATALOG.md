@@ -2,7 +2,19 @@
 
 Keep **Make room at the dock** (`marinaclearance`) as mission 1. Since 2026-12-15 it targets the stock picnic shed in the harbour park: the shed pays two required points and a cleared shed floor one optional point ([spec](missions/marinaclearance.md)). Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
 
-**Design rules (2026-12-02, rubble corrected 2026-12-05).** A large pile of rubble must be destroyed; small scattered pieces count as destroyed. It is measured by pile height (HANDOFF.md, "Rubble: measure by pile height"; `scripts/measure.lua`). Leave a reasonable margin, as jobs 1 and 2 do. Size maps and targets for a crew of four, who bring four times the destructive power. The job specs have not been revised for this yet.
+## Pacing for jobs 7–20
+
+These are design targets for the first successful run on required work alone. The longer briefs respond to feedback that earlier jobs ended too quickly. Times still need playtesting.
+
+| Jobs | Solo | Four players | Main source of work |
+| --- | --- | --- | --- |
+| 7–11 | 15–22 min | 8–12 min | Strip several parts of one site and restore access |
+| 12–16 | 22–30 min | 12–17 min | Manage where debris lands across adjoining work areas |
+| 17–20 | 30–40 min | 17–24 min | Reopen a whole site and keep earlier work usable |
+
+**Use official map geometry.** Mark the existing structures and tag retained pieces in place. Never build replacement walls, stalls, cradles or other demolition targets. The [landmark audit](missions/landmark-audit.md) identifies starting points. The proposed subdivisions, salvage pieces and routes still need a scene survey. Where a feature is missing or fused to retained scenery, choose a nearby stock equivalent, document the substitution and preserve the amount and type of work. Stage movable stock cargo or vehicles where needed.
+
+**Size the work for both crews.** Give each crew member useful work from arrival. Keep every task possible in sequence for one player. Choose substantial, independently occupied areas. One collapse should leave other work to do. Count large rubble piles by height and forgive scattered scraps. Keep each area’s percentage separate. Survey full routes even where they start empty. Avoid padding with travel, waiting, repeated laps or hunting for fragments.
 
 The first jobs teach the difference between flattening a structure and opening a usable space. The middle jobs ask where the rubble will land and what can be salvaged. The final jobs ask the crew to reopen a working site while keeping several earlier clearances usable. Each numbered brief below supplies a stable save ID, an editor landmark, a primary acceptance test, one optional award, and a supply decision. Dimensions, tolerances, refill quantities and routes are first-playtest values.
 

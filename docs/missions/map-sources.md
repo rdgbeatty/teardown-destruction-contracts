@@ -1,6 +1,6 @@
 ## Map sources
 
-Use one editable base per location. Each linked scene ships in the game's built-in mods directory, and its sibling `info.txt` credits **Tuxedo Labs**. Backticked landmarks in the briefs are names to search in those scene files. Add contract-specific paint, targets, salvage props, vehicles and handoff posts on job layers. The official scenery supplies the work site. [Publisher's instructions for making a local copy](https://teardowngame.com/modding/)
+Use one editable base per location. Each linked scene ships in the game's built-in mods directory, and its sibling `info.txt` credits **Tuxedo Labs**. Backticked landmarks in the briefs are names to search in those scene files. Mark stock targets in place. Use job layers for paint, surveys, movable cargo, vehicles, supplies and handoff posts. The official scenery supplies the work site. [Publisher's instructions for making a local copy](https://teardowngame.com/modding/)
 
 | Official editable scene | Jobs | Official editable scene | Jobs |
 | --- | --- | --- | --- |

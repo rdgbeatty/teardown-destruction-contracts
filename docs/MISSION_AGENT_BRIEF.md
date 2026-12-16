@@ -14,6 +14,15 @@ Read, in order:
 3. Only if your work touches them: the topic files in `docs/assumptions/`, and
    `docs/HANDOFF.md` for project state.
 
+## Scope for jobs 7–20
+
+Use the updated job brief for the full required checklist. The Lua stub is
+only an inbox preview. Mark official structures in place (reference §6).
+Survey each proposed area against the map and record any substitutions.
+Report separate solo and four-player estimates for required work, including
+which tasks can overlap and what remains after the fastest collapse.
+Flag untested timing for the lead.
+
 ## Hard rules
 
 1. **Never launch Teardown** or run `tools/run_ingame.py`. Only the lead

@@ -49,11 +49,9 @@ assumptions are A90 to A94 in
 3. Cullbus notes still open: is the tallest-piece pointer seen now (it was
    not seen on 2026-12-15)? Does the fuel last (A66)? The garage zone's west
    edge (x -45.95) sits a few centimetres inside the west wall.
-4. **Docs #1 and #2** (approved by the user, not started): add the rule that
-   the target is official map geometry to `docs/MISSION_CATALOG.md` and
-   `docs/MISSION_AGENT_BRIEF.md`, and reword the briefs so they mark rather
-   than build. `docs/MISSION_REFERENCE.md` §6 already states the rule, and
-   jobs 1 to 6 follow it.
+4. **Jobs 7–20** have expanded [briefs and pacing targets](MISSION_CATALOG.md).
+   The catalog and agent brief now require official geometry. The jobs remain
+   unimplemented. Survey the proposed areas and time both crew sizes in game.
 
 ### Playtest 2026-12-15 (user, cullbus, solo)
 

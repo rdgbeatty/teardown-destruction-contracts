@@ -137,11 +137,9 @@ The starter kit is always present. Balance the job at its entry score with
 stock ammo, plus the cabinets the brief names. Keep a margin of about 25% on
 the main consumable.
 
-**Sizing.** The user played jobs 1 and 2 and found them fun but short. Aim at
-the top of the catalog's time band for a first successful run, or a little
-beyond: jobs 2–6 4–8 min, 7–11 8–14, 12–16 12–18, 17–20 16–25. Use more
-material, larger structures and a second approach where the brief allows,
-especially once explosives unlock.
+**Sizing.** Use the [catalog pacing table](MISSION_CATALOG.md#pacing-for-jobs-720)
+and the assigned brief for jobs 7–20. Budget for required work alone at the
+entry score, both solo and with four players.
 
 ## 4. Condition kinds
 
