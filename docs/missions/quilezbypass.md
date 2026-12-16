@@ -17,3 +17,5 @@ The press stays in production while the conveyor comes out. A forklift must be a
 **Crew split.** Start at both ends, assign one player to the transfer assembly and one to the staging bay. Keep a side pocket for scrap.
 
 **Playtest.** Check a nearly untouched outfeed cannot be hidden by a clean infeed. Drive the stock forklift around both bends at the proposed width.
+
+**Offline survey (2026-12-16, map XML only).** `main_conveyor` (#1489) is a `<compound>` of static conveyor pieces (y 21.8..23, x 54.6..73 world) plus a `conveyor_control`. Its pieces cannot be tagged (A61), but footprint columns measure it without tags. `machine_press` (#1488) is one vox at world x 60.1..63.8, z -19.6..-15.1. The large press station is beside it (#1502/#1503). The factory interior is mostly large `.vox` models, so `maptools plan` cannot show the walls or the free floor for the bypass. Survey the route in game first. The bonus forklift drive can use the new `circuit` kind (A112–A114).
