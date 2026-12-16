@@ -23,6 +23,8 @@ from core_tests.systems import test_coop_inbox, test_debug_lines, test_kit_and_s
 
 def run_discovered(filters):
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tests")
+    if folder not in sys.path:
+        sys.path.insert(0, folder)  # shared helpers next to the tests (stock_layout.py)
     for path in sorted(glob.glob(os.path.join(folder, "test_*.py"))):
         name = os.path.splitext(os.path.basename(path))[0]
         if filters and not any(f in name for f in filters):

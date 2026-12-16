@@ -27,6 +27,7 @@ from lupa import lua51
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tdlua  # noqa: E402  (engine loading rules shared with check_globals.py)
 from layer_parser import parse_layer  # noqa: E402
+import stock_tags  # noqa: E402
 
 GAME = tdlua.GAME
 MOD = tdlua.ROOT
@@ -78,6 +79,7 @@ class Engine:
         entities = []
         for path in layer_files:
             entities.extend(parse_layer(os.path.join(MOD, path)))
+            entities.extend(stock_tags.stand_ins(path))  # stock shapes the scene spec tags
         g = self.lua.globals()
         g.engine = self.lua.table_from({
             "reg": self.lua.table_from(registry),

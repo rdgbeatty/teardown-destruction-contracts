@@ -7,6 +7,7 @@ import os
 import xml.etree.ElementTree as ET
 
 import harness
+import stock_tags
 from harness import occupy_footprint, set_footprint_share, Engine, RECORD, check, office, start
 
 LAYER = "cullbus-site.xml"
@@ -17,19 +18,8 @@ MIN_RECORD = ("1;best.marinaclearance=2;best.beachshade=3;best.leeboatslot=4;bes
               "mail.marinaclearance=1;mail.beachshade=1;mail.leeboatslot=1;mail.villaglass=1;mail.mallaisle=1")
 
 # The stock seals are tagged on official map geometry by tools/scenes/cullbus.py,
-# not in the job layer, and the maps are not committed. These stand-ins carry
-# the same tags at the stock shapes' world corners (maptools.py tree cullington)
-# so the mock engine finds them; `box` is the stock shape's world box.
-STOCK_SEALS = [
-    {"kind": "voxbox", "tags": {"dc_cullbus_sign": ""}, "pos": [-37.2, 12.3, -1.7], "voxels": 2 * 35 * 2,
-     "box": ([-37.7, 12.3, -1.7], [-36.5, 17.0, -1.5])},       # sign pole, sign on top
-    {"kind": "voxbox", "tags": {"dc_cullbus_pole": ""}, "pos": [-40.3, 12.3, 0.3], "voxels": 600,
-     "box": ([-41.3, 12.3, 0.2], [-39.3, 19.3, 0.5])},         # electric_pole1.vox
-    {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-46.0, 11.9, 1.5], "voxels": 89 * 24 * 4,
-     "box": ([-54.9, 11.9, 1.1], [-46.0, 14.3, 1.5])},         # south fence run
-    {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-38.3, 11.9, 21.0], "voxels": 68 * 24 * 4,
-     "box": ([-38.3, 11.9, 14.2], [-37.9, 14.3, 21.0])},       # east fence run
-]
+# not in the job layer; harness.Engine adds their stand-ins (tools/stock_tags.py).
+STOCK_SEALS = stock_tags.STOCK[LAYER]
 
 # Stock geometry the job measures (world boxes; see the comment in cullbus-site.xml).
 PAD = ([-41.8, 11.8, -16.1], [-36.8, 12.5, -1.2])
@@ -38,12 +28,6 @@ FRONT_SUPPORTS = [([-38.5, 12.5, -16.0], [-38.2, 16.0, -15.7]), ([-38.5, 12.5, -
 SLAB = ([-46.1, 12.1, 1.2], [-38.0, 12.5, 14.2])
 GARAGE_WALLS = ([-46.0, 12.5, 1.3], [-38.1, 16.3, 14.1])
 GARAGE_RIDGE = 17.7
-
-
-def add_stock_seals(engine):
-    for seal in STOCK_SEALS:
-        entity = {key: value for key, value in seal.items() if key != "box"}
-        engine.e.entities[len(engine.e.entities) + 1] = engine.to_lua(entity)
 
 
 def prime_footprint(engine, cleared):
@@ -61,7 +45,6 @@ def site(registry=None, multiplayer=False, players=(0,), cleared=0.0):
     two front supports block the strip's end cells."""
     engine = Engine({RECORD: MIN_RECORD} if registry is None else registry, [LAYER], "cullbus",
                     multiplayer, players)
-    add_stock_seals(engine)
     engine.load("career.lua")
     engine.e.occupied[engine.handle("dc_cullbus_shelter_zone")] = 16.1
     engine.e.occupied[engine.handle("dc_cullbus_garage_zone")] = GARAGE_RIDGE
