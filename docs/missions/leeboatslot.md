@@ -1,5 +1,5 @@
 **03 · Gone fishing** — Lee Chemicals · `leeboatslot`  
-The fishing club needs a boat opening through the `fishing house`. Stripe two bays differently so the player can choose what to take out. Add a few torch-cuttable game fittings to the timber.  
-**Required +4.** Open either marked 2 × 2 m wall aperture completely and clear its matching 3 m long interior approach to the same gauge. The adjacent bay can stand.  
-**Bonus +1.** Preserve both window-frame seals in the unused bay.  
-**Supply.** First torch job, 20 fuel at base capacity, no field refill. Author a slower sledge route through either bay.
+The fishing club is putting a boat slip through the stock `fishing house` (turned 258°, on the shore). Take the hut end off the platform and open a slip from the water through the sign end to the land. Every target is official map geometry; the job layer adds only triggers (in a group with the house's own pose) and spawns (reworked 2026-12-15: the old layer removed the stock house and rebuilt it square to the world with two striped bays and steel fittings; the stock house is an open shack, so the either-bay choice was dropped — the `bays` kind stays, tested on a fixture).  
+**Required +4.** Lower the hut end (low walls, four posts, roof beams and the plank roof, its table, chairs and buckets) to 0.8 m above the platform, and open a 2 × 2 m slip across the platform's sign end, from the water's edge to the land.  
+**Bonus +1.** Keep the club's fish sign and the two log posts either side of the slip intact (stock shapes tagged by the scene spec; each post stands 0.35 m from the slip's edge, and the hanging net is jointed to the sign's beam).  
+**Supply.** First torch job, 20 fuel at base capacity, no field refill. The stock house is all timber, so the sledge is enough; the torch only helps to cut cleanly beside the posts.

@@ -1,5 +1,10 @@
 # Job 3 · leeboatslot (A30 to A39)
 
+These rows were written for the first, contract-built fishing house (straps,
+winch bars, fish crates). Since 2026-12-15 job 3 targets the stock house and
+no longer relies on them; A30 and A31 still hold as engine facts. The rework's
+own assumption is A92 in [stock-rework.md](stock-rework.md).
+
 | ID | Assumption | Status | Evidence | Test | Relied on by |
 | --- | --- | --- | --- | --- | --- |
 | A30 | A `voxbox` with `template="metal"` is material `metal`, a medium-strength material: a soft-only hole (`MakeHole(p, r, 0, 0)`, the sledge's class) removes no metal voxels but cuts wood, and a soft+medium hole (`MakeHole(p, r, r, 0)`, the torch's class) cuts metal. | Verified 2026-12-02 | run 20261202-081131: soft hole cut 0 of 10 metal, 39 wood voxels; soft+medium cut 3 metal. stock tool texts: sledge "medium damage on weak materials", blowtorch "cuts through metal, wood and plastic" | probe `A30` (`probes/leeboatslot_fittings.xml`) | leeboatslot straps and winch bars as torch fittings |

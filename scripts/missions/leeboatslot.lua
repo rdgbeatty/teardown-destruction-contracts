@@ -1,32 +1,27 @@
 -- leeboatslot: see docs/missions/leeboatslot.md. Job layer: leeboatslot-site.xml.
--- The crew opens either striped bay of the rebuilt fishing house (bays kind);
--- the window frames of the bay they leave standing are the bonus.
+-- The target is the stock fishing house (turned 258 degrees): its triggers sit
+-- in the house's own frame; the bonus seals are stock shapes tagged by
+-- tools/scenes/leeboatslot.py.
 CareerCatalog = CareerCatalog or {}
-
--- Both conditions read the same bays, west to east.
-local bays = {
-	{ name = "Red bay", short = "Red", lane = "dc_lee_red_lane", frames = "dc_lee_red_frame" },
-	{ name = "Blue bay", short = "Blue", lane = "dc_lee_blue_lane", frames = "dc_lee_blue_frame" },
-}
-
 CareerCatalog.leeboatslot = {
 	sceneId = "demolitioncareerleeboatslot",
 	file = "MOD/leeboatslot.xml",
 	title = "Lee Chemicals",
 	sender = "Lee Chemicals Fishing Club",
 	subject = "Gone fishing",
-	message = "We need a boat opening through the fishing house. Take out either striped bay and clear the approach behind it. Our window frames in the other bay are worth keeping.",
-	instructions = "The torch cuts the steel straps and the winch bar fast; the sledge frees them by breaking the heavy posts. No fuel refill on site.",
+	message = "We are putting a boat slip through the old fishing house. Take the hut end off the platform, and open a slip from the water through the sign end to the land. Our fish sign and the two posts either side of the slip are worth keeping.",
+	instructions = "The posts flanking the slip stand right at its edges, and the net hangs from the sign's beam: cut carefully. No fuel refill on site.",
 	earnedTools = true,
 	-- First torch job: the crew stock from earnedTools only (20 fuel at base
-	-- capacity), no field refill and so no cabinet.
+	-- capacity), no field refill and so no cabinet. The stock house is timber.
 	supplies = {},
 	awards = {
-		{ name = "Boat opening", required = true, points = 4, conditions = {
-			{ kind = "bays", mode = "open", name = "Boat opening", bays = bays, frames = 2, width = 2, headroom = 2, length = 3 },
+		{ name = "Boat slip", required = true, points = 4, conditions = {
+			{ kind = "height", name = "Fishing hut", zone = "dc_lee_hut_zone", ground = "dc_lee_floor", limit = 0.8 },
+			{ kind = "lane", name = "Boat slip", cells = "dc_lee_slip", width = 2, headroom = 2 },
 		} },
-		{ name = "Window frames", required = false, points = 1, conditions = {
-			{ kind = "bays", mode = "spare", name = "Window frames", bays = bays, frames = 2, width = 2, headroom = 2, length = 3 },
+		{ name = "Club sign and posts", required = false, points = 1, conditions = {
+			{ kind = "seal", name = "Sign and slip posts", seals = "dc_lee_keep", count = 3, keep = 3 },
 		} },
 	},
 }

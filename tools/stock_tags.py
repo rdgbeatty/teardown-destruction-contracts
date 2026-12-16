@@ -30,6 +30,16 @@ STOCK = {
         {"kind": "voxbox", "tags": {"dc_beach_post": ""}, "pos": [63.2, 0.7, 50.6], "voxels": 84 * 3 * 3,
          "box": ([63.2, 0.7, 50.6], [63.5, 9.1, 50.9])},           # post carrying the shade beam
     ],
+    # Job 3, tools/scenes/leeboatslot.py: the fishing house's two log posts
+    # flanking the boat slip and the club's fish sign (world boxes of turned shapes).
+    "leeboatslot-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_lee_keep": ""}, "pos": [-74.21, 0.5, 60.87], "voxels": 34 * 4 * 4,
+         "box": ([-74.21, 0.5, 60.87], [-73.74, 3.9, 61.34])},     # slip post, water side of the sign end
+        {"kind": "voxbox", "tags": {"dc_lee_keep": ""}, "pos": [-77.24, 1.0, 60.22], "voxels": 50 * 4 * 4,
+         "box": ([-77.24, 1.0, 60.22], [-76.77, 6.0, 60.7])},      # slip post at the far end, carries the sign beam
+        {"kind": "voxbox", "tags": {"dc_lee_keep": ""}, "pos": [-76.79, 5.6, 60.3], "voxels": 387,
+         "box": ([-76.79, 5.6, 60.3], [-72.07, 8.3, 61.4])},       # fish_sign vox
+    ],
 }
 
 
