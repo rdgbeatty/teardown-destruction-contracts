@@ -22,6 +22,14 @@ STOCK = {
         {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-38.3, 11.9, 21.0], "voxels": 68 * 24 * 4,
          "box": ([-38.3, 11.9, 14.2], [-37.9, 14.3, 21.0])},       # east fence run
     ],
+    # Job 2, tools/scenes/beach.py: the bungalow's two roof posts beside the sun
+    # deck (wood_3x3_log beams standing on end).
+    "beach-shade.xml": [
+        {"kind": "voxbox", "tags": {"dc_beach_post": ""}, "pos": [63.2, 5.5, 54.6], "voxels": 36 * 3 * 3,
+         "box": ([63.2, 5.5, 54.6], [63.5, 9.1, 54.9])},           # post at the deck stair
+        {"kind": "voxbox", "tags": {"dc_beach_post": ""}, "pos": [63.2, 0.7, 50.6], "voxels": 84 * 3 * 3,
+         "box": ([63.2, 0.7, 50.6], [63.5, 9.1, 50.9])},           # post carrying the shade beam
+    ],
 }
 
 

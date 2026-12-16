@@ -1,6 +1,6 @@
 """Finishing a contract (scripts/job.lua) and the HUD that reports it
 (scripts/hud.lua), on Muratori Beach (job 2): a required bundle (sunshade
-height, jetty walkway) and a keep-intact bonus (two rail seals).
+height, deck walkway) and a keep-intact bonus (two stock roof posts).
 
 - Every award passing starts a 5 s countdown; the contract completes if a fresh
   measurement at its end still passes them all, and anything failing cancels it.
@@ -19,7 +19,7 @@ def beach(multiplayer=False, players=(0,)):
     engine.zone = engine.handle("dc_beach_shade_zone")
     engine.lanes = sorted(engine.handles("dc_beach_lane"),
                           key=lambda h: int(engine.e.entities[h].tags["dc_beach_lane"]))
-    engine.rails = engine.handles("dc_beach_rail")
+    engine.rails = engine.handles("dc_beach_post")
     engine.e.occupied[engine.zone] = 6.8
     start(engine)
     return engine
@@ -111,9 +111,9 @@ def test_hold_requires_fresh_measurement():
     break_rail(engine)
     seconds(engine, 1.05)
     engine.e.aim[0] = 0
-    # The 1 s sample runs about 0.95 s into the hold; the canopy falls after it.
+    # The 1 s sample runs about 0.95 s into the hold; the shade falls after it.
     engine.hold(0, "interact", 1.0)
-    engine.e.occupied[engine.lanes[1]] = 5.5  # the canopy fell into the walkway
+    engine.e.occupied[engine.lanes[1]] = 5.5  # the shade fell into the walkway
     engine.hold(0, "interact", 0.6)
     check(shared(engine).result is None, "rubble since the last sample blocks the finish")
     check("Complete every required item before finishing." in engine.draw(), "the HUD says why")

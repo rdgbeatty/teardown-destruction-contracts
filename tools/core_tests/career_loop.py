@@ -34,7 +34,7 @@ def test_solo_loop():
     term.e.screen = 2
     texts = term.draw()
     check("Last shade of summer" in " ".join(texts), "the terminal lists job 2")
-    check(any("Lower Sunshade to 0.8 m" in t for t in texts), "the briefing lists the height condition")
+    check(any("Lower Sun deck to 0.8 m" in t for t in texts), "the briefing lists the height condition")
     # Clicks reach career.lua through the registry, and only while focused.
     term.e.reg["level.democareer.office.request"] = ""
     term.e.click = "Accept contract"
@@ -50,7 +50,7 @@ def test_solo_loop():
     beach = job(registry, "beachshade", "beach-shade.xml")
     zone = beach.handle("dc_beach_shade_zone")
     lanes = sorted(beach.handles("dc_beach_lane"), key=lambda h: int(beach.e.entities[h].tags["dc_beach_lane"]))
-    rails = beach.handles("dc_beach_rail")
+    rails = beach.handles("dc_beach_post")
     beach.e.occupied[zone] = 6.8
     beach.e.occupied[lanes[2]] = 6.0
     start(beach)
@@ -66,7 +66,7 @@ def test_solo_loop():
 
     beach.e.occupied[zone] = 4.6
     beach.e.occupied[lanes[2]] = None
-    beach.e.occupied[lanes[3]] = 5.5  # the canopy fell into the walkway
+    beach.e.occupied[lanes[3]] = 5.5  # the shade fell into the walkway
     beach.finish()
     check(beach.lua.globals().shared.result is None, "rubble left in the walkway blocks the handoff")
 

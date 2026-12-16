@@ -1,5 +1,5 @@
 **02 · Last shade of summer** — Muratori Beach · `beachshade`  
-The beach concession wants the old sunshade down so guests can walk through to the jetty. Use the existing `shade` by the `jetty`. Mark its deck-side posts and dress the shaded approach with a low timber screen.  
-**Required +3.** Lower the marked posts and canopy to 0.8 m above the deck and open a 1.5 m wide × 2 m high pedestrian lane through the screen. One swing can send the canopy into the newly opened path.  
-**Bonus +1.** Leave both marked jetty rail seals intact.  
-**Supply.** Starter kit, no refill. Use sledge-breakable wood throughout. Even a two-point Marina finish now earns the blowtorch for job 3.
+The beach concession wants the bungalow's sun deck opened up: the old `shade` (a log beam off the roof post with a hanging shade cloth and a lamp) comes down with the deck furniture and the two privacy screens, so guests can walk from the deck stair straight out to the water. Every target is official map geometry; the job layer adds only triggers and spawns (reworked 2026-12-15: the old layer built a contractor pier, a sunshade and a timber screen south of the bungalow).  
+**Required +3.** Lower everything on the sun deck (shade, furniture, west and south screens) to 0.8 m above the deck, and open a 1.5 m wide × 2 m high walkway from the foot of the deck stair through the south screen to the deck's edge. A badly aimed swing can drop the shade into the walkway.  
+**Bonus +1.** Keep the bungalow's two roof posts beside the deck intact (stock shapes tagged by the scene spec; one of them carries the shade beam).  
+**Supply.** Starter kit (sledge), no refill. The shade beam hangs 3.4 m above the deck: whether the sledge reaches it, or the crew pulls the shade down, is a hand check (A91).

@@ -43,7 +43,7 @@ def test_kit_and_stock():
         'Contracts.catalog.testkit = { sceneId = "t", file = "MOD/t.xml", title = "T", sender = "S", subject = "Kit", message = "",'
         ' earnedTools = true, supplies = { { tag = "dc_abort", name = "Cabinet", items = { blowtorch = 10, shotgun = 6 } } },'
         ' awards = { { name = "Rails", required = true, points = 1, conditions = {'
-        ' { kind = "seal", name = "Rail seals", seals = "dc_beach_rail", count = 2, keep = 2 } } } } }')
+        ' { kind = "seal", name = "Roof posts", seals = "dc_beach_post", count = 2, keep = 2 } } } } }')
     start(engine)
     engine.tick()
     check(engine.e.tools["1:blowtorch"] is True, "score 7 enables the blowtorch")
@@ -70,11 +70,11 @@ def test_seal_loss():
     engine.load("career.lua")
     engine.e.occupied[engine.handle("dc_beach_shade_zone")] = 6.8
     start(engine)
-    rail = engine.handles("dc_beach_rail")[1]
-    engine.e.entities[rail].pos = engine.lua.table_from([71.5, 3.0, 43.2])
+    rail = engine.handles("dc_beach_post")[1]
+    engine.e.entities[rail].pos = engine.lua.table_from([63.2, 0.2, 51.4])
     engine.lua.globals().server.tick(5.1)
     awards = engine.lua.globals().shared.awards
-    check(awards[2].conditions[1].text == "1 / 2 intact", "a displaced rail seal counts as lost")
+    check(awards[2].conditions[1].text == "1 / 2 intact", "a displaced roof post counts as lost")
 
 
 def test_debug_lines():

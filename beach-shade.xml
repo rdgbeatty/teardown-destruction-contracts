@@ -1,53 +1,61 @@
 <prefab version="2.0.0">
 	<!-- Job 2 · Last shade of summer. World coordinates on Muratori Beach.
-	     A contractor pier extends south from the bungalow sun deck by the jetty.
-	     Deck top is y 4.2, matching the bungalow dock; water is at y 3.9.
+
+	     Targets are official map geometry: this layer adds only triggers and
+	     spawns. tools/scenes/beach.py tags the stock seals. Reworked 2026-12-15
+	     from a contract-built pier, sunshade and timber screen south of the
+	     bungalow to the bungalow's own sun deck.
+
+	     Where the numbers come from (maps/muratoribeach/main.xml, transforms
+	     summed; maptools.py tree muratoribeach '#307'):
+	       "bungalow new" / "building" / "jetty" (#386), not turned:
+	         sun deck         strawroof.vox:dock voxbox x 65.1..69.1, z 47.5..58.1:
+	                          deck top y 4.2 (the furniture stands at 4.2).
+	         west screen      two stacked hut_props.vox:sunwall voxboxes, x 65.2..65.5,
+	                          z 47.8..54.6, y 4.2..6.3.
+	         south screen     two stacked sunwalls, x 65.3..68.5, z 47.7..48.0, y 4.2..6.3.
+	         deck stair       up to the bungalow veranda (y 5.5) at x 65.0..66.6,
+	                          z 54.8..57.8.
+	       "shade" (#458)     props: a wood_3x3_log beam x 63.5..67.9, y 7.6..7.9 at
+	                          z 50.6..50.9 off the roof post, the jointed hanging shade
+	                          (x 66.15..68.45, top y 7.25) and a jointed lamp.
+	       furniture          on the deck, all props: wide sunbed (top 4.95), two
+	                          chairs (5.25), two side tables (4.75), pillows; and the
+	                          sandbox layer's radio (5.45) and coconut drink (5.25).
+	                          Tops checked voxel by voxel.
+	       roof posts         wood_3x3_log voxboxes on end at x 63.2..63.5: z 54.6..54.9
+	                          (y 5.5..9.1) by the deck stair, and z 50.6..50.9 (y 0.7..9.1)
+	                          carrying the shade beam: the bonus seals (dc_beach_post).
+	     The volumes stop at x 65.15 and z 54.55, clear of both posts, the
+	     veranda's south rail (z 54.6..54.9) and the stair.
 	     Box triggers are centred in X/Z and extend upward from their position. -->
 	<group name="Last shade of summer">
-		<group name="Contractor pier">
-			<voxbox pos="65.6 4.0 36.6" size="60 2 118" template="wood" color=".55 .42 .30" tags="unbreakable"/>
-			<voxbox pos="65.6 .3 36.6" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<voxbox pos="71.3 .3 36.6" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<voxbox pos="65.6 .3 42.4" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<voxbox pos="71.3 .3 42.4" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<voxbox pos="65.6 .3 48.1" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<voxbox pos="71.3 .3 48.1" size="3 37 3" template="wood" color=".36 .27 .20" tags="unbreakable"/>
-			<location tags="dc_beach_deck" pos="67.8 4.2 40.4"/>
+
+		<group name="Sun deck">
+			<!-- The shade, the furniture and both screens, x 65.15..69.15,
+			     z 47.65..54.55, from just above the deck to y 8.6. -->
+			<trigger tags="dc_beach_shade_zone" pos="67.15 4.25 51.1" type="box" size="4.0 4.35 6.9"/>
+			<location tags="dc_beach_deck" pos="67.15 4.2 51.1"/>
 		</group>
 
-		<group name="Rails">
-			<voxbox name="South rail" pos="65.8 4.2 36.6" size="56 10 2" template="wood" color=".52 .38 .26"/>
-			<voxbox name="West rail" pos="65.6 4.2 36.8" size="2 10 80" template="wood" color=".52 .38 .26"/>
-			<voxbox name="Jetty rail seal A" pos="71.4 4.2 37.0" size="2 10 40" template="wood" color=".93 .78 .24" tags="dc_beach_rail"/>
-			<voxbox name="Jetty rail seal B" pos="71.4 4.2 41.2" size="2 10 40" template="wood" color=".93 .78 .24" tags="dc_beach_rail"/>
-			<voxbox name="North rail" pos="71.4 4.2 45.4" size="2 10 28" template="wood" color=".52 .38 .26"/>
+		<group name="Deck walkway">
+			<!-- 1.5 m wide x 2 m headroom, x 66.9..68.4, from the foot of the deck
+			     stair (z 54.6) south through the south screen to the deck's edge
+			     (z 47.5); cells from y 4.3 (0.1 m floor allowance) to 6.2. -->
+			<trigger tags="dc_beach_lane=1" pos="67.65 4.3 53.7125" type="box" size="1.5 1.9 1.775"/>
+			<trigger tags="dc_beach_lane=2" pos="67.65 4.3 51.9375" type="box" size="1.5 1.9 1.775"/>
+			<trigger tags="dc_beach_lane=3" pos="67.65 4.3 50.1625" type="box" size="1.5 1.9 1.775"/>
+			<trigger tags="dc_beach_lane=4" pos="67.65 4.3 48.3875" type="box" size="1.5 1.9 1.775"/>
 		</group>
 
-		<group name="Sunshade">
-			<trigger tags="dc_beach_shade_zone" pos="67.825 4.25 40.4" type="box" size="3.85 4.5 4.4"/>
-			<compound>
-				<voxbox pos="66.1 4.2 38.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
-				<voxbox pos="69.2 4.2 38.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
-				<voxbox pos="66.1 4.2 41.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
-				<voxbox pos="69.2 4.2 41.8" size="2 24 2" template="wood" color=".45 .33 .22"/>
-				<voxbox pos="66.0 6.6 38.6" size="36 2 36" template="wood" color=".86 .40 .28"/>
-			</compound>
-		</group>
-
-		<group name="Timber screen and walkway">
-			<voxbox name="Timber screen" pos="65.8 4.2 45.0" size="56 18 2" template="wood" color=".62 .47 .30"/>
-			<trigger tags="dc_beach_lane=1" pos="70.55 4.3 38.3125" type="box" size="1.5 1.9 2.825"/>
-			<trigger tags="dc_beach_lane=2" pos="70.55 4.3 41.1375" type="box" size="1.5 1.9 2.825"/>
-			<trigger tags="dc_beach_lane=3" pos="70.55 4.3 43.9625" type="box" size="1.5 1.9 2.825"/>
-			<trigger tags="dc_beach_lane=4" pos="70.55 4.3 46.7875" type="box" size="1.5 1.9 2.825"/>
-		</group>
-
+		<!-- Arrival on the bungalow veranda (y 5.5) between its south rail and the
+		     couches, by the top of the deck stair. -->
 		<group name="Career Co-op arrival" layer="careercoop">
-			<location tags="dc_spawn" pos="66.6 4.2 46.3" rot="0 0 0"/>
-			<location tags="dc_spawn" pos="67.5 4.2 46.3" rot="0 0 0"/>
-			<location tags="dc_spawn" pos="68.4 4.2 46.3" rot="0 0 0"/>
-			<location tags="dc_spawn" pos="69.3 4.2 46.3" rot="0 0 0"/>
-			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="67.6 4.2 47.6">
+			<location tags="dc_spawn" pos="62.4 5.5 55.4" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="63.4 5.5 55.4" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="62.4 5.5 56.4" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="63.4 5.5 56.4" rot="0 -90 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="61.7 5.5 57.4">
 				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
 				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
 				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
