@@ -1,0 +1,25 @@
+<prefab version="2.0.0">
+	<!-- Fixture for tools/tests/test_kind_bays.py: the two bays of job 3's first,
+	     contract-built layer (before the 2026-12-15 stock rework), reduced to their
+	     lane cells and window-frame seals. Not a job layer. -->
+	<group name="Bays fixture">
+		<voxbox name="Red bay west window frame seal" pos="-79.6 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_red_frame"/>
+		<voxbox name="Red bay east window frame seal" pos="-75.2 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_red_frame"/>
+		<trigger tags="dc_lee_red_lane=1" pos="-76.8 2.5 60.1" type="box" size="2 1.9 0.4"/>
+		<trigger tags="dc_lee_red_lane=2" pos="-76.8 2.5 60.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_red_lane=3" pos="-76.8 2.5 61.05" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_red_lane=4" pos="-76.8 2.5 61.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_red_lane=5" pos="-76.8 2.5 62.05" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_red_lane=6" pos="-76.8 2.5 62.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_red_lane=7" pos="-76.8 2.5 63.05" type="box" size="2 1.9 0.5"/>
+		<voxbox name="Blue bay west window frame seal" pos="-72.8 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_blue_frame"/>
+		<voxbox name="Blue bay east window frame seal" pos="-68.4 3.1 59.8" size="12 2 2" template="wood" color=".93 .78 .24" tags="dc_lee_blue_frame"/>
+		<trigger tags="dc_lee_blue_lane=1" pos="-70 2.5 60.1" type="box" size="2 1.9 0.4"/>
+		<trigger tags="dc_lee_blue_lane=2" pos="-70 2.5 60.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_blue_lane=3" pos="-70 2.5 61.05" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_blue_lane=4" pos="-70 2.5 61.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_blue_lane=5" pos="-70 2.5 62.05" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_blue_lane=6" pos="-70 2.5 62.55" type="box" size="2 1.9 0.5"/>
+		<trigger tags="dc_lee_blue_lane=7" pos="-70 2.5 63.05" type="box" size="2 1.9 0.5"/>
+	</group>
+</prefab>

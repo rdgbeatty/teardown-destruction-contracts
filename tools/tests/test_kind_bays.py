@@ -1,10 +1,10 @@
 """The bays condition kind (scripts/conditions/bays.lua): load validation, the
-OR between bays, the spare-bay rule and its texts, on the job 3 layer with test
+OR between bays, the spare-bay rule and its texts, on a fixture layer with test
 contracts."""
 
 from harness import Engine, RECORD, check, start
 
-LAYER = "leeboatslot-site.xml"
+LAYER = "tools/tests/fixtures/bays-layer.xml"  # the old job 3 bays (contract-built layer)
 BAYS = ('{ { name = "Red bay", short = "Red", lane = "dc_lee_red_lane", frames = "dc_lee_red_frame" },'
         ' { name = "Blue bay", short = "Blue", lane = "dc_lee_blue_lane", frames = "dc_lee_blue_frame" } }')
 
