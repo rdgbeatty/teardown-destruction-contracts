@@ -30,7 +30,7 @@ to draw briefings.
 | --- | --- | --- |
 | `scripts/missions/<id>.lua` | Exists as a stub for every job | The contract entry (§3). Keep the stub's `required`/`bonus` totals as the award points. |
 | `<id>-site.xml` (mod root) | New, committed | Job layer: one `<prefab>` holding everything the contract adds (§5) |
-| `tools/scenes/<id>.py` | Exists for jobs 1–6 only. Create it for job 7 and later | Scene spec: removals from the official map, the arrival spawn, the layer instance, the controller (§6) |
+| `tools/scenes/<id>.py` | Exists for jobs 1–6 only. Create it for job 7 and later | Scene spec: script and multiplayer removals, `tag` edits on stock seals, the arrival spawn, the layer instance, the controller (§6) |
 | `<id>.xml` (mod root) | Generated, **git-ignored** | Built by `tools/career_scene.py`. Never commit it: it contains Tuxedo Labs map content |
 | `tools/tests/test_<id>.py` | New | Harness tests with a `run()` function (§8) |
 | `scripts/conditions/<kind>.lua` | New, only for a new kind | The kind (§4) |
@@ -282,8 +282,16 @@ loudly.
 Always remove the map's `main.lua`, `sandbox.lua`, the stock spawnpoint, and
 the `multiplayer` group (ammo pickups, deathmatch spawns). Also remove any
 alarm or heist scripts. Do not remove stock geometry to rebuild it: target it
-where it stands and `tag` what a condition must find (cullbus). The arrival `<spawnpoint>` lives in the spec, not
-in the layer.
+where it stands and `tag` what a condition must find (jobs 1 to 6 all do since
+2026-12-15). The arrival `<spawnpoint>` lives in the spec, not in the layer.
+In the tests, list each tagged stock shape in `tools/stock_tags.py`: the harness
+adds it as a stand-in entity, since the layer does not carry it. Check the
+layout with `tools/tests/stock_layout.py`: `check_layer` keeps seals, spawns and
+the abort post out of the work volumes and checks that the layer builds
+nothing; `check_scene` checks that the spec removes no stock structure and
+that the built scene carries the tags. When the stock target is turned, put
+the triggers in a group with its pose (job 3); footprint grids follow the
+turn.
 
 `tag` marks official geometry where it stands, so a condition can find it
 without a rebuilt copy. With `"shapes": True` it tags every voxbox, vox and

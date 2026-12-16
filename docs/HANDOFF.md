@@ -8,37 +8,52 @@ Files, interfaces, harness, map tools and pitfalls are in
 
 ## Start here (session ending 2026-12-15)
 
-The user hand-played cullbus (results below) and asked for it to target the
-stock geometry and be harder. **Cullbus is reworked** (committed): the stock
-jointed bus shelter, plus the stock Beige house garage north of the pad
-(user's choice over breaking up the pad or a stricter shelter-only job);
-required seal on the stock bus stop sign; bonus = garage slab footprint
-(0.5 m cells) and seals on the power pole and the two fence runs that meet
-the garage. No stock structure is removed; the layer builds nothing.
-Offline checks green, including a build of the real scene. **Not run in game
-since the rework.** Next, in order:
+**Jobs 1 to 6 all target official map geometry now** (committed and pushed).
+After cullbus, the user asked for the other missions to be reworked the same
+way. Each job layer now adds only triggers, footprint grids, supplies, spawns,
+the abort post (and job 5's cart and bay tape). Scene specs remove no stock
+structure, only scripts, the stock spawn, alarms and the multiplayer group.
+Seals are stock shapes tagged in place by the spec's `tag` edits.
 
-1. **Ask the user to run `run_ingame.py jobs --jobs cullbus`** (or a full
-   `jobs` run). Expect `job init, error nil`: that verifies A65 (the four
-   seal tags on stock shapes are found). Read the garage footprint baseline
-   (416 columns; most should start occupied: walls and roof) and check
-   `baseline N ≥ filter alone M` on every footprint (old item 2).
-2. **Then a hand-play of cullbus**: does the garage break with the sledge
-   (A64), how does the stock shelter come down and is the fuel enough (A66),
-   is the length right for solo and for four, is the tallest-piece pointer
-   seen now (it was not seen in the 2026-12-15 playtest; reason unknown).
-   The garage zone's west edge (x -45.95) sits inside the west wall by a few
-   centimetres; if a stub left there reads above 0.6 m, move it.
-3. **Docs #1 and #2** (approved by the user, not started): a rule in
-   `docs/MISSION_CATALOG.md` and `docs/MISSION_AGENT_BRIEF.md` that the target
-   is official map geometry and the job layer adds only marks, triggers,
-   seals, supplies, spawns and vehicles (a replacement needs a stated
-   reason), and brief wording that marks rather than builds. Tools for it:
-   `maptools.py audit`, the scene-spec `tag` edit, reading stock voxscripts
-   (`data/built-in/voxscript/*.lua`) for built buildings,
-   [landmark-audit.md](missions/landmark-audit.md). Job 6 now follows the
-   rule; jobs 1 to 5 drifted from it, and whether to rework them is the
-   user's call.
+| Job | Stock target | Required | Bonus |
+| --- | --- | --- | --- |
+| 1 marinaclearance | the harbour park picnic shed (#3707) | shed to 0.8 m | clean the shed floor (footprint) |
+| 2 beachshade | the bungalow sun deck's beam and hanging shade | deck to 0.8 m + 1.5 m walkway through the south sunwall | two stock roof posts (seal) |
+| 3 leeboatslot | Lee Chemicals' fishing house (turned 258°; triggers in a turned group) | hut end to 0.8 m + 2 × 2 m boat slip through the sign end | the fish sign and the two slip posts (seal) |
+| 4 villaglass | the greenhouse's ten north tables with their planters | 85% of the north beds (footprint under the glazed rib) | the four planters on the kept mid_1 table (seal) |
+| 5 mallaisle | the stock room's steel pallet rack, trucks and tank | rack to 0.6 m + 8-cell cart route | park the stock cart (deliver) |
+| 6 cullbus | the stock shelter and Beige house garage | unchanged | unchanged |
+
+Points are unchanged (required 144 of 204). Offline checks are green, and the
+real scenes have been built. Shared test helpers:
+`tools/stock_tags.py` holds the stand-ins for tagged stock seals, and
+`tools/tests/stock_layout.py` holds the layout and scene-spec checks. Job 3's
+two-bay choice was dropped because the stock shack has no second bay. The
+`bays` kind keeps its tests on `tools/tests/fixtures/bays-layer.xml`. The new
+assumptions are A90 to A94 in
+[stock-rework.md](assumptions/stock-rework.md). All are **Unverified**.
+
+**None of jobs 1 to 6 has been run in game since its rework.** Next, in order:
+
+1. **Ask the user to run `run_ingame.py jobs`** (all six). Expect `job init,
+   error nil` for each. That verifies the seal tags are found (A65, A91,
+   A92, A93). Read each footprint debug line's baseline: the Marina shed
+   floor, the Villa north beds (about 246 columns, A93), and the cullbus
+   garage (416 columns).
+2. **Then hand-play jobs 1 to 6.** Check that each stock target breaks with
+   the job's kit: the picnic shed and fishing house with the sledge, and the
+   mall rack with the torch or shotgun (A94; its material is assumed metal).
+   Check that arrivals land on reachable ground (Marina plateau, Beach
+   veranda, Lee shore). Check that job length suits solo and four players.
+   Cullbus's own checks follow (old items).
+3. Cullbus notes still open: is the tallest-piece pointer seen now (it was
+   not seen on 2026-12-15)? Does the fuel last (A66)? The garage zone's west
+   edge (x -45.95) sits a few centimetres inside the west wall.
+4. **Docs #1 and #2** (approved by the user, not started): add the rule that
+   the target is official map geometry to `docs/MISSION_CATALOG.md` and
+   `docs/MISSION_AGENT_BRIEF.md`, and reword the briefs so they mark rather
+   than build. `docs/MISSION_REFERENCE.md` §6 already states the rule, and
+   jobs 1 to 6 follow it.
 
 ### Playtest 2026-12-15 (user, cullbus, solo)
 
