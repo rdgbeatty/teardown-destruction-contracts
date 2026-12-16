@@ -6,7 +6,7 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
-## Job 7 built offline; job 8 needs design calls (2026-12-16)
+## Job 7 built offline; job 8 redesigned (2026-12-16)
 
 **Job 7 `marinaboatdoor` is playable in the career (commit 28886ac). It has not been run in game.**
 It is built on the stock Boathouse at West Point Marina:
@@ -39,10 +39,14 @@ it with `python3 tools/career_scene.py marinaboatdoor.xml`.
    Boat row should turn green within a few seconds (A126, A127).
 6. Clear the walkways and bay, then hand in: 6 points, 8 with an undamaged hull.
 
-**Job 8 `rockfishline` is not built.** Hollowrock Island is imported (local, git-ignored).
-The survey is in [rockfishline.md](missions/rockfishline.md). The brief's rollers do not
-exist on the map, and recovering them is the core of the job. Deciding what replaces
-them is a design call for you. Jobs 9–20 remain stubs; 10, 11 and 13 have surveys.
+**Job 8 `rockfishline` was redesigned from the map (2026-12-16) and is not built.** The old
+brief's rollers, pen, dock and loader lane do not exist on Hollowrock, and the user asked for
+a new mission from the site instead. The new design takes out the whole sorting line (hall,
+roof run, and the chute over the quay) and keeps the harbour boardwalk the chute is jointed
+to: [rockfishline.md](missions/rockfishline.md). Before building it, probe A130 (the belt
+material) and ask the user about its three "Design choices to confirm". Hollowrock is imported
+(local, git-ignored). Why the old brief failed, and a checklist for revising briefs 9–20:
+[brief-review.md](missions/brief-review.md). Jobs 9–20 remain stubs; 10, 11 and 13 have surveys.
 
 ## Morning handoff: overnight economy session (2026-12-15/16)
 

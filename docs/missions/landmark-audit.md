@@ -14,7 +14,7 @@ so read the prop list as well (`audit` prints the largest props).
 | Job | Landmark | Square | Static share | Largest props |
 | --- | --- | --- | --- | --- |
 | 7 marinaboatdoor | `Boathouse` | yes | 36% | engine blocks and the jointed boat hanging structure |
-| 8 rockfishline | `fish_sorting` | yes | 87% | the conveyor belts themselves (jointed props) and boardwalk planks; `fishes_conveyor` is the fish on them |
+| 8 rockfishline | `fish_sorting` | yes | 87% | the four discharge-chute sections (jointed props; the feed, riser and roof run are static) and the loading-bay awning planks (jointed; corrected 2026-12-16, this read "boardwalk planks"; the harbour boardwalk is the separate `harbor` group); `fishes_conveyor` is the fish on them |
 | 9 fruststage | `stage` | yes | 70% | the jointed lighting truss |
 | 10 islatents | `manufactering tent` / `chemical tent` | yes | 95% / 76% | tent fittings (jointed) |
 | 11 quilezbypass | `main_conveyor` / `machine_press` | yes | 100% / 100% | none |
