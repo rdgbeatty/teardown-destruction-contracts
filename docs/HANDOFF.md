@@ -6,6 +6,10 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
+## Economy work queued
+
+The [economy design](ECONOMY.md) and [overnight coding brief](ECONOMY_HANDOFF.md) are ready. Implementation and playtesting are pending.
+
 ## Start here (session ending 2026-12-15)
 
 **Jobs 1 to 6 all target official map geometry now** (committed and pushed).

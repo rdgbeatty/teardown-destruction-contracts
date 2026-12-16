@@ -26,6 +26,8 @@ Build the first contract on the shipped editable Marina map and use a mod-owned 
 
 ## 3. Add career tools, upgrades, and valuables
 
+Follow the [economy design](ECONOMY.md) and [implementation queue](ECONOMY_HANDOFF.md) for this milestone. Automatic rank cash replaces the physical pickup proposed below.
+
 1. Read the installed `gRanks` and `gTools` tables in the mod's script context. Preserve the starting kit, unlock order, upgrade limits, steps, and prices. Apply the career kit through the per-player tool API at level entry and respawn. Validate stock ammo scaling and runtime upgrade properties on the target build.
 2. Show rank, unlocked equipment, and available rewards in the hub. Track rank eligibility and claim state so a pickup becomes available at the original threshold and pays once. Add terminal purchases. The server validates funds, unlock state, and the requested upgrade step, then commits the debit and new upgrade together.
 3. Adapt the original valuable interaction around mod persistence. Preserve original IDs, descriptions, values, and locations wherever the scene exposes the entities. Use the stock sound and localized notification. Encode the original IDs reversibly for persistent keys. Hide collected items at scene load and reconcile them after any supported quickload.
