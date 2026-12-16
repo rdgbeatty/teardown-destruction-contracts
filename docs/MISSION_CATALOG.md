@@ -25,6 +25,7 @@ One file per job is in `docs/missions/`. Read this page, your job's file and the
 - [Map sources](missions/map-sources.md)
 - [Landmark audit, jobs 7 to 20](missions/landmark-audit.md)
 - [Implementation order and acceptance](missions/implementation.md)
+- [Review of the mission briefs: what went wrong with job 8](missions/brief-review.md) — read before revising any brief from job 8 on
 
 ## The contracts
 
