@@ -1,19 +1,45 @@
-**09 · Load out the band** — Frustrum · `fruststage`
+# 09 · Load out the band
 
-The nightclub needs a load-out route, a bare stage and a usable floor for tomorrow’s show. The lighting truss hangs over the quickest way out.
+Frustrum · `fruststage` · after `rockfishline` · **Designed, offline only** · [Site evidence](../maps/frustrum.md#fruststage) · [Builder rules](implementation.md)
 
-**Playtest target** · 15–22 min solo · 8–12 min with four · required work only
+> The band has gone home. Take out the stage, clear the front row and save our amp if you can. The pool table is booked for tonight.
 
-**Required +7.** All of the following must pass at handoff.
+## What makes it work
 
-1. Open a 1.8 × 2 m backstage exit and clear a continuous dolly route of the same size from the stage to the street. Take the intact tagged speaker cabinet to the street pad. Inspect it there to release the stage work.
-2. Clear 85% of the stage deck footprint above 0.3 m. Bring down the marked span of the existing lighting truss and clear the full band from 2.5 m above the performance floor to the top of the truss. Exclude the permanent ceiling.
-3. Clear 85% of a separate occupied seating or equipment area beside the stage above 0.4 m. Open a 2 × 2.5 m cross-aisle through the truss landing area to the backstage exit.
+Two frames share one stage. The jointed goalpost can come down with the deck, but the light bar hangs farther forward. Dragging the rig towards the pool table buys space at the cost of a very short landing strip.
 
-**Bonus +3.** Keep both painted proscenium seals fixed in place.
+## Required +7
 
-**Supply.** One 6-shell and 10-fuel allocation on the street pad. The cabinet and exit stay visible from the dispatch marker.
+Drop the rig below the painted line, strip the raised timber deck and clear the front-row furniture. The backcloth and side wall can stay.
 
-**Crew split.** One player handles the dolly, two open the exit and cross-aisle, and one strips the side area. Mark the truss landing area from both ends.
+![Proposed clearance zones](../maps/fruststage.svg)
 
-**Playtest.** Run the dolly solo without lifting it. Confirm early demolition counts after inspection and that a hanging truss end fails even with both aisles open.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Rig | -16.1…-9.85 | 0.7…3.3 | 5.8…10.32 | height ≤ 2.7 m | #2557, #2559, #2563, #2567, #2570, #2572, #2574 |
+| B · Stage | -15.45…-9.8 | 2.5…6.15 | 5.8…8.45 | footprint 85% above 0.25 m (~345 cells) | #2536, #2540, #2545, #2547, #2550, #2556 |
+| C · Front row | -16.5…-10 | -0.5…2.5 | 5.8…8.45 | height ≤ 0.35 m | #2512, #2513, #2514, #2515, #2516 |
+
+## Bonus +3 · Encore
+
+Park amp #2555 intact in an authored 2 × 2 m square on the club floor beside the pool table, clear of the front row. Keep pool table #2472 fixed (seal 1/1).
+
+## Dispatch and pacing
+
+Minimum **35 points**, default shared kit. Shared refill of **10 fuel + 6 shells**.
+
+**Proposed arrival, cabinet and handoff** · Club floor beside the seating, outside the fall line. Verify safe footing and access after collapse.
+
+For the bonus carry the amp first, pull the uprights inward, then peel up the boards and sweep the front. Split amp rescue, lights, deck and chairs. A falling goalpost leaves the suspended span and deck.
+
+First-success estimate in minutes (solo / four) **14–19 / 7–10**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+The two named speakers are in house11’s attic (#4048–4049). House13 has a real amp. No street haul, dolly or inspection lock. The 2.7 m gauge is relative to the club floor, even above the raised stage.
+
+**Probe and playtest** · Reserve A140–A149. Check the gap between the light bar and slab #2450, the floor under #2540 and a flat pad beside #2472. Try a hanging light at 8.6 m and a snapped amp. If the amp cannot be tagged, keep only the pool-table bonus.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

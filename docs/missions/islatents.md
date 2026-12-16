@@ -1,21 +1,47 @@
-**10 · Two roofs in the rain** — Isla Estocastica · `islatents`
+# 10 · Under one roof
 
-Two crews are leaving Isla Estocastica. Clear both tent sites and give the incoming trucks a single access road with a usable unloading area at each end.
+Isla Estocastica · `islatents` · after `fruststage` · **Designed, offline only** · [Site evidence](../maps/islaestocastica.md#islatents) · [Builder rules](implementation.md)
 
-**Playtest target** · 15–22 min solo · 8–12 min with four · required work only
+> We need the field lab open to the sky. Clear the benches and drums, put out any fires and leave the refiner where it stands for extra pay.
 
-**Required +7.** All of the following must pass at handoff.
+## What makes it work
 
-1. Lower the marked roof and frame of the `manufactering tent` to 0.8 m. Clear 85% of the occupied interior fittings above 0.35 m on its own deck.
-2. Lower the `chemical tent` roof and frame to 0.8 m. Empty its separate storage area to the same 85% and 0.35 m standard. Keep the retained benches outside both surveys.
-3. Open a 3 × 3 m route from the path fork into both yards, including each unloading turn. Extinguish all fires in both yards. Seed one contained fire per yard at dispatch, clear of the benches.
+The two-part tent roof covers a work island and a line of drums. Pull one roof half across the other and the same heap has to be moved twice. The refiner tucked under the end makes the fastest shortcut expensive.
 
-**Bonus +3.** Keep all three tagged workbench seals across the tents intact.
+## Required +7
 
-**Supply.** One 20-fuel allocation at the path fork, reachable from either yard. The starter extinguisher handles both fires.
+Bring both green roof halves and their high supports below the ridge gauge. Strip the lab island and empty the drum strip. Leave no fire in the tent.
 
-**Crew split.** Pair a frame crew with an interior crew at each tent. Both teams need somewhere to put fittings clear of the fork.
+![Proposed clearance zones](../maps/islatents.svg)
 
-**Playtest.** Leave one yard untouched while finishing the other. Check that the second yard remains recoverable and that a cleared first yard can fail again.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
 
-**Offline survey (2026-12-16, map XML only).** `manufactering tent` (#1950, yaw 180, square) has a plank deck top at y 3.8 over x -110.3..-95.6, z 23..30.7, a green roof at y 5.8..8.2, timber posts and metal bars. Its props are tables, barrels, lab ware, two large liquid containers, a cabinet and the stock heist target `lab_refiner_tanks` (#1983, **explosive**). Also next to it: three red gas tanks (`propane`, **explosive**) and a diesel generator trailer (jointed). `chemical tent` (#2186, square) has a deck at y ≈ 8.8, posts and bars to 13.4, and props: one `table_large`, chairs, many barrels, liquid containers, a cabinet and a generator body. The two tents are about 130 m apart (x -103 vs x 29) and about 5 m apart in height. A single 3 × 3 m route "from the path fork into both yards" is a long lane over terrain that lane boxes cannot follow without an in-game look at the slope. Fire seeding is ready (`seededfire` kind, A110/A111). The three bench seals can be the `table_large` props, kept outside the interior footprints.
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Fly | -110.1…-96.25 | 22.6…31.8 | 3.8…8.5 | height ≤ 2.55 m | #1985, #2030, #1994, #2020, #2023, #2033, #1990, #2026, #2028 |
+| B · Lab | -105.6…-96.7 | 25.4…30.6 | 3.8…6.35 | footprint 90% above 0.35 m (~756 cells) | #1953, #1954, #1955, #1956, #1957, #1958, #1973, #1970 |
+| C · Drums | -105.6…-97.2 | 23.1…25.4 | 3.8…6.35 | height ≤ 0.45 m | #1959, #1960, #1961, #1963, #1964 |
+
+**Fire** · Use one fire box matching the Fly prism. Require zero at handoff. No scripted ignition.
+
+## Bonus +3 · Cold shutdown
+
+Keep the refiner tanks #1983 fixed and intact (seal 1/1). Cabinet #1952 is outside the bench survey and may move.
+
+## Dispatch and pacing
+
+Minimum **42 points**, default shared kit. Shared refill of **10 fuel + 2 pipe bombs**.
+
+**Proposed arrival, cabinet and handoff** · Off the short deck edge by the drum end. Verify safe footing and access after collapse.
+
+Work from the refiner end out, sweep the drums clear, then drop the second half outward. Split the two roof halves, drums and lab tables. Even a clean roof collapse leaves six tables and the containers.
+
+First-success estimate in minutes (solo / four) **16–21 / 8–11**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+The second camp #2186 is about 130 m away. Both halves here belong to #1950. No cross-island road or artificial ignition. End nets and low posts outside the paint may stay.
+
+**Probe and playtest** · Reserve A150–A159. Check that #1983 survives dispatch with campaign scripts stripped and accepts a seal. Confirm the deck edges and that support bars block the fly. Try a natural fire and a cold run. If the refiner is removed on import, use the cabinet as the fixed bonus and mark it before launch.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

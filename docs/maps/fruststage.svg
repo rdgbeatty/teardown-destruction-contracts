@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     Frustrum     /     fruststage</text>
+<rect x="49.8" y="119.5" width="310.2" height="129.0" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="53.8" y="135.5" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   Rig</text><text x="514" y="111" font-size="14">Y 5.8…10.32 m</text>
+<rect x="82.1" y="208.9" width="280.4" height="181.1" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="86.1" y="224.9" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   Stage</text><text x="514" y="169" font-size="14">Y 5.8…8.45 m</text>
+<rect x="30.0" y="60.0" width="322.6" height="148.9" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="34.0" y="76.0" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Front row</text><text x="514" y="227" font-size="14">Y 5.8…8.45 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h148.9" stroke="white" stroke-width="3"/><text x="188.9" y="415">3 m</text></g></svg>

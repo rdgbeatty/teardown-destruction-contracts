@@ -3,5 +3,5 @@
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.mallreopen = { title = "The Evertides Mall", sender = "Evertides Management", subject = "Open before the doors do",
-	message = "Work down from the top café to the car stage and out through the loading bay before opening time.",
+	message = "Three tenants are moving out on the same day. Strip the café, the showroom and the computer displays below. Leave the TV wall and both little screens for the next tenants.",
 	required = 11, bonus = 4, earnedTools = true }

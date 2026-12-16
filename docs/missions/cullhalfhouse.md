@@ -1,19 +1,46 @@
-**15 · Half a house** — Cullington · `cullhalfhouse`
+# 15 · Half a house
 
-The builder wants a show wall, a clean plot and space for a new delivery. The jointed timber frame can pull the sample wall with it, so the crew must decide where to separate the runs.
+Cullington · `cullhalfhouse` · after `villapitlane` · **Designed, offline only** · [Site evidence](../maps/cullington.md#cullhalfhouse) · [Builder rules](implementation.md)
 
-**Playtest target** · 22–30 min solo · 12–17 min with four · required work only
+> Remove two sides of the timber shell and clear the slab for a new footprint. The site light is on hire. Bring it back in the same spot and we save the deposit.
 
-**Required +9.** All of the following must pass at handoff.
+## What makes it work
 
-1. Lower the complete red runs `wall 1` and `wall 2` at `Under construction` to 0.5 m. Keep all three fixed seals on green `wall 3` in place.
-2. Strip the scaffold along both red faces. Clear 90% of each occupied strip independently above 0.3 m. Count fallen timber on either strip.
-3. Empty the material stack in the adjoining plot to 85% of its occupied footprint above 0.4 m. Open a 3 × 3 m delivery lane from the entrance through the plot to the rack, including the unloading turn.
+Two six-metre walls meet at a corner. Folding one across the empty slab leaves a second job. Pulling it outward saves clearing, but the light stands just inside the end wall.
 
-**Bonus +4.** Deliver the tagged scaffold board intact to the rack and keep the marked end posts of the rack fixed.
+## Required +9
 
-**Supply.** One 20-fuel allocation beside the retained wall. A second cabinet by the entrance gives 3 wires. A stock loader can pull material into the empty plot.
+Lower the two marked runs, clear the central slab and remove the corner pile. The short returns outside the paint are allowed.
 
-**Crew split.** Work inward from the two free ends. One player isolates the sample wall while another moves stock with the loader.
+![Proposed clearance zones](../maps/cullhalfhouse.svg)
 
-**Playtest.** Verify an intact but displaced sample fails. Park a frame in the unloading turn after clearing the plot and check that the route catches it.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · End wall | 7.95…15.2 | -21.65…-20.7 | 12.5…19.1 | height ≤ 0.55 m | #1745, #1751, #1683 |
+| B · Long return | 14.2…15.2 | -20.7…-8.3 | 12.5…19.1 | height ≤ 0.55 m | #1701 |
+| C · Slab | 8.05…14.2 | -18.5…-8.3 | 12.5…18.7 | lane 6.15 × 6.2 m, rubble 0.45 m | #1678, #1680 |
+| D · Corner pile | 5.4…7.1 | -22.9…-19.9 | 12.3…15 | height ≤ 0.35 m | #1771, #1772, #1774 |
+
+## Bonus +4 · Work light
+
+Keep industrial light #1753 fixed and intact (seal 1/1). Its pocket is outside the slab gauge.
+
+## Dispatch and pacing
+
+Minimum **82 points**, default shared kit. Shared refill of **4 wires + 4 boosters**.
+
+**Proposed arrival, cabinet and handoff** · Outside wall 4 away from the pile. Verify safe footing and access after collapse.
+
+Separate the corner and high planks before peeling the long return outwards. Split the two runs, pile and slab. If both runs fall together the slab and corner still need inspection.
+
+First-success estimate in minutes (solo / four) **20–27 / 11–15**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+Walls 3 and 4 are unscored. The prop compounds do not justify three independent frame seals. The small cluster #1770 has no full-length scaffold. No fictitious rack. The lamp pocket ends before the slab gauge begins.
+
+**Probe and playtest** · Reserve A200–A209. Check the generated foundation, wall joints and whether the spotlight settles in place. Collapse inward to test the slab. If the light shifts at rest, use intact delivery of that lamp to a pad outside wall 4 instead.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

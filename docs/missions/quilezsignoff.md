@@ -1,19 +1,49 @@
-**20 · Hand back the factory** — Quilez Security · `quilezsignoff`
+# 20 · The night shift
 
-The last contract is a working acceptance test. Open receiving, strip two production bays and bring a test load back through the factory. Inspect in order. The forklift will need the space used to move scrap out.
+Quilez Security · `quilezsignoff` · after `mallreopen` · **Designed, offline only** · [Site evidence](../maps/quilezsecurity.md#quilezsignoff) · [Builder rules](implementation.md)
 
-**Playtest target** · 30–40 min solo · 17–24 min with four · required work only
+> Hand back the Quilez warehouse. Strip the office under the racks, drop the high stock, clear receiving and empty the side stack. Save our first consignment for the full premium.
 
-**Required +12.** All of the following must pass at handoff.
+## What makes it work
 
-1. **Receiving.** Open two 3 × 3 m gates at `Low dock`. Empty the occupied receiving apron to 90% above 0.4 m and open the connecting turn. Retain both dock-edge seals. Inspect at the inner gate.
-2. **Production.** In `bd_safe_factory`, lower the machine-bay surround to 0.5 m. Clear 90% of its occupied equipment bed above 0.35 m and 95% of the separate assembly footprint above 0.3 m. Retain three press seals. Open the 3 × 3 m cross-aisle between bays. Seed a contained work-bay fire on phase entry. Extinguish all factory work-bay fires before inspection.
-3. **Collection.** Clear 90% of the occupied warehouse staging strip above 0.4 m. Carry the intact test pallet on the player-driven forklift through the inner then outer receiving checkpoint to the `bd_warehouse` pad. Open the full 3 × 3 m return route, including the warehouse turn. At collection reinspect both gates, both production bays, the apron, all routes, seals, pallet and fires.
+The office is tucked under the rack line. The loaded shelf beside it carries a high container and barrels. Removing the shelf quickly may turn a tidy lower stock row into the hardest cleanup of the career.
 
-**Bonus +6.** Deliver the second, fragile stamp die intact to the pad and keep both warehouse-door seals.
+## Required +12
 
-**Supply.** One 20-fuel and 3-wire allocation at receiving. The first inspection releases 3 bombs in the factory. The second releases 15 fuel and 2 wires at collection. Put the cabinets on the retained side of the travel route. Give the forklift a reachable replacement pad and reserve a second aisle for a player on foot.
+Lower the office core under the steelwork. Clear the overhead rack span and strip the occupied stock below. Empty the receiving row and side stack. Leave no fire in the central work area.
 
-**Crew split.** Split receiving between the gates and apron while a fourth player clears the warehouse approach. During production, separate precision work by the press from clearing the equipment bed and assembly line.
+![Proposed clearance zones](../maps/quilezsignoff.svg)
 
-**Playtest.** Drive through empty, then move the pallet separately. Neither earns a crossing. Replace the forklift mid-trip and verify the pallet can be recovered. A late blockage at receiving must require cleanup without replaying a valid delivery.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Office | 43.85…50.6 | 32.65…38.25 | 9.8…13.75 | height ≤ 0.6 m | #2689, #2690, #2708, #2728, #2735, #2753 |
+| B · High stock | 53.35…62 | 33.35…37.5 | 9.8…19.15 | height ≤ 3 m | #2125, #2950, #2944 |
+| C · Lower stock | 53.25…62 | 32.45…38.1 | 9.8…12.8 | footprint 85% above 0.4 m (~805 cells) | #2154, #2157, #2232 |
+| D · Receiving | 46.15…62 | 21.05…24.4 | 9.8…13.7 | footprint 90% above 0.4 m (~896 cells) | #2142, #2144, #2234, #2253 |
+| E · Side stack | 58…62.6 | 25.7…30.3 | 9.8…13.4 | height ≤ 0.4 m | #2371, #2372, #2373 |
+
+**Fire** · X 43.7–62.1, Z 32.4–38.4, Y 9.8–19.15. Require zero at handoff. No scripted ignition.
+
+## Bonus +6 · First consignment
+
+Deliver container #2144 intact to a painted 4 × 4 m square inside the entrance, clear of receiving. One final check covers the whole warehouse.
+
+## Dispatch and pacing
+
+Minimum **132 points**, default shared kit. Shared refill of **25 fuel + 6 wires + 4 bombs**.
+
+**Proposed arrival, cabinet and handoff** · Inside the entrance against the opposite jamb from the delivery pad. Verify safe footing and access after collapse.
+
+Move the consignment before touching receiving. Empty the lower rack or use it to catch the high load. Work the office last if dumping towards it. Split office, rack, receiving and side stack. A single rack fall leaves two independent rows.
+
+First-success estimate in minutes (solo / four) **32–40 / 18–24**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+The production floor and warehouse are at different heights. This finale stays in #2121. Preserve the central pillar exclusion. No forklift carry detector, phase locks or stamp die.
+
+**Probe and playtest** · Reserve A250–A259. Check rack material, actual high stock, roof beam and entrance access. Test a container left over the stripe, a late fire and a last-second spill into receiving. If the consignment cannot move solo, use crate #2253 on pallet #2252 in group #2251 after testing its mass.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

@@ -1,19 +1,45 @@
-**14 · The last lap** — Villa Gordon · `villapitlane`
+# 14 · The last lap
 
-Woo wants a last drive through the Racing garage. Turn three working bays into an S-course, with room to turn between gates and a clear run back to the finish.
+Villa Gordon · `villapitlane` · after `leeoffice` · **Designed, offline only** · [Site evidence](../maps/villagordon.md#villapitlane) · [Builder rules](implementation.md)
 
-**Playtest target** · 22–30 min solo · 12–17 min with four · required work only
+> Strip both banks of trophy shelves. Leave us a clear pit straight and give the west race car one last run through the garage for a bonus.
 
-**Required +9.** All of the following must pass at handoff.
+## What makes it work
 
-1. Open three 2.8 × 2.2 m gates through separate existing partitions. Survey the connecting bends at the same clearance, including the swept corners, and the return leg to the finish.
-2. Strip the occupied pit equipment from both turn pockets. Clear 90% of each footprint above 0.35 m, excluding the retained display bays.
-3. Drive the tagged small car through the three checkpoints in order and park upright in the finish box. Keep the whole course clear.
+Four long shelves climb each side wall. The high shelves are easier to bring down together, but a bad fall fills the straight. Move the car early to protect it or leave it on display while the walls come down.
 
-**Bonus +4.** Keep all four marked display-bay seals in place.
+## Required +9
 
-**Supply.** Stage a small stock car at the start. The pit wall cabinet gives 12 shells and 15 fuel once. A replacement-car button at the start clears the previous car and resets only the driving sequence.
+Remove all eight shelf runs inside the paint and clear the full pit straight between the displays and door. Loose trophies count where they land.
 
-**Crew split.** Work the three bays independently while a fourth player opens the return leg and checks turning room. The driver can test each bend as it opens.
+![Proposed clearance zones](../maps/villapitlane.svg)
 
-**Playtest.** Try skipping the middle gate and replacing the car after gate two. After a clean drive, obstruct a bend. Clearing it should restore credit without another lap.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · West shelves | 53.85…54.6 | 118.3…126 | 2.3…8.1 | height ≤ 0.4 m | #5100, #5121, #5122, #5123, #5152 |
+| B · East shelves | 74…74.75 | 118.3…126 | 2.3…8.1 | height ≤ 0.4 m | #5124, #5125, #5126, #5127, #5154 |
+| C · Pit straight | 61.3…66.3 | 117.2…132.3 | 2.3…5.3 | lane 5 × 3 m, rubble 0.3 m | #5081, #5103, #5104, #5105 |
+
+## Bonus +4 · Victory lap
+
+Drive west car #3770 through three numbered boxes and park on the east pad #5104 at rest. Moving #3771 off that pad first makes room. Its position is unscored. Only #3770 earns circuit credit.
+
+## Dispatch and pacing
+
+Minimum **73 points**, default shared kit. Shared refill of **20 fuel + 4 wires**.
+
+**Proposed arrival, cabinet and handoff** · Beside the west display pad, off the driving line. Verify safe footing and access after collapse.
+
+Move both cars, strip high to low, sweep the straight and drive. Split each bank into high and low work or assign a driver and sweeper. Losing the car leaves the entire required strip playable.
+
+First-success estimate in minutes (solo / four) **18–25 / 10–14**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+Use authored 5 × 3 m gate footprints centered at (56,130), (64,120), (64,129) in X/Z, spanning Y 2.3–5.3. Test a loop from the west pad through the throat and back to the east pad. Park inside the pad with a 0.5 m inset. The circuit checks order, not direction. No three fictional partitions or trophy seals.
+
+**Probe and playtest** · Reserve A190–A199. Test inline vehicle tagging, powered door movement, suspension rest and turn space with the actual car. Try reverse gear and the wrong car. If a turn fails, use a straight out-and-back with the same vehicle and park. No bonus if the tagged car is lost.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

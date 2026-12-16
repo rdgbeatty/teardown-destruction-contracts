@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     Isla Estocastica     /     islaslipway</text>
+<rect x="41.8" y="159.4" width="58.0" height="131.3" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="45.8" y="175.4" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   Boat roof</text><text x="514" y="111" font-size="14">Y 10.5…15.4 m</text>
+<rect x="244.1" y="132.2" width="134.8" height="205.8" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="248.1" y="148.2" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   Engine shed</text><text x="514" y="169" font-size="14">Y 10.5…14 m</text>
+<rect x="30.0" y="60.0" width="47.3" height="93.4" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="34.0" y="76.0" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Lounge</text><text x="514" y="227" font-size="14">Y 10.5…12.9 m</text>
+<rect x="208.6" y="361.6" width="81.6" height="28.4" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".22"/>
+<text x="212.6" y="377.6" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="490" y="264" fill="#f889b4" font-size="18">D   Parts yard</text><text x="514" y="285" font-size="14">Y 10.2…12.6 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h71.0" stroke="white" stroke-width="3"/><text x="111.0" y="415">3 m</text></g></svg>

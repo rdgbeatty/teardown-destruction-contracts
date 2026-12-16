@@ -2,6 +2,25 @@
 
 Keep **Make room at the dock** (`marinaclearance`) as mission 1. Since 2026-12-15 it targets the stock picnic shed in the harbour park: the shed pays two required points and a cleared shed floor one optional point ([spec](missions/marinaclearance.md)). Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
 
+## Build status · 2026-12-16
+
+Jobs 1–7 have implementations. Job 7 still needs its first game run. Job 8 is **blocked on A130 and its design decisions**. Jobs 9–20 are **designed from offline surveys** with matching inbox previews. Each is available for a builder to prototype. None has passed a game check. See [acceptance and framework dependencies](missions/implementation.md).
+
+| Job | Player decision | Survey | First question to settle |
+|---|---|---|---|
+| 09 | Save the amp before dropping the rig? | [Club](maps/frustrum.md#fruststage) | Where does the light bar meet the ceiling? |
+| 10 | Which half of the roof should land first? | [Field lab](maps/islaestocastica.md#islatents) | Does the refiner survive import? |
+| 11 | How close can you cut to a working press? | [Factory](maps/quilezsecurity.md#quilezbypass) | Can the entry kit separate the belt ends? |
+| 12 | Use the counter as access or clear it for landing space? | [Tiki bar](maps/muratoribeach.md#beachbar) | Can the sign detach intact? |
+| 13 | Keep the floor or turn it into a chute? | [Office](maps/leechemicals.md#leeoffice) | Does the liner break with the entry kit? |
+| 14 | Move the cars now or shelter them on their pads? | [Garage](maps/villagordon.md#villapitlane) | Does the bonus lap fit? |
+| 15 | Fold inward or pull away from the slab? | [House](maps/cullington.md#cullhalfhouse) | Where does the foundation end? |
+| 16 | How do you lift a roof off a boat? | [Workshop](maps/islaestocastica.md#islaslipway) | Does the boat settle inside seal tolerance? |
+| 17 | Which way should an eleven-metre tower fall? | [Yard](maps/frustrum.md#frustmarket) | How does ground height change along the fence? |
+| 18 | Haul crates first or dig them out later? | [Dock](maps/hollowrockisland.md#rockthreeshifts) | Can one player move the cargo? |
+| 19 | Work sideways on each floor or drop through all three? | [Shops](maps/evertidesmall.md#mallreopen) | Can the crew open the intermediate slabs? |
+| 20 | Empty the rack or let its contents catch the fall? | [Warehouse](maps/quilezsecurity.md#quilezsignoff) | Can the rack come out beneath the high load? |
+
 ## Pacing for jobs 7–20
 
 These are design targets for the first successful run on required work alone. The longer briefs respond to feedback that earlier jobs ended too quickly. Times still need playtesting.
@@ -12,11 +31,11 @@ These are design targets for the first successful run on required work alone. Th
 | 12–16 | 22–30 min | 12–17 min | Manage where debris lands across adjoining work areas |
 | 17–20 | 30–40 min | 17–24 min | Reopen a whole site and keep earlier work usable |
 
-**Use official map geometry.** Mark the existing structures and tag retained pieces in place. Never build replacement walls, stalls, cradles or other demolition targets. The [landmark audit](missions/landmark-audit.md) identifies starting points. The proposed subdivisions, salvage pieces and routes still need a scene survey. Where a feature is missing or fused to retained scenery, choose a nearby stock equivalent, document the substitution and preserve the amount and type of work. Stage movable stock cargo or vehicles where needed.
+**Use official map geometry.** Mark the existing structures and tag retained pieces in place. Never build replacement walls, stalls, cradles or other demolition targets. Use the linked site surveys above. The [original landmark audit](missions/landmark-audit.md) is historical. Verify measurements after import. Where a feature is missing or fused to retained scenery, choose a nearby stock equivalent, document the substitution and preserve the amount and type of work. Stage movable stock cargo or vehicles where needed.
 
 **Size the work for both crews.** Give each crew member useful work from arrival. Keep every task possible in sequence for one player. Choose substantial, independently occupied areas. One collapse should leave other work to do. Count large rubble piles by height and forgive scattered scraps. Keep each area’s percentage separate. Survey full routes even where they start empty. Avoid padding with travel, waiting, repeated laps or hunting for fragments.
 
-The first jobs teach the difference between flattening a structure and opening a usable space. The middle jobs ask where the rubble will land and what can be salvaged. The final jobs ask the crew to reopen a working site while keeping several earlier clearances usable. Each numbered brief below supplies a stable save ID, an editor landmark, a primary acceptance test, one optional award, and a supply decision. Dimensions, tolerances, refill quantities and routes are first-playtest values.
+The first jobs teach the difference between flattening a structure and opening a usable space. The middle jobs ask where the rubble will land and what can be salvaged. The final jobs ask the crew to reopen a working site while keeping several earlier clearances usable. The brief controls the work and the stock survey identifies its physical targets. Dimensions, tolerances, refill quantities and routes are first-playtest values.
 
 One file per job is in `docs/missions/`. Read this page, your job's file and the objective rules.
 
@@ -46,20 +65,20 @@ Each **required** award is paid as a bundle if all its conditions pass. Each **b
 - [07 · A boat needs daylight](missions/marinaboatdoor.md) — West Point Marina · `marinaboatdoor`
 - [08 · Catch of the day](missions/rockfishline.md) — Hollowrock Island · `rockfishline`
 - [09 · Load out the band](missions/fruststage.md) — Frustrum · `fruststage`
-- [10 · Two roofs in the rain](missions/islatents.md) — Isla Estocastica · `islatents`
+- [10 · Under one roof](missions/islatents.md) — Isla Estocastica · `islatents`
 - [11 · The press stays](missions/quilezbypass.md) — Quilez Security · `quilezbypass`
 
 ### Direction and sequencing
 
-- [12 · Landward, please](missions/beachbar.md) — Muratori Beach · `beachbar`
+- [12 · Last orders](missions/beachbar.md) — Muratori Beach · `beachbar`
 - [13 · Down one floor](missions/leeoffice.md) — Lee Chemicals · `leeoffice`
 - [14 · The last lap](missions/villapitlane.md) — Villa Gordon · `villapitlane`
 - [15 · Half a house](missions/cullhalfhouse.md) — Cullington · `cullhalfhouse`
-- [16 · The tide can come in](missions/islaslipway.md) — Isla Estocastica · `islaslipway`
+- [16 · Keep her dry](missions/islaslipway.md) — Isla Estocastica · `islaslipway`
 
 ### Final inspections
 
 - [17 · Market morning](missions/frustmarket.md) — Frustrum · `frustmarket`
 - [18 · Three shifts at Hollowrock](missions/rockthreeshifts.md) — Hollowrock Island · `rockthreeshifts`
 - [19 · Open before the doors do](missions/mallreopen.md) — The Evertides Mall · `mallreopen`
-- [20 · Hand back the factory](missions/quilezsignoff.md) — Quilez Security · `quilezsignoff`
+- [20 · The night shift](missions/quilezsignoff.md) — Quilez Security · `quilezsignoff`

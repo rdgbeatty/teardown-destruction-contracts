@@ -6,6 +6,10 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
+## Jobs 9–20 redesigned offline (2026-12-16)
+
+Start at the [catalog](MISSION_CATALOG.md) and [implementation checklist](missions/implementation.md). Twelve site-based designs replace the old briefs. Nine map sheets, zone diagrams and updated inbox previews accompany them. No playable jobs were added. The job 8 material probe and design decisions still come first. Use job 9 to prove loose prop delivery before taking on the jointed sign in job 12. The previous notes below describe earlier states.
+
 ## Job 7 built offline; job 8 redesigned (2026-12-16)
 
 **Job 7 `marinaboatdoor` is playable in the career (commit 28886ac). It has not been run in game.**

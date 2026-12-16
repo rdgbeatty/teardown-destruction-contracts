@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     The Evertides Mall     /     mallreopen</text>
+<rect x="34.9" y="60.0" width="141.7" height="235.9" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="38.9" y="76.0" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   Café</text><text x="514" y="111" font-size="14">Y 18.3…20.5 m</text>
+<rect x="37.8" y="209.5" width="93.2" height="180.5" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="41.8" y="225.5" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   Show flat</text><text x="514" y="169" font-size="14">Y 14…17.35 m</text>
+<rect x="44.6" y="157.1" width="110.6" height="38.8" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="48.6" y="173.1" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Computer island</text><text x="514" y="227" font-size="14">Y 9.7…12 m</text>
+<rect x="30.0" y="212.4" width="92.2" height="23.3" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".22"/>
+<text x="34.0" y="228.4" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="490" y="264" fill="#f889b4" font-size="18">D   Window display</text><text x="514" y="285" font-size="14">Y 9.7…12 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h58.2" stroke="white" stroke-width="3"/><text x="98.2" y="415">3 m</text></g></svg>

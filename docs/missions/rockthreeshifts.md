@@ -1,19 +1,47 @@
-**18 · Three shifts at Hollowrock** — Hollowrock Island · `rockthreeshifts`
+# 18 · Three shifts at Hollowrock
 
-The warehouse hands back one site per shift. Each shift uses space the previous crew cleared. Inspect in order and keep all three sites usable through handoff.
+Hollowrock Island · `rockthreeshifts` · after `frustmarket` · **Designed, offline only** · [Site evidence](../maps/hollowrockisland.md#rockthreeshifts) · [Builder rules](implementation.md)
 
-**Playtest target** · 30–40 min solo · 17–24 min with four · required work only
+> One crew left the awnings up, one left pallets under them and one blocked dispatch. Clear all three messes. We can still sell two marked crates if they arrive intact.
 
-**Required +10.** All of the following must pass at handoff.
+## What makes it work
 
-1. **Shed 1.** Lower the marked roof and awning to 0.6 m. Empty the first material bay to 90% above 0.4 m. Open the first 3 × 3 m haul leg to Shed 2. Inspect at the first bay.
-2. **Shed 2.** Recover the intact marked winch to an inset pad at Shed 1 outside all clearances. Strip the second awning to 0.6 m and clear 90% of the second material bay above 0.4 m. Open the second 3 × 3 m haul leg to the dock. Inspect at Shed 2.
-3. **Loading dock.** Empty the occupied loading apron and the adjacent pallet staging strip to 90% each above 0.3 m. Open the dock turn and resurvey the entire 3 × 3 m haul route through both sheds. Inspect at the dock.
+Two awnings at different elevations overlook the ends of the same apron. The low one barely clears the stacked fish crates. Carry the top crates out first or gamble on finding them after demolition.
 
-**Bonus +4.** Keep all three dock bollard seals intact and extinguish all fires in the three work zones. Seed one contained apron fire when the final shift opens.
+## Required +10
 
-**Supply.** One 20-fuel allocation at arrival. Inspecting Shed 1 opens 3 bombs at Shed 2. Inspecting Shed 2 opens 3 wires at the dock. Supply a stock forklift for missed landings.
+Bring both awnings below the headroom stripe, clear the pallet bank and the opposite stack, and empty dispatch. All five checks stay live together.
 
-**Crew split.** Start on the first roof, first bay, haul lane and winch access in parallel. Use the forklift to bring the winch back against the flow of outgoing scrap.
+![Proposed clearance zones](../maps/rockthreeshifts.svg)
 
-**Playtest.** Obstruct the first haul leg during shift three. Require cleanup without repeating inspections, reissuing stock or seeding another fire. Verify that the winch pad stays clear of every survey.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Low awning | -42…-35.55 | 6.55…10.65 | 4.2…9.3 | height ≤ 2.6 m | #3623 |
+| B · High awning | -34.85…-28.45 | 6.55…10.65 | 4.2…11.1 | height ≤ 2.6 m | #3624 |
+| C · Pallet bank | -42.85…-40.2 | 7.15…13 | 4.2…6.8 | height ≤ 0.35 m | #3588, #3594, #3596, #3597, #3598 |
+| D · Other end | -27.9…-25.35 | 6.45…9.8 | 4.2…6.8 | height ≤ 0.35 m | #3582, #3583, #3584 |
+| E · Dispatch | -49.3…-45.45 | 17…19.4 | 4.2…6.8 | height ≤ 0.35 m | #3601, #3608 |
+
+## Bonus +4 · Cold chain
+
+Park fish crate #3598 and medium crate #3584 intact on separate authored 3 × 3 m squares just beyond dispatch. Both must remain there together.
+
+## Dispatch and pacing
+
+Minimum **111 points**, default shared kit. Shared refill of **20 fuel + 6 wires**.
+
+**Proposed arrival, cabinet and handoff** · On retained apron between dispatch and the bank, separate from collection. Verify safe footing and access after collapse.
+
+Use dispatch first to create carrying room. Move the crates before the awnings, then sweep the ends. Split the two ends, the high span and dispatch. Neither awning clears dispatch by itself.
+
+First-success estimate in minutes (solo / four) **25–33 / 14–19**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+Sheds #763 and #1703 are on opposite sides of the island. The three shifts left work at one dock. The two awning models are static. There is no staged winch, bollard count or ordered inspection.
+
+**Probe and playtest** · Reserve A230–A239. Check apron elevations, actual backing behind both awnings, crate mass and a solo path to both squares. Test one delivered crate rolling out as the other arrives. If only one can be hauled solo, keep only that delivery for the bonus.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

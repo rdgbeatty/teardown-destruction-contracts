@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     Hollowrock Island     /     rockthreeshifts</text>
+<rect x="159.5" y="61.8" width="114.5" height="72.8" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="163.5" y="77.8" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   Low awning</text><text x="514" y="111" font-size="14">Y 4.2…9.3 m</text>
+<rect x="286.4" y="61.8" width="113.6" height="72.8" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="290.4" y="77.8" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   High awning</text><text x="514" y="169" font-size="14">Y 4.2…11.1 m</text>
+<rect x="144.5" y="72.4" width="47.0" height="103.8" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="148.5" y="88.4" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Pallet bank</text><text x="514" y="227" font-size="14">Y 4.2…6.8 m</text>
+<rect x="409.7" y="60.0" width="45.3" height="59.4" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".22"/>
+<text x="413.7" y="76.0" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="490" y="264" fill="#f889b4" font-size="18">D   Other end</text><text x="514" y="285" font-size="14">Y 4.2…6.8 m</text>
+<rect x="30.0" y="247.2" width="68.3" height="42.6" stroke="#e7e389" stroke-width="2" fill="#e7e389" fill-opacity=".22"/>
+<text x="34.0" y="263.2" fill="#e7e389" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">E</text>
+<text x="490" y="322" fill="#e7e389" font-size="18">E   Dispatch</text><text x="514" y="343" font-size="14">Y 4.2…6.8 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h53.2" stroke="white" stroke-width="3"/><text x="93.2" y="415">3 m</text></g></svg>

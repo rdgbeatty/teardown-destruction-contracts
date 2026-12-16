@@ -3,5 +3,5 @@
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.leeoffice = { title = "Lee Chemicals", sender = "Lee Chemicals Facilities", subject = "Down one floor",
-	message = "Strip the raised platform office in the factory, but keep the landing bay below usable when you are done.",
+	message = "Take the long wall off the platform office and empty the lab. Clear the tank shelves underneath. Keep both green walls for the next tenant if you can.",
 	required = 8, bonus = 4, earnedTools = true }

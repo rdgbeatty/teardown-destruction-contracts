@@ -1,19 +1,45 @@
-**12 · Landward, please** — Muratori Beach · `beachbar`
+# 12 · Last orders
 
-The operator wants the carved sign back and the waterfront open from the bungalow path to the end of the jetty. Dropping the roof inland protects the jetty but buries the pickup area.
+Muratori Beach · `beachbar` · after `quilezbypass` · **Designed, offline only** · [Site evidence](../maps/muratoribeach.md#beachbar) · [Builder rules](implementation.md)
 
-**Playtest target** · 22–30 min solo · 12–17 min with four · required work only
+> Close the tiki bar for good. Pull the roof down, strip the bar and clear the chairs from the apron. Save the little Scurvy Tom sign for our new place.
 
-**Required +8.** All of the following must pass at handoff.
+## What makes it work
 
-1. Lower both the shore and water halves of the `tiki bar` roof to 1 m above the deck. Align the zones to the bar’s 100° frame and exclude distant buoys.
-2. Strip the service counter and back-bar fittings. Clear 90% of each occupied run above 0.4 m. Park the intact marked sign in the landward recovery pen outside the surveyed path.
-3. Open a continuous 2 × 2.5 m lane along the jetty and a 2.5 × 2.5 m branch through the bar to the bungalow path. Include the entire junction between the two.
+The hanging sign sits between the customer side and the roof. Get it free while the counter is still a step up, or sort through a fallen roof for it later. The apron doubles as the easiest place to land debris.
 
-**Bonus +3.** Keep both marked jetty lantern seals in place.
+## Required +8
 
-**Supply.** One 3-wire and 10-fuel allocation at the bungalow. Put the pen and an accessible recovery ramp on the same shore.
+Clear the crown above the high stripe, strip the bar body and fittings, then leave the whole customer apron open. Anything on the apron at handoff counts.
 
-**Crew split.** Recover the sign first or support it during the drop. Split the roof, counter and jetty work while leaving a shore-side recovery approach.
+![Proposed clearance zones](../maps/beachbar.svg)
 
-**Playtest.** Try both fall directions. Verify the sign can be hauled ashore solo and that a roof section on the junction blocks both approaches.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
+
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Crown | -58.2…-48.1 | 39.6…46.55 | 4.8…10.8 | height ≤ 3 m | #668, #669, #670, #671, #672, #673 |
+| B · Bar | -56.75…-49.65 | 41.2…45.9 | 4.8…7.8 | footprint 90% above 0.45 m (~551 cells) | #674, #678, #682, #683, #687, #722 |
+| C · Counter apron | -55.8…-50.3 | 37.4…41.2 | 4.8…7.8 | lane 5.5 × 3 m, rubble 0.35 m | #717, #737, #738, #739, #740 |
+
+## Bonus +3 · Last orders
+
+Recover #679 intact to an authored 4 × 3 m collection pad on retained level ground outside the bar and apron. Mark the small hanging face, distinct from #678 and #682.
+
+## Dispatch and pacing
+
+Minimum **57 points**, default shared kit. Shared refill of **15 fuel + 3 bombs**.
+
+**Proposed arrival, cabinet and handoff** · On retained ground beyond the apron, separate from the collection pad. Verify safe footing and access after collapse.
+
+Free the sign and move it out, work the roof away from the apron, then clear the core. Split sign, two roof flanks and furniture. The counter body and loose chairs survive a roof-only shortcut.
+
+First-success estimate in minutes (solo / four) **21–27 / 11–15**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+#674 is one rotated bar model. Separate counter runs would invent detail. The world-aligned stripe deliberately leaves a fringe near palms #86–87. The sign has two child joints. The lanterns hang on the work itself. No continuous jetty or lantern seals.
+
+**Probe and playtest** · Reserve A170–A179. Check the floor and shoreline against the apron, sign joints, release and carrying distance. Drop the sign just outside the pad. If joint-preserving body tagging fails, substitute the loose freezer #722 and resize the pad.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

@@ -16,6 +16,12 @@ Read, in order:
 
 ## Scope for jobs 7–20
 
+For jobs 9–20 read the linked site survey and `docs/missions/implementation.md`.
+The first step is to reproduce the targets and check the listed risks.
+A node name or a proposed rectangle alone cannot prove a route or physics.
+Record contradictions and resolve them against the stock map before building.
+Use the probe range in your brief. Keep untested assumptions visible.
+
 Use the updated job brief for the full required checklist. The Lua stub is
 only an inbox preview. Mark official structures in place (reference §6).
 Survey each proposed area against the map and record any substitutions.

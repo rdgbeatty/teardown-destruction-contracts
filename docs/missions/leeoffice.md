@@ -1,21 +1,47 @@
-**13 · Down one floor** — Lee Chemicals · `leeoffice`
+# 13 · Down one floor
 
-The factory wants the upstairs office stripped and the space underneath ready for deliveries. The fastest way to empty the office fills the downstairs sorting area.
+Lee Chemicals · `leeoffice` · after `beachbar` · **Designed, offline only** · [Site evidence](../maps/leechemicals.md#leeoffice) · [Builder rules](implementation.md)
 
-**Playtest target** · 22–30 min solo · 12–17 min with four · required work only
+> Take the long wall off the platform office and empty the lab. Clear the tank shelves underneath. Keep both green walls for the next tenant if you can.
 
-**Required +8.** All of the following must pass at handoff.
+## What makes it work
 
-1. Strip the `Platform Office` perimeter walls and the interior fit-out. Clear 90% of each occupied footprint separately above deck +0.4 m.
-2. Lower each of two stair-side partitions to 0.6 m above its own landing. Open a 1.5 × 2 m walking route down the stairs using stepped cells.
-3. Empty the occupied downstairs sorting area beside the drop bay to 85% above 0.35 m. Open a 2.5 × 3 m lane across the drop bay from the lower entrance to stores, including the turn under the office.
+The shelves upstairs sit over the tank racks. The slab is a useful workbench until somebody opens a hole. The old office can become a chute, but anything that goes through lands in the lower inspection.
 
-**Bonus +4.** Recover the tagged desk plate intact in the stores bin.
+## Required +8
 
-**Supply.** Separate cabinets give 15 fuel at the upper landing and 2 bombs at the lower entrance. Exclude the permanent slab from both floor surveys.
+Lower the long wall and its liner. Strip the occupied office interior. Empty the rectangle around both lower tank shelves and put out fires in that lower rectangle.
 
-**Crew split.** Split the upstairs work, put one player on the stairs and one below. Agree where panels can land before emptying the office.
+![Proposed clearance zones](../maps/leeoffice.svg)
 
-**Playtest.** Drop a panel after the lower lane passes. Only the lower survey should change. Verify no permanent slab or stair tread enters a sample.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
 
-**Offline survey (2026-12-16, map XML only, not seen in game).** `Platform Office` (#1621) is square to the world axes and 97% static: linoleum deck x 59.7..63.9, z -2.8..10.5, top y 6.1, on a wood-plank slab (#1445, y 5.4..6.0) that belongs to the factory body. That slab is the permanent deck to exclude. Walls: `long_wall` (x 59.4..59.7) and `short_wall` (z -3..-2.7) with metal-security liners (#1627, #1628), plus the green walls x 63.9 and z 10.5 (#1558, #1559, part of the factory body). Fit-out: three `wallshelf` units on the east wall, two chairs, a plant, lab props, a `cabinet_metal_gray` instance and the door instance at the stair head. The stair (#1652) runs x 61.7..63.2 from y 2.0 at z -6.9 up to y 6.0 at z -2.9 (45°, 1.5 m wide). Stepped lane cells fit it exactly. The only lower partition by the stair is a metal plate (#1649, x 59.4..59.6, y 2..5.4, z -2.9..-2.6). The brief's second stair-side partition needs a substitute. Under the office (y 2..5.4) are the sorting area's two shelves of red gas tanks (**explosive**, #1617–#1620) and two green dumpsters. Machine rows stand at x ≈ 50 and ≈ 57 with an aisle x 52..55.5. **Blocker:** the factory's outer walls are the voxscript `walls.lua` (#1402), so the lower entrance, the stores and the drop-bay openings are not in the XML. Look at them in game before placing the lane.
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Long wall | 59.3…59.85 | -2.5…10.3 | 6.1…9 | height ≤ 0.55 m | #1624, #1628 |
+| B · Fit-out | 59.85…63.85 | -2.4…9.5 | 6.1…8.65 | footprint 90% above 0.35 m (~768 cells) | #1629, #1630, #1631, #1634, #1635, #1648 |
+| C · Understorey | 59.9…64.05 | 1…6.3 | 2…5.3 | height ≤ 0.45 m | #1608, #1609, #1617, #1618, #1619, #1620 |
+
+**Fire** · The lower fire box uses the Understorey bounds. Require zero at handoff. No scripted ignition.
+
+## Bonus +4 · Green return
+
+Keep both green walls #1558–1559 fixed (seal 2/2).
+
+## Dispatch and pacing
+
+Minimum **65 points**, default shared kit. Shared refill of **20 fuel + 4 wires**.
+
+**Proposed arrival, cabinet and handoff** · At the foot of stair #1652 on retained factory floor. Verify safe footing and access after collapse.
+
+Clear the lower shelves before making a drop, pull the wall away from the return, then check below again. Split lower shelves, upper fittings, long wall and debris collection. Dropping the office contents rarely empties the lower floor.
+
+First-success estimate in minutes (solo / four) **22–28 / 12–15**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+The short wall, stair and ceiling remain outside scope. There is no second stair partition or invented stores route. Inspect the office lights above the ceiling cut.
+
+**Probe and playtest** · Reserve A180–A189. Check the liner material, merged wall shapes and ceiling clearance. Try both an intact slab and a hole. A tank or plank on the lower shelf line must block handoff. If the green walls merge, protect the single resolved wall shape only after a tag probe.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     Muratori Beach     /     beachbar</text>
+<rect x="30.0" y="139.3" width="364.3" height="250.7" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="34.0" y="155.3" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   Crown</text><text x="514" y="111" font-size="14">Y 4.8…10.8 m</text>
+<rect x="82.3" y="197.0" width="256.1" height="169.5" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="86.3" y="213.0" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   Bar</text><text x="514" y="169" font-size="14">Y 4.8…7.8 m</text>
+<rect x="116.6" y="60.0" width="198.4" height="137.0" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="120.6" y="76.0" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Counter apron</text><text x="514" y="227" font-size="14">Y 4.8…7.8 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h108.2" stroke="white" stroke-width="3"/><text x="148.2" y="415">3 m</text></g></svg>

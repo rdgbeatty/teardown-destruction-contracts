@@ -3,5 +3,5 @@
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}
 CareerCatalog.rockthreeshifts = { title = "Hollowrock Island", sender = "Hollowrock Warehouse", subject = "Three shifts at Hollowrock",
-	message = "We want the yard back one shift at a time: Shed 1, then Shed 2, then the loading dock.",
+	message = "One crew left the awnings up, one left pallets under them and one blocked dispatch. Clear all three messes. We can still sell two marked crates if they arrive intact.",
 	required = 10, bonus = 4, earnedTools = true }

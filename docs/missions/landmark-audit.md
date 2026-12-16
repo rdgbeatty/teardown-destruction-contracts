@@ -1,3 +1,5 @@
+> Historical reconnaissance. Jobs 9–20 have new offline designs and several changed sites. Use the [current catalog and surveys](../MISSION_CATALOG.md) for targets.
+
 ## Landmark audit, jobs 7 to 20 (2026-12-05)
 
 What each brief's official landmark is made of, from

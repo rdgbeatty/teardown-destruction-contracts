@@ -2,6 +2,6 @@
 -- Catalog stub: listed in the inbox once unlocked, not launchable until it has
 -- a scene file and awards.
 CareerCatalog = CareerCatalog or {}
-CareerCatalog.islaslipway = { title = "Isla Estocastica", sender = "Isla Estocastica Boatworks", subject = "The tide can come in",
-	message = "Reopen the slipway from the boat workshop to the water and release our launch into the berth.",
+CareerCatalog.islaslipway = { title = "Isla Estocastica", sender = "Isla Estocastica Boatworks", subject = "Keep her dry",
+	message = "The boat is staying where it is. Take the roof off above it, dismantle the engine shed and clear the old lounge and loose parts. Extra pay if the hull stays on its stand.",
 	required = 10, bonus = 4, earnedTools = true }

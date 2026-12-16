@@ -7,6 +7,8 @@ tools/runs/
 #   python3 tools/import_map.py <official map> <namespace>
 #   python3 tools/career_scene.py
 maps/
+# Authored site notes and diagrams only
+!docs/maps/
 assets/
 marina.xml
 beach.xml

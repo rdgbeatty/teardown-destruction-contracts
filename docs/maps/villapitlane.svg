@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="435" viewBox="0 0 780 435">
+<rect width="780" height="435" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="24" y="32" font-size="18">World X →   Z ↓     ·     Villa Gordon     /     villapitlane</text>
+<rect x="30.0" y="82.4" width="15.3" height="156.6" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".22"/>
+<text x="34.0" y="98.4" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="490" y="90" fill="#48d6bd" font-size="18">A   West shelves</text><text x="514" y="111" font-size="14">Y 2.3…8.1 m</text>
+<rect x="439.7" y="82.4" width="15.3" height="156.6" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".22"/>
+<text x="443.7" y="98.4" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="490" y="148" fill="#ffaf51" font-size="18">B   East shelves</text><text x="514" y="169" font-size="14">Y 2.3…8.1 m</text>
+<rect x="181.5" y="60.0" width="101.7" height="307.1" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".22"/>
+<text x="185.5" y="76.0" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="490" y="206" fill="#8ebaff" font-size="18">C   Pit straight</text><text x="514" y="227" font-size="14">Y 2.3…5.3 m</text>
+<text x="490" y="401" font-size="14">Survey limits only · gaps untested</text>
+<path d="M30 410 h61.0" stroke="white" stroke-width="3"/><text x="101.0" y="415">3 m</text></g></svg>

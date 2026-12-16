@@ -190,8 +190,8 @@ ObjectiveKinds.<kind> = {
 | `seededfire` | `zones` (as `fire`), `seeds` (location tag, each inside a zone) | Starts one fire per seed at load (`SpawnFire`), then as `fire` | 0 fires in its boxes. One condition per yard. A110, A111 unverified in game |
 | `circuit` | `vehicle` (exactly one tagged vehicle), `gates` (trigger tag `=1..n`), `park` (trigger tag), `place` (briefing name) | `tick`: the next gate counts when a player drives the vehicle into it; the completed drive latches; a replaced vehicle starts over | drive complete and the vehicle in the park box at rest (live). A112 to A114 unverified |
 
-Not in the framework yet, though later briefs ask for them: phases and ordered
-inspections, item reset interactions (job 7), and multi-tick surveys with two
+Outside the current framework and unnecessary for the redesigned jobs 9–20 are phases and ordered
+inspections, item reset interactions, and multi-tick surveys with two
 passing sweeps. A job that needs one adds it as a new kind (new behaviour in
 a new file). If the core in `objectives.lua` or `job.lua` must change, write up
 the change instead of making it.

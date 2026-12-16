@@ -1,21 +1,45 @@
-**11 · The press stays** — Quilez Security · `quilezbypass`
+# 11 · The press stays
 
-The press stays in production while the conveyor comes out. A forklift must be able to bring stock in, turn beside the press and leave through the far side.
+Quilez Security · `quilezbypass` · after `islatents` · **Designed, offline only** · [Site evidence](../maps/quilezsecurity.md#quilezbypass) · [Builder rules](implementation.md)
 
-**Playtest target** · 15–22 min solo · 8–12 min with four · required work only
+> We are retiring three short sections of line. Free the feed, cut back the elbow and strip the glass run. We pay extra for all three presses left in place.
 
-**Required +8.** All of the following must pass at handoff.
+## What makes it work
 
-1. Divide `main_conveyor` at the press into infeed and outfeed runs. Clear 85% of each footprint independently above 0.5 m.
-2. Remove the marked transfer assembly beside `machine_press` to 0.6 m. Keep both press seals fixed. Leave a hand-tool approach behind the line.
-3. Clear a 2.5 × 3 m bypass from receiving around the press to dispatch. Survey both bends and the full turning pocket. Clear 90% of the separate occupied dispatch staging bay above 0.35 m.
+Leave the belt inside the machine. Work up to the jaws from two sides, then deal with a glass-sided conveyor across the hall. The empty strip beside a press is a tempting place to dump another line’s scrap.
 
-**Bonus +3.** Drive the tagged forklift through the bypass checkpoints in order and park in its service box.
+## Required +8
 
-**Supply.** One 15-fuel and 2-bomb allocation in the tool crib. Stage a stock forklift at receiving.
+Take the feed and the inner bend down to their painted stubs. Clear the marked portion of the glass line, including any stock left on it.
 
-**Crew split.** Start at both ends, assign one player to the transfer assembly and one to the staging bay. Keep a side pocket for scrap.
+![Proposed clearance zones](../maps/quilezbypass.svg)
 
-**Playtest.** Check a nearly untouched outfeed cannot be hidden by a clean infeed. Drive the stock forklift around both bends at the proposed width.
+World metres. Each row is an independent live condition. References identify stock within the strip or the landmark used to position an empty gauge. Check the survey for exclusions.
 
-**Offline survey (2026-12-16, map XML only).** `main_conveyor` (#1489) is a `<compound>` of static conveyor pieces (y 21.8..23, x 54.6..73 world) plus a `conveyor_control`. Its pieces cannot be tagged (A61), but footprint columns measure it without tags. `machine_press` (#1488) is one vox at world x 60.1..63.8, z -19.6..-15.1. The large press station is beside it (#1502/#1503). The factory interior is mostly large `.vox` models, so `maptools plan` cannot show the walls or the free floor for the bypass. Survey the route in game first. The bonus forklift drive can use the new `circuit` kind (A112–A114).
+| Area | X | Z | Floor → cap Y | Condition | Stock references |
+|---|---|---|---|---|---|
+| A · Feed | 54.5…59.9 | -18.35…-16.45 | 21.8…24.3 | height ≤ 0.35 m | #1491, #1492, #11868 |
+| B · Elbow | 64.2…65.9 | -21.65…-16.2 | 21.8…24.3 | height ≤ 0.35 m | #1493, #1494, #11866 |
+| C · Glass line | 74.65…77.15 | -8.7…-2.3 | 21.8…24.2 | footprint 90% above 0.35 m (~260 cells) | #1510, #1512, #1515, #1516, #1517, #11859 |
+
+## Bonus +3 · Three presses
+
+Keep press #1488 and both small presses #1513 and #1514 fixed (seal 3/3). The large station #1503 is outside the cut.
+
+## Dispatch and pacing
+
+Minimum **49 points**, default shared kit. Shared refill of **20 fuel + 6 shells**.
+
+**Proposed arrival, cabinet and handoff** · On the factory floor away from the feed barrier. Verify safe footing and access after collapse.
+
+Move stock out first, cut the two ends back towards the paint, then strip the glass run. Split the feed, elbow, glass and hauling. No single drop clears both lines.
+
+First-success estimate in minutes (solo / four) **17–22 / 9–12**. Time required work separately from bonus attempts.
+
+## Before implementation
+
+Leave control #1497 and the guard rails outside the feed stripe. The #1489 compound crosses the press bounds. Use only its exposed portions. The high conveyor #1501 passes above the low glass survey. No vehicle route through unseen factory walls. The title describes the premium outcome.
+
+**Probe and playtest** · Reserve A160–A169. Probe conveyor materials and the three seals. Check #1536/#1537 and adjacent safe doors against trigger edges. Place a safe back on the feed at submission. If the belt shares a shape with the press in game, move that cut farther out and repeat the seal test.
+
+Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.
