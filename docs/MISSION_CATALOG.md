@@ -4,7 +4,7 @@ Unlock each email on a successful handoff of the previous job. Balance for one p
 
 ## Build status · 2026-12-16
 
-Jobs 1–8 are **built offline**. The revised jobs still need playtests. Start job 8 with [A130](assumptions/job-rockfishline.md) to check belt breakability before relying on the minimum kit. Jobs 10–15 are built offline and unlock in order after job 9. Jobs 9 and 16–20 have offline surveys and inbox previews. See [acceptance and framework dependencies](missions/implementation.md).
+Jobs 1–15 are **built offline**. The revised jobs still need playtests. Start job 8 with [A130](assumptions/job-rockfishline.md) to check belt breakability before relying on the minimum kit. Jobs 16–20 have offline surveys and inbox previews. See [acceptance and framework dependencies](missions/implementation.md).
 
 | Job | Player decision | Survey | First question to settle |
 |---|---|---|---|

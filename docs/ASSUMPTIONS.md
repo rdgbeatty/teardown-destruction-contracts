@@ -61,3 +61,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 13 · leeoffice](assumptions/job-leeoffice.md) | A180 to A184 |
 | [Job 14 · villapitlane](assumptions/job-villapitlane.md) | A190 to A198 |
 | [Job 15 · cullhalfhouse](assumptions/job-cullhalfhouse.md) | A200 to A202 |
+| [Job 9 · fruststage](assumptions/job-fruststage.md) | A140 to A147 |

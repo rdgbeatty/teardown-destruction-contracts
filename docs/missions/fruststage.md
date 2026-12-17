@@ -1,6 +1,6 @@
 # 09 · Load out the band
 
-Frustrum · `fruststage` · after `rockfishline` · **Designed, offline only** · [Site evidence](../maps/frustrum.md#fruststage) · [Builder rules](implementation.md)
+Frustrum · `fruststage` · after `rockfishline` · **Built offline** · [Site evidence](../maps/frustrum.md#fruststage) · [Builder rules](implementation.md)
 
 > The band has gone home. Take out the stage, clear the front row and save our amp if you can. The pool table is booked for tonight.
 
@@ -43,3 +43,15 @@ The two named speakers are in house11’s attic (#4048–4049). House13 has a re
 **Probe and playtest** · Reserve A140–A149. Check the gap between the light bar and slab #2450, the floor under #2540 and a flat pad beside #2472. Try a hanging light at 8.6 m and a snapped amp. Use the `cargo` edit in `tools/career_scene.py` for the loose amp (match `stage_and_instruments.vox` and `object="amp"`). The body inherits its pose. If the amp cannot be tagged, keep only the pool-table bonus.
 
 Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.
+
+## Implementation (2026-12-17, offline)
+
+Files: `scripts/missions/fruststage.lua`, `fruststage-site.xml`, `tools/scenes/fruststage.py`, `tools/tests/test_fruststage.py`, [assumptions A140–A147](../assumptions/job-fruststage.md). The inbox message is unchanged.
+
+Substitutions and choices:
+
+- **B · Stage ends at x −9.85, not −9.8.** At −9.8 the last 0.25 m column row would reach x −9.7 and sit over the kept side wall #2541, leaving 15 columns that can never clear. The deck grid is 22 × 15 = **330 columns**, not ~345, and needs 281 clear. The rig gauge already stops at −9.85.
+- **Painted line.** A yellow 0.1 m stripe at y 8.45–8.55 on the club's east wall face (x −9.4, z 1–2.5) marks the 8.5 m gauge. It sits outside every volume.
+- **Encore square.** It is a 2 × 2 m square, x −17.9..−15.9, z −3.2..−1.2, west of the pool table, as a box from y 5.75 to 7.35. The amp marks are 0.05 m inside a body-local box derived from the survey (A141). There is no tilt rule, so an amp on its side counts.
+- **Arrival, cabinet and abort post.** The spawn is at (−18.9, 5.9, −2.4). The club cabinet (10 fuel, 6 shells) stands at (−19.7, 5.8, −4.4) by the south wall and the abort post at (−19.6, 5.8, −0.6). All are west of the rig's fall line and east of the washroom wall (x −20.3).
+- **Scene spec.** It removes `main.lua`, `sandbox.lua`, the stock spawn, the alarm lights and the multiplayer group. It tags the pool table `dc_stage_pool` and wraps the stage amp (`stage_and_instruments.vox`, not the `guitar.vox` amp elsewhere) as cargo `dc_stage_amp` / `dc_stage_amp_core`.
