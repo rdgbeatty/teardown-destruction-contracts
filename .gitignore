@@ -30,3 +30,4 @@ beach.xml
 # Serena health-check logs (its cache and project.local.yml: .serena/.gitignore)
 .serena/logs/
 /rockfishline.xml
+/islatents.xml

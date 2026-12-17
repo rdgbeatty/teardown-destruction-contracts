@@ -11,6 +11,10 @@ checks (seals outside every measured volume); it is not passed to the mock.
 """
 
 STOCK = {
+    "islatents-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_tents_refiner": ""}, "pos": [-108, 3.8, 27.25], "voxels": 3076,
+         "box": ([-109.6, 3.8, 25.15], [-106.4, 5.8, 29.25])},
+    ],
     "rockfishline-site.xml": [
         {"kind": "voxbox", "tags": {"dc_fish_deck": ""}, "pos": [-84, 2.3, -57], "voxels": 31 * 3 * 399,
          "box": ([-84, 2.3, -60.1], [-44.1, 2.6, -57])},

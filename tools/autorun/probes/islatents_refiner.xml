@@ -1,0 +1,14 @@
+<scene version="2.0.0">
+	<!-- expect: A151 A152
+	     Stand-ins only: a 3 x 2 x 4 m static metal box tagged explosive with the refiner's
+	     strength 10 stands on a wood deck (top y 0.4) under a wood roof. A fire is
+	     spawned on the deck 0.5 m from it. The stock refiner vox is not copied here. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0.5 12"/>
+	<voxbox pos="-15 -0.2 -15" size="300 2 300" template="concrete" tags="unbreakable"/>
+	<voxbox tags="probe_deck" pos="-7 0 -4" size="140 4 80" template="wood"/>
+	<voxbox tags="explosive probe_refiner" pos="-5 0.4 -2" size="30 20 40" strength="10" template="metal"/>
+	<voxbox pos="-7 4.5 -4" size="140 2 80" template="wood"/>
+	<location tags="probe_fire_seed" pos="-1.5 0.4 0"/>
+	<script file="MOD/scripts/assume/islatents/refiner.lua"/>
+</scene>

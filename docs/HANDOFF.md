@@ -8,7 +8,7 @@ Files, interfaces, harness, map tools and pitfalls are in
 
 ## Jobs 1–8 tuning pass
 
-Jobs 1–8 are built offline. Run the new probes and test each revised site in game. Start with [A130](assumptions/job-rockfishline.md) before timing job 8. The deck is optional, cages are clutter and the cave stays outside the work. Job 9 is next. Earlier notes below describe previous builds.
+Jobs 1–8 are built offline. Run the new probes and test each revised site in game. Start with [A130](assumptions/job-rockfishline.md) before timing job 8. The deck is optional, cages are clutter and the cave stays outside the work. Job 10 is built offline. Complete job 9 to unlock it in sequence. Earlier notes below describe previous builds.
 
 ## Jobs 9–20 redesigned offline (2026-12-16)
 

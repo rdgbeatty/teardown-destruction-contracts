@@ -55,3 +55,4 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 1 · marinaclearance](assumptions/job-marinaclearance.md) | A260 |
 | [Job 2 · beachshade](assumptions/job-beachshade.md) | A270 |
 | [Job 8 · rockfishline](assumptions/job-rockfishline.md) | A130 to A138 |
+| [Job 10 · islatents](assumptions/job-islatents.md) | A150 to A157 |
