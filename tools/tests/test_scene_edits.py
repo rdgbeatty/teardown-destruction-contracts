@@ -35,7 +35,11 @@ def run():
         '\t<body tags="dc_amp" dynamic="true" pos="-2.48029 0.60001 0.85746" rot="0 -5.4 0">',
         '\t\t<vox prop="false" tags="old dc_amp_core" object="amp"/>',
         '\t</body>'], "cargo inherits the stock pose once and keeps its core at local origin")
-    for source in ([amp, amp], ["<body>", amp, "</body>"], [amp.replace("/>", ">"), "\t</vox>"]):
+    jointed = [amp.replace("/>", ">"), '\t\t<joint pos="1 0 0"/>', "\t</vox>"]
+    lines = career_scene.apply_edit(jointed, dict(cargo, joints=1))
+    check(lines[2:4] == ['\t\t\t<joint pos="1 0 0"/>', "\t\t</vox>"],
+          "a declared joint stays in the cargo core's local frame")
+    for source in ([amp, amp], ["<body>", amp, "</body>"], jointed):
         try:
             career_scene.apply_edit(source, cargo)
         except career_scene.SpecError:
@@ -71,3 +75,10 @@ def run():
           "shapes skips a compound's members inside the block")
     lines = edited({"tag": r'name="road"', "tags": "dc_road"})
     check("dc_road" in lines[7], "a shape after a closed compound elsewhere is fine")
+
+    import import_map
+    mixed = r'<instance file="MOD/assets/prefab\orange_tube_light.xml" name="keep\this"/>'
+    normalized = import_map.normalize_xml_paths(mixed)
+    check(normalized == r'<instance file="MOD/assets/prefab/orange_tube_light.xml" name="keep\this"/>'
+          and import_map.REFERENCE.findall(normalized) == ["assets/prefab/orange_tube_light.xml"],
+          "mixed Quilez separators are normalized before asset discovery")

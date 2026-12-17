@@ -37,7 +37,8 @@ game update that moves things fails loudly instead of silently.
     {"cargo": pattern, "body": "dc_amp", "core": "dc_amp_core"}
         Wrap a single self-closing loose vox in a tagged dynamic body for
         delivery. Move its pose to the body so delivery points are local to
-        the stock model. Jointed props need a separate attachment review.
+        the stock model. For a jointed prop specify "joints": count to
+        preserve exactly that many direct joint children on the core.
     {"find": pattern, "id": id, "value": cash, "name": description}   # wraps
         the one loose prop vox (prop="true") opening on the matched line in a
         dynamic <body tags="valuable=<id> value=<cash>" desc=<name>>, as the stock
@@ -52,6 +53,8 @@ game update that moves things fails loudly instead of silently.
         game places instances), with the tags added to its first <body> and to
         that body's first <vox>. Read at build time, so the prefab stays out of
         the repository. Assumption A120 (docs/assumptions/job-marinaboatdoor.md).
+        For a circuit use "vehicle": "dc_car" in place of "body" and "vox"
+        to mark the prefab's sole vehicle.
 
 Remove the stock controllers that conflict with the career (sandbox.lua, the
 map's main.lua, alarms, ammo pickups and deathmatch spawns in the
@@ -188,8 +191,13 @@ def ancestors(lines, index):
 
 def wrap_cargo(lines, index, edit):
     line = lines[index]
-    if not re.fullmatch(r'\s*<vox\s+[^>]+/>\s*', line) or 'prop="true"' not in line:
-        raise SpecError("cargo must be a self-closing loose vox on line %d" % (index + 1))
+    if not re.fullmatch(r'\s*<vox\s+[^>]+>\s*', line) or 'prop="true"' not in line:
+        raise SpecError("cargo must be a loose vox on line %d" % (index + 1))
+    end = block_end(lines, index)
+    children = lines[index + 1:end]
+    if len(children) != edit.get("joints", 0) or any(
+            not re.fullmatch(r'\s*<joint\s+[^>]+/>\s*', child) for child in children):
+        raise SpecError("unexpected cargo attachments on line %d" % (index + 1))
     if any(re.match(r"\s*<(body|compound)\b", parent) for parent in ancestors(lines, index)):
         raise SpecError("cargo already belongs to a body or compound on line %d" % (index + 1))
     body, core = edit["body"], edit["core"]
@@ -199,9 +207,10 @@ def wrap_cargo(lines, index, edit):
     transform = r'\s+(?:pos|rot)="[^"]*"'
     pose = "".join(re.findall(transform, line))
     shape = re.sub(transform, "", line).replace('prop="true"', 'prop="false"')
-    wrapped = [f'{indent}<body tags="{body}" dynamic="true"{pose}>',
-               "\t" + add_tags(shape, core), indent + "</body>"]
-    return lines[:index] + wrapped + lines[index + 1:]
+    wrapped = [f'{indent}<body tags="{body}" dynamic="true"{pose}>', "\t" + add_tags(shape, core)]
+    wrapped.extend("\t" + child for child in lines[index + 1:end + 1])
+    wrapped.append(indent + "</body>")
+    return lines[:index] + wrapped + lines[end + 1:]
 
 
 def wrap_find(lines, index, edit):
@@ -243,11 +252,17 @@ def inline_prefab(lines, index, edit):
     first = list(root)[0] if root.tag == "prefab" and len(root) else None
     if first is None:
         raise SpecError("empty prefab: %s" % source)
-    bodies = first.findall(".//body")
-    if not bodies or bodies[0].find("vox") is None:
-        raise SpecError("the prefab %s has no <body> with a <vox>" % source)
-    body, vox = bodies[0], bodies[0].find("vox")
-    for element, tags in ((body, edit["body"]), (vox, edit["vox"])):
+    if "vehicle" in edit:
+        vehicles = first.findall(".//vehicle")
+        if len(vehicles) != 1 or "body" in edit or "vox" in edit:
+            raise SpecError("expected one vehicle and a vehicle-only tag edit for %s" % source)
+        targets = [(vehicles[0], edit["vehicle"])]
+    else:
+        bodies = first.findall(".//body")
+        if not bodies or bodies[0].find("vox") is None:
+            raise SpecError("the prefab %s has no <body> with a <vox>" % source)
+        targets = [(bodies[0], edit["body"]), (bodies[0].find("vox"), edit["vox"])]
+    for element, tags in targets:
         have = (element.get("tags") or "").split()
         element.set("tags", " ".join(have + [t for t in tags.split() if t not in have]))
     indent = instance.group(1)

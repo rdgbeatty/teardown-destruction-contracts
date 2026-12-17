@@ -38,6 +38,17 @@ EDITOR_NAME = re.compile(r'name="instance=[^"]*"')
 PREFIX = re.compile(r"MOD/([A-Za-z0-9_\-./]+/)(?=[\"'])")
 
 
+def normalize_xml_paths(text):
+    """Quilez uses mixed separators in prefab references. Leave Lua escapes alone."""
+    def normalize(match):
+        path = match.group(1).replace("\\", "/")
+        if ".." in path.split("/") or path.startswith("/"):
+            raise ValueError("invalid relative map asset: " + path)
+        return "MOD/" + path
+
+    return re.sub(r"""MOD/([\w./\\ -]+\.[a-zA-Z0-9]+)(?=["'])""", normalize, text)
+
+
 def import_map(source_name, namespace, quiet=False):
     source = os.path.join(GAME, "mods", source_name)
     target = os.path.join(ROOT, "maps", namespace)
@@ -68,6 +79,8 @@ def import_map(source_name, namespace, quiet=False):
         if os.path.splitext(relative)[1].lower() in TEXT_EXTENSIONS:
             with open(source_path, encoding="utf-8", newline="") as handle:
                 text = handle.read()
+            if relative.lower().endswith(".xml"):
+                text = normalize_xml_paths(text)
             scanned = EDITOR_NAME.sub("", text)
             pending.extend(match.group(1) for match in REFERENCE.finditer(scanned))
             pending.extend(match.group(1).rstrip("/") for match in PREFIX.finditer(scanned))
