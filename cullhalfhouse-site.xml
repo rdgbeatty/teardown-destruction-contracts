@@ -1,0 +1,42 @@
+<prefab version="2.0.0">
+	<!-- World coordinates from Cullington, docs/maps/cullington.md#cullhalfhouse.
+	     #1680 foundation at (7.1, 12.1, -21.6) is 80 x 4 x 143 voxels.
+	     Its top is 12.5. Wall 1 (#1682) and wall 2 (#1700) start there.
+	     Crates #1771/2 sit on Y 12.3. Floor by the arrival is estimated
+	     from the crates and skylift #1941. See A200 to A202. -->
+	<group name="Half a house">
+		<trigger tags="dc_half_end" pos="11.575 12.55 -21.175" type="box" size="7.25 6.55 0.95"/>
+		<location tags="dc_half_end_floor" pos="11.575 12.5 -21.175"/>
+		<trigger tags="dc_half_return" pos="14.7 12.55 -14.5" type="box" size="1 6.55 12.4"/>
+		<location tags="dc_half_return_floor" pos="14.7 12.5 -14.5"/>
+		<!-- Six adjoining strips from Z -18.5 to -8.3. Exclude light #1753,
+		     retained wall 3 and the plank #1748 overhead at Y 18.8. -->
+		<trigger tags="dc_half_slab=1" pos="11.125 12.6 -17.65" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_slab=2" pos="11.125 12.6 -15.95" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_slab=3" pos="11.125 12.6 -14.25" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_slab=4" pos="11.125 12.6 -12.55" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_slab=5" pos="11.125 12.6 -10.85" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_slab=6" pos="11.125 12.6 -9.15" type="box" size="6.15 6.1 1.7"/>
+		<trigger tags="dc_half_pile" pos="6.25 12.35 -21.4" type="box" size="1.7 2.65 3"/>
+		<location tags="dc_half_pile_floor" pos="6.25 12.3 -21.4"/>
+
+		<body name="Site cabinet" tags="dc_half_supply unbreakable" pos="5.1 12.3 -11.9">
+			<voxbox pos="-.35 0 -.3" size="7 2 6" material="masonry" color=".28 .34 .32"/>
+			<voxbox pos="-.3 .2 -.25" size="6 8 5" material="metal" color=".72 .24 .16"/>
+			<voxbox pos="-.3 1.0 -.25" size="6 1 5" material="metal" color=".95 .78 .25"/>
+			<voxbox pos="-.3 1.1 -.25" size="6 3 5" material="metal" color=".72 .24 .16"/>
+		</body>
+
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="3.5 12.6 -11.7" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="3.5 12.6 -10.9" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="3.5 12.6 -10.1" rot="0 -90 0"/>
+			<location tags="dc_spawn" pos="3.5 12.6 -9.3" rot="0 -90 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="5.1 12.3 -9.1">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>

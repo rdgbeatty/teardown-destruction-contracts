@@ -1,6 +1,6 @@
 # 14 · The last lap
 
-Villa Gordon · `villapitlane` · after `leeoffice` · **Designed, offline only** · [Site evidence](../maps/villagordon.md#villapitlane) · [Builder rules](implementation.md)
+Villa Gordon · `villapitlane` · after `leeoffice` · **Built offline, not played** · [Site evidence](../maps/villagordon.md#villapitlane) · [Builder rules](implementation.md) · [Assumptions A190–A199](../assumptions/job-villapitlane.md)
 
 > Strip both banks of trophy shelves. Leave us a clear pit straight and give the west race car one last run through the garage for a bonus.
 
@@ -41,5 +41,7 @@ First-success estimate in minutes (solo / four) **18–25 / 10–14**. Time requ
 Use authored 5 × 3 m gate footprints centered at (56,130), (64,120), (64,129) in X/Z, spanning Y 2.3–5.3. Test a loop from the west pad through the throat and back to the east pad. Park inside the pad with a 0.5 m inset. The circuit checks order, not direction. No three fictional partitions or trophy seals.
 
 **Probe and playtest** · Reserve A190–A199. Test inline vehicle tagging, powered door movement, suspension rest and turn space with the actual car. Try reverse gear and the wrong car. If a turn fails, use a straight out-and-back with the same vehicle and park. No bonus if the tagged car is lost.
+
+**As built (offline)** · Layer `villapitlane-site.xml`, scene spec `tools/scenes/villapitlane.py`, mission `scripts/missions/villapitlane.lua`, test `tools/tests/test_villapitlane.py`. Shelf zones are height ≤ 0.4 m from world Y 2.35 over a 2.3 floor marker. The straight is five adjacent 3.02 m lane cells (rubble 0.3 m). All three gates are 5 m in X by 3 m in Z. The park box is the east pad inset 0.5 m, from the pad top. The cabinet (20 fuel, 4 wires), abort post and arrival stand at the west end of the west pad. The only scene edit beyond the stock strip-out is the inline `vehicle` tag `dc_pit_car` on #3770.
 
 Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.

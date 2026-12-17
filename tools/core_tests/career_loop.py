@@ -123,13 +123,21 @@ def test_solo_loop():
     fish.tick()
     check("mail.rockfishline=1" in fish.reg(RECORD) and fish.e.started is not None
           and fish.e.started[2] == "MOD/rockfishline.xml", "job 8 launches the fish hall")
-    preview = office({RECORD: "1;best.mallreopen=7"})
-    preview.e.screen = 2
-    for action in ("read", "launch"):
-        preview.e.reg["level.democareer.office.request"] = action + ":quilezsignoff"
-        preview.tick()
-    check("mail.quilezsignoff=1" in preview.reg(RECORD) and preview.e.started is None,
-          "an unbuilt contract can be read but not launched")
+    # Each later email must launch its own scene after a minimum-score career.
+    import run_ingame
+    for contract in run_ingame.contract_order()[8:]:
+        preview = office({RECORD: run_ingame.fixture_record([contract])})
+        preview.e.screen = 2
+        for action in ("read", "launch"):
+            preview.e.reg["level.democareer.office.request"] = action + ":" + contract
+            preview.tick()
+        check("mail." + contract + "=1" in preview.reg(RECORD), contract + " opens after its predecessor")
+        definition = preview.lua.eval("_T.contracts")[contract]
+        if definition.file:
+            check(preview.e.started is not None and preview.e.started[2] == definition.file,
+                  contract + " launches its scene from HQ")
+        else:
+            check(preview.e.started is None, contract + " stays a preview until built")
 
 
 def marina_site(registry=None):

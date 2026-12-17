@@ -47,17 +47,11 @@ local function load(condition)
 	return { zone = zone, origin = origin }
 end
 
--- Preserve centimetre limits (e.g. 0.45 m) and show at least one decimal.
-local function metres(value)
-	local text = string.format("%.2f", value):gsub("0$", "")
-	return text
-end
-
 local function evaluate(condition, target)
 	local height, top = measureTop(target.zone, target.origin[2])
 	local clear = heightIsClear(height, condition.limit)
 	local shown = math.ceil(height * 100 - 0.0001) / 100
-	local text = string.format("%s / %s m limit", clear and "Clear" or metres(shown) .. " m high", metres(condition.limit))
+	local text = string.format("%s / %s m limit", clear and "Clear" or Measure.metres(shown) .. " m high", Measure.metres(condition.limit))
 	local marker = { pos = VecAdd(target.origin, Vec(0, math.max(height, condition.limit) + 0.55, 0)),
 		text = condition.name, pass = clear }
 	if not clear and Measure.lowShare(target.zone, target.origin[2] + condition.limit) >= pointerShare then
@@ -68,7 +62,7 @@ local function evaluate(condition, target)
 end
 
 local function summary(condition)
-	return string.format("Lower %s to %s m", condition.name, metres(condition.limit))
+	return string.format("Lower %s to %s m", condition.name, Measure.metres(condition.limit))
 end
 
 ObjectiveKinds = ObjectiveKinds or {}

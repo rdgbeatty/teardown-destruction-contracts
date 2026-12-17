@@ -73,7 +73,7 @@ local function evaluate(condition, target)
 end
 
 local function summary(condition)
-	return string.format("Open %s %.1f × %.1f m", condition.name, condition.width, condition.headroom)
+	return string.format("Open %s %s × %s m", condition.name, Measure.metres(condition.width), Measure.metres(condition.headroom))
 end
 
 ObjectiveKinds = ObjectiveKinds or {}

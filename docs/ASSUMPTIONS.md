@@ -56,3 +56,8 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 2 · beachshade](assumptions/job-beachshade.md) | A270 |
 | [Job 8 · rockfishline](assumptions/job-rockfishline.md) | A130 to A138 |
 | [Job 10 · islatents](assumptions/job-islatents.md) | A150 to A157 |
+| [Job 11 · quilezbypass](assumptions/job-quilezbypass.md) | A160 to A162 |
+| [Job 12 · beachbar](assumptions/job-beachbar.md) | A170 and A171 |
+| [Job 13 · leeoffice](assumptions/job-leeoffice.md) | A180 to A184 |
+| [Job 14 · villapitlane](assumptions/job-villapitlane.md) | A190 to A198 |
+| [Job 15 · cullhalfhouse](assumptions/job-cullhalfhouse.md) | A200 to A202 |

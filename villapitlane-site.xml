@@ -1,0 +1,69 @@
+<prefab version="2.0.0">
+	<!-- Job 14 · The last lap. Coordinates are in the frame of Villa Gordon's
+	     root "Everything" group (46.3 -19.3 98.7, yaw -180), not world: the scene
+	     spec instances this layer inside a group with that transform. A world
+	     point (X, Y, Z) is (46.3 - X, Y + 19.3, 98.7 - Z) here.
+
+	     The targets are official map geometry (docs/maps/villagordon.md#villapitlane):
+	     - Eight counter-top_brush shelf runs, four per side wall, 0.7 x 7.5 m, tops at
+	       world Y 3.6, 5.0, 6.4 and 7.8: west #5100 #5121 #5122 #5123 (world X 53.8..54.5),
+	       east #5127 #5126 #5125 #5124 (world X 74.1..74.8), all at world Z 118.4..125.9.
+	       Trophy props on them (#5152 gearbox west, #5154 helmet east) count where
+	       they land. The cement side walls (#5097 west to X 53.7, #5092 east from
+	       X 74.9) stay outside both zones.
+	     - Garage floor #5103 (hardwood, top world Y 2.3). Display pads #5105 west
+	       (X 43..53.2) and #5104 east (X 58.9..69.1), both Z 132.6..141.9, top Y 2.4.
+	     - Race cars: #3770 (west, world 48.6 2.4 137.2) is tagged dc_pit_car by
+	       tools/scenes/villapitlane.py; #3771 (east, world 64.6 2.4 137.2) is not.
+	     This layer adds only triggers, floor markers, the cabinet, the abort post
+	     and the arrival. Box triggers are centred in X/Z and extend upward. -->
+	<group name="The last lap">
+		<group name="West shelves">
+			<!-- World X 53.85..54.6, Z 118.3..126, Y 2.35..8.1 over the 2.3 floor. -->
+			<trigger tags="dc_pit_west" pos="-7.925 21.65 -23.45" type="box" size="0.75 5.75 7.7"/>
+			<location tags="dc_pit_west_floor" pos="-7.925 21.6 -23.45"/>
+		</group>
+		<group name="East shelves">
+			<!-- World X 74..74.75, Z 118.3..126, Y 2.35..8.1. -->
+			<trigger tags="dc_pit_east" pos="-28.075 21.65 -23.45" type="box" size="0.75 5.75 7.7"/>
+			<location tags="dc_pit_east_floor" pos="-28.075 21.6 -23.45"/>
+		</group>
+		<group name="Pit straight">
+			<!-- Lane gauge: world X 61.3..66.3, Z 117.2..132.3, Y 2.35..5.3; five
+			     adjacent 3.02 m cells, 1 at the north end (#5081 backdrop side). -->
+			<trigger tags="dc_pit_lane=1" pos="-17.5 21.65 -20.01" type="box" size="5 2.95 3.02"/>
+			<trigger tags="dc_pit_lane=2" pos="-17.5 21.65 -23.03" type="box" size="5 2.95 3.02"/>
+			<trigger tags="dc_pit_lane=3" pos="-17.5 21.65 -26.05" type="box" size="5 2.95 3.02"/>
+			<trigger tags="dc_pit_lane=4" pos="-17.5 21.65 -29.07" type="box" size="5 2.95 3.02"/>
+			<trigger tags="dc_pit_lane=5" pos="-17.5 21.65 -32.09" type="box" size="5 2.95 3.02"/>
+		</group>
+		<group name="Victory lap">
+			<!-- 5 x 3 m gates (X x Z), world Y 2.3..5.3, centred at world
+			     (56,130), (64,120), (64,129). -->
+			<trigger tags="dc_pit_gate=1" pos="-9.7 21.6 -31.3" type="box" size="5 3 3"/>
+			<trigger tags="dc_pit_gate=2" pos="-17.7 21.6 -21.3" type="box" size="5 3 3"/>
+			<trigger tags="dc_pit_gate=3" pos="-17.7 21.6 -30.3" type="box" size="5 3 3"/>
+			<!-- East pad #5104 with a 0.5 m inset: world X 59.4..68.6, Z 133.1..141.4,
+			     from the pad top (Y 2.4). -->
+			<trigger tags="dc_pit_park" pos="-17.7 21.7 -38.55" type="box" size="9.2 3 8.3"/>
+		</group>
+
+		<!-- West end of the west display pad, west of the car and off its line. -->
+		<body name="Pit cabinet" tags="dc_pit_supply unbreakable" pos="2.7 21.7 -42.2">
+			<voxbox pos="-.3 0 -.3" size="6 12 6" template="metal" color=".62 .16 .12"/>
+			<voxbox pos=".3 .6 -.2" size="1 3 4" template="metal" color=".90 .75 .20" pbr="0 0 0 1"/>
+		</body>
+
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="2.3 21.7 -36.3" rot="0 90 0"/>
+			<location tags="dc_spawn" pos="1.5 21.7 -36.3" rot="0 90 0"/>
+			<location tags="dc_spawn" pos="2.3 21.7 -37.1" rot="0 90 0"/>
+			<location tags="dc_spawn" pos="1.5 21.7 -37.1" rot="0 90 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="2.7 21.7 -34.8">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>

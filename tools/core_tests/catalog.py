@@ -36,6 +36,11 @@ def test_catalog():
 		return req, max, ids
 	""")
     check(totals == (144, 204, 20), "20 contracts, 144 required and 204 total points (got %s)" % (totals,))
+    import run_ingame
+    points = engine.lua.eval("_T.contractPoints")
+    catalog = engine.lua.eval("_T.contracts")
+    check(run_ingame.REQUIRED_POINTS == {key: points(catalog[key])[0] for key in engine.lua.eval("_T.contractOrder").values()},
+          "every runner fixture credits the minimum score for each predecessor")
     # One file per mission, all listed in the manifest, all in the career order.
     scripts = os.path.join(MOD, "scripts")
     files = sorted(os.path.splitext(n)[0] for n in os.listdir(os.path.join(scripts, "missions")) if n.endswith(".lua"))

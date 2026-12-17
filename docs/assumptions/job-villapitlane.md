@@ -1,0 +1,17 @@
+# Job 14 · The last lap
+
+All items are **Unverified**. The [brief](../missions/villapitlane.md) and [survey](../maps/villagordon.md#villapitlane) give the bounds and stock IDs. The layer is in Villa Gordon's root frame (46.3 −19.3 98.7, yaw −180): world (X, Y, Z) is layer (46.3 − X, Y + 19.3, 98.7 − Z). The offline harness supplies zone occupancy and stub vehicles (A112, A113 as in `test_kind_fire_circuit.py`). It does not simulate collapse, driving, suspension or turn space. The circuit kind's own rows are A112–A114 in [kinds-fire-circuit.md](kinds-fire-circuit.md).
+
+| ID | Assumption | Test in Teardown |
+|---|---|---|
+| A190 | The inline vehicle edit tags the west car #3770 (stock instance `pos="0.0 0.0 0.1"`, `racingcar_red.xml`) so `FindVehicles("dc_pit_car", true)` returns exactly one vehicle, and the east car #3771 stays untagged. | `run_ingame.py jobs --jobs villapitlane` logs `job init, error nil`. HUD shows `Gate 0 of 3`. Enter #3771 and drive it through gate 1: the row must stay at 0. |
+| A191 | Both shelf zones fail at dispatch (top shelves at world Y 7.8, limit plane 2.7) and read clear when every run and trophy is on the floor below 0.4 m. Nothing permanent (wall brackets, skirting, the cement walls at X 53.7 and 74.9) stands inside X 53.85…54.6 or 74…74.75 above Y 2.7. | Strip one bank completely, sweep it, read the row. If it stays amber, find the tallest-piece pointer and record what it is. |
+| A192 | The pit straight lane (X 61.3…66.3, Z 117.2…132.3, Y 2.35…5.3) starts open: no stock lamp, sign, rail or floor step blocks it, and the floor between the hardwood (to Z 126.7) and the pads is at Y 2.3. | Read the Pit straight row at dispatch. It should say `Open`. If not, note the marker position. |
+| A193 | A shelf run or trophy that falls into the straight blocks it; a scatter of trophies below 0.3 m does not. | Drop one high shelf run into the straight. Check the row turns amber, then sweep. |
+| A194 | `IsVehicleInTrigger` sees the race car in each 5 × 3 m gate at driving speed (A114 at car speeds). | Drive the loop at speed. Each gate must tick. Try reverse gear through a gate; it should count, as direction is not checked. |
+| A195 | The loop west pad → gate 1 (56,130) → gate 2 (64,120) → gate 3 (64,129) → east pad is drivable: the throat by gate 1 is passable, the 5 m straight allows a turn between gates 2 and 3, and the car can climb the 0.1 m pad edges. | Drive it with the stock car before and after the shelves come down. If the turn fails, use a straight out-and-back with the same car and park, and record the substitution in the brief. |
+| A196 | The parked car settles under 0.5 m/s on the east pad inside the 0.5 m inset park box (A113), with #3771 moved off first. | Park, release, watch the row turn green within a few seconds. Try leaving #3771 in place to confirm the brief's warning. |
+| A197 | Arrival, abort post and cabinet at the west end of the west pad (world X 43.6…44.8, Z 133.5…140.9, Y 2.4) stand on the pad, clear of the car and off its driving line, and stay reachable after both banks fall. | Spawn solo and with four. Check for clipping into walls or displays at the pad's west edge. Drive the car off the pad past the cabinet. |
+| A198 | Losing #3770 (destroyed or replaced) resets the drive and costs only the bonus. | Wreck the car with a pipe bomb after a full lap. The bonus row returns to `Gate 0 of 3`, the required award still pays 9. |
+
+A199 is reserved. Nothing has been run. Target 18–25 minutes solo and 10–14 with four, required work only. No timings recorded.

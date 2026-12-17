@@ -11,6 +11,30 @@ checks (seals outside every measured volume); it is not passed to the mock.
 """
 
 STOCK = {
+    "cullhalfhouse-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_half_light": ""}, "pos": [9.9, 12.5, -19.6], "voxels": 463,
+         "box": ([9.16, 12.5, -20.46], [10.77, 15.8, -18.78])},
+    ],
+    "quilezbypass-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_qb_press": ""}, "pos": [-61.9, 21.8, 17.3], "voxels": 8492,
+         "box": ([-63.8, 21.8, 15.1], [-60.1, 26.5, 19.6])},
+        {"kind": "voxbox", "tags": {"dc_qb_press": ""}, "pos": [-77.8, 21.8, 10.2], "voxels": 4701,
+         "box": ([-78.5, 21.8, 8.9], [-77, 25.9, 11.6])},
+        {"kind": "voxbox", "tags": {"dc_qb_press": ""}, "pos": [-74.1, 21.8, 10.3], "voxels": 4701,
+         "box": ([-74.9, 21.8, 8.9], [-73.4, 25.9, 11.6])},
+    ],
+    "beachbar-site.xml": [
+        {"kind": "body", "tags": {"dc_bar_sign": ""}, "pos": [-52.5, 7.6, 41.75], "item": True,
+         "box": ([-53.7, 7.6, 41.42], [-51.22, 9.4, 41.95])},
+        {"kind": "voxbox", "tags": {"dc_bar_core": ""}, "pos": [-52.5, 7.6, 41.75], "voxels": 346, "item": True,
+         "box": ([-53.7, 7.6, 41.42], [-51.22, 9.4, 41.95])},
+    ],
+    "leeoffice-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_office_green": ""}, "pos": [63.9, 6, 10.5], "voxels": 132 * 32,
+         "box": ([63.9, 6, -2.7], [64, 9.2, 10.5])},
+        {"kind": "voxbox", "tags": {"dc_office_green": ""}, "pos": [59.6, 6, 10.5], "voxels": 44 * 32,
+         "box": ([59.6, 6, 10.5], [64, 9.2, 10.6])},
+    ],
     "islatents-site.xml": [
         {"kind": "voxbox", "tags": {"dc_tents_refiner": ""}, "pos": [-108, 3.8, 27.25], "voxels": 3076,
          "box": ([-109.6, 3.8, 25.15], [-106.4, 5.8, 29.25])},

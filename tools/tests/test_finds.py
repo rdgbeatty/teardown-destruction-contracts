@@ -18,7 +18,7 @@ from _finds import FINDS  # noqa: E402
 
 OFFICE = "level.democareer.office."
 # The job layers built from each map: no find may sit in their measured volumes.
-LAYERS = {"westpointmarina": ["marina-yard.xml"], "muratoribeach": ["beach-shade.xml"]}
+LAYERS = {"westpointmarina": ["marina-yard.xml", "marinaboatdoor-site.xml"], "muratoribeach": ["beach-shade.xml", "beachbar-site.xml"]}
 
 
 def key(find_id):
@@ -74,7 +74,8 @@ def test_scene_edits():
     print("finds: scene edits")
     import career_scene
     specs = career_scene.load_specs()
-    for scene, name in (("marina.xml", "westpointmarina"), ("beach.xml", "muratoribeach")):
+    for scene, name in (("marina.xml", "westpointmarina"), ("marinaboatdoor.xml", "westpointmarina"),
+                        ("beach.xml", "muratoribeach"), ("beachbar.xml", "muratoribeach")):
         spec = specs[scene]
         if not os.path.isfile(os.path.join(harness.MOD, "maps", spec["namespace"], "main.xml")):
             print("  skip  %s: maps/%s not imported" % (scene, spec["namespace"]))

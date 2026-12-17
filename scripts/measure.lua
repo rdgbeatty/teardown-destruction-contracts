@@ -160,8 +160,15 @@ local function lowShare(trigger, heightY)
 	return total > 0 and low / total or 1
 end
 
+-- Preserve centimetre limits (e.g. 0.45 m) and show at least one decimal.
+local function metres(value)
+	local text = string.format("%.2f", value):gsub("0$", "")
+	return text
+end
+
 -- Public interface (module pattern: see contracts.lua).
 Measure = {
+	metres = metres,
 	vehicles = vehicles,
 	top = top,
 	lowShare = lowShare,

@@ -1,0 +1,16 @@
+<scene version="2.0.0">
+	<!-- expect: A170 A171
+	     Stock small face on a backing beam. The runner copies scurvy_tom.vox
+	     from the local Muratori Beach import for this probe only. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 4"/>
+	<voxbox pos="-4 -0.2 -4" size="80 2 80" template="concrete" tags="unbreakable"/>
+	<voxbox pos="-1.5 3 0" size="30 3 2" material="wood"/>
+	<body tags="probe_sign" dynamic="true" pos="0 2 0">
+		<vox tags="probe_face" prop="false" file="MOD/probes/scurvy_tom.vox" object="scurvy_tom_small">
+			<joint pos="-0.95 1.15 0" rotstrength="0.0001" rotspring="0"/>
+			<joint pos="1.15 1.15 0" rotstrength="0.0001" rotspring="0"/>
+		</vox>
+	</body>
+	<script file="MOD/scripts/assume/beachbar/sign.lua"/>
+</scene>

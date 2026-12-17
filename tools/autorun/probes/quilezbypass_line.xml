@@ -1,0 +1,16 @@
+<scene version="2.0.0" rot="0 180">
+	<!-- expect: A160 A161
+	     Original assets copied by run_ingame.py. Isolate each cut from the presses. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 5"/>
+	<voxbox pos="-17 -0.2 -9" size="340 2 180" template="concrete" tags="unbreakable"/>
+	<voxbox tags="qb_belt" pos="-14 0 -1" size="45 12 21" brush="MOD/probes/factory_conveyor_machines.vox" object="b_conveyor"/>
+	<vox tags="qb_end" pos="-6 0 0" file="MOD/probes/factory_conveyor_machines.vox" object="conveyor_end"/>
+	<vox tags="qb_corner" pos="0 0 0" file="MOD/probes/factory_conveyor_machines.vox" object="conveyor_corner"/>
+	<voxbox tags="qb_glass" pos="5 0 0" size="15 9 1" brush="MOD/probes/factory_conveyor_machines.vox" object="b_conveyor_glass"/>
+	<vox tags="qb_control" pos="12 0 0" file="MOD/probes/factory_conveyor_machines.vox" object="conveyor_control"/>
+	<vox tags="qb_press" pos="-6 0 -6" rot="0 180 0" file="MOD/probes/factory_conveyor_machines.vox" object="machine_press"/>
+	<vox tags="qb_press" pos="0 0 -6" rot="0 -90 0" file="MOD/probes/safe_factory_machinery.vox" object="small_press_3"/>
+	<vox tags="qb_press" pos="6 0 -6" rot="0 90 0" file="MOD/probes/safe_factory_machinery.vox" object="small_press_3"/>
+	<script file="MOD/scripts/assume/quilezbypass/line.lua"/>
+</scene>
