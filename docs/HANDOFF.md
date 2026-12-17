@@ -8,7 +8,7 @@ Files, interfaces, harness, map tools and pitfalls are in
 
 ## Jobs 1–8 tuning pass
 
-The [catalog](MISSION_CATALOG.md) now links the early revision briefs and proposed pacing. Jobs 1–7 retain their previous gameplay until their individual revisions are built. Job 7’s brief now follows the actual boat, hull check and restart behaviour. Job 8 adds the loading canopy and corrects the survey. It remains blocked on A130 and the listed choices. See the [revision checklist](missions/implementation.md#revising-jobs-18) before assigning work.
+Jobs 1–8 are built offline. Run the new probes and test each revised site in game. Start with [A130](assumptions/job-rockfishline.md) before timing job 8. The deck is optional, cages are clutter and the cave stays outside the work. Job 9 is next. Earlier notes below describe previous builds.
 
 ## Jobs 9–20 redesigned offline (2026-12-16)
 

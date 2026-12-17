@@ -133,7 +133,15 @@ def test_layout():
     ground = tagged(found, "dc_mbd_bay_ground")[0]["pos"]
     check(abs(ground[1] - WALKWAY) < 1e-6, "the bay ground marker is at walkway level")
 
-    check_layer("marinaboatdoor", LAYER, [("dc_mbd_frame_zone", "dc_mbd_frame_ground", 0.1, CROSSPIECES[0])],
+    scrap = tagged(found, "dc_mbd_scrap_zone")[0]
+    check(scrap["upper"][0] <= WALLS[0][0] - 0.15 + 1e-6, "west scrap leaves 15 cm to the wall")
+    check(abs(tagged(found, "dc_mbd_scrap_ground")[0]["pos"][1] - WALKWAY) < 1e-6, "scrap uses apron level")
+    # A320. The last 2 cm of scrap3's rotated bounding box project beyond the north edge.
+    for prop in [([38.83, 3.8, 46.43], [40.37, 5.2, 47.97]), ([40.38, 3.8, 46.48], [42.02, 5.2, 48.12])]:
+        check(overlaps(*prop, scrap["lower"], scrap["upper"]), "west scrap covers stock prop at %s" % prop[0])
+    check_layer("marinaboatdoor", LAYER,
+                [("dc_mbd_frame_zone", "dc_mbd_frame_ground", 0.1, CROSSPIECES[0]),
+                 ("dc_mbd_scrap_zone", "dc_mbd_scrap_ground", 0.5, None)],
                 {"dc_abort unbreakable", "dc_mbd_fuel unbreakable"})
     cabinet = tagged(found, "dc_mbd_fuel")[0]["pos"]
     check(cabinet[2] > WALLS[1][2] and abs(cabinet[1] - WALKWAY) < 1e-6, "the fuel cabinet stands on the landward apron")
@@ -181,6 +189,7 @@ def job_engine(registry=None):
     # Starting geometry: the frontage wall above the hole, the frame, the props.
     engine.e.occupied[engine.handle("dc_mbd_door")] = 6.8
     engine.e.occupied[engine.handle("dc_mbd_frame_zone")] = 7.8
+    engine.e.occupied[engine.handle("dc_mbd_scrap_zone")] = 5.2
     occupy_footprint(engine, "dc_mbd_bay")
     return engine
 
@@ -204,6 +213,7 @@ def finish_required(engine, bay=0.9):
     engine.e.occupied[engine.handle("dc_mbd_frame_zone")] = None
     for cell in channel(engine):
         engine.e.occupied[cell] = None
+    engine.e.occupied[engine.handle("dc_mbd_scrap_zone")] = None
     set_footprint_share(engine, "dc_mbd_bay", bay)
 
 
@@ -226,7 +236,8 @@ def test_briefing():
     engine = site()
     check(shared(engine).jobError is None, "job 7 loads without errors (%s)" % shared(engine).jobError)
     briefing = briefing_lines(engine, "marinaboatdoor")
-    for line in ("Open Water door 3.0 × 4.7 m", "Open Launch channel 2.6 × 2.5 m", "Park Boat in the berth"):
+    for line in ("Open Water door 3.0 × 4.7 m", "Open Launch channel 2.6 × 2.5 m", "Park Boat in the berth",
+                 "Lower West scrap to 0.5 m"):
         check(line in briefing, "the briefing lists %r (%s)" % (line, briefing))
     engine.tick()
     tools = engine.e.tools
@@ -240,7 +251,9 @@ def test_briefing():
     check("Water door  •  1 of 1 sections blocked" in texts, "the HUD shows the frontage still blocking the door")
     check("Hanging frame  •  0.9 m high / 0.1 m limit" in texts, "the HUD shows the frame still up")
     check(any(t.startswith("Boat  •  ") and "from the berth" in t for t in texts), "the HUD shows the boat's distance to the berth")
-    check("Repair bay  •  0% clear / 85%" in texts, "the HUD shows the one-row repair bay bundle")
+    check("Required +2  Repair" in texts and "Bay and walkways  •  0% clear / 85%" in texts,
+          "the HUD shows the repair bundle and shared footprint")
+    check("West scrap  •  1.4 m high / 0.5 m limit" in texts, "the HUD shows the outside pile separately")
     check(any(t.startswith("Owner's pride (bonus)  •  ") and t.endswith("m from the berth") for t in texts),
           "the HUD shows the one-row bonus")
 
@@ -264,6 +277,15 @@ def test_required():
     finish_required(engine, bay=0.84)
     check(submit(engine) is None, "84% of the bay blocks the handoff")
     finish_required(engine)
+    scrap = engine.handle("dc_mbd_scrap_zone")
+    engine.e.occupied[scrap] = 5.2
+    check(submit(engine) is None, "outside scrap alone blocks handoff")
+    engine.e.occupied[scrap] = WALKWAY + 0.5
+    engine.tick(300)
+    check("West scrap  •  Clear / 0.5 m limit" in engine.draw(), "half a metre passes")
+    engine.e.occupied[scrap] = WALKWAY + 0.6
+    check(submit(engine) is None, "a fresh pile blocks handoff immediately")
+    engine.e.occupied[scrap] = WALKWAY + 0.5
     engine.e.velocity[boat(engine)] = engine.lua.table_from([0.4, 0, 0])
     check(submit(engine) is None, "a drifting boat is not parked")
     engine.e.velocity[boat(engine)] = None

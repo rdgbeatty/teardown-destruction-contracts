@@ -1,6 +1,6 @@
 """Finishing a contract (scripts/job.lua) and the HUD that reports it
 (scripts/hud.lua), on Muratori Beach (job 2): a required bundle (sunshade
-height, deck walkway) and a keep-intact bonus (two stock roof posts).
+height, deck walkway, veranda) and a keep-intact bonus (two stock roof posts).
 
 - Every award passing starts a 5 s countdown; the contract completes if a fresh
   measurement at its end still passes them all, and anything failing cancels it.
@@ -21,6 +21,7 @@ def beach(multiplayer=False, players=(0,)):
                           key=lambda h: int(engine.e.entities[h].tags["dc_beach_lane"]))
     engine.rails = engine.handles("dc_beach_post")
     engine.e.occupied[engine.zone] = 6.8
+    engine.e.occupied[engine.handle("dc_veranda_zone")] = 6.4
     start(engine)
     return engine
 
@@ -31,6 +32,7 @@ def shared(engine):
 
 def do_required(engine):
     engine.e.occupied[engine.zone] = 4.6
+    engine.e.occupied[engine.handle("dc_veranda_zone")] = None
 
 
 def break_rail(engine):

@@ -48,6 +48,11 @@
 			<trigger tags="dc_beach_lane=4" pos="67.65 4.3 48.3875" type="box" size="1.5 1.9 1.775"/>
 		</group>
 
+		<group name="Veranda">
+			<trigger tags="dc_veranda_zone" pos="62.7 5.55 61.275" type="box" size="3 1.8 6.35"/>
+			<location tags="dc_veranda_ground" pos="62.7 5.5 61.275"/>
+		</group>
+
 		<!-- Arrival on the bungalow veranda (y 5.5) between its south rail and the
 		     couches, by the top of the deck stair. -->
 		<group name="Career Co-op arrival" layer="careercoop">

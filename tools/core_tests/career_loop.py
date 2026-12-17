@@ -52,6 +52,7 @@ def test_solo_loop():
     lanes = sorted(beach.handles("dc_beach_lane"), key=lambda h: int(beach.e.entities[h].tags["dc_beach_lane"]))
     rails = beach.handles("dc_beach_post")
     beach.e.occupied[zone] = 6.8
+    beach.e.occupied[beach.handle("dc_veranda_zone")] = 6.4
     beach.e.occupied[lanes[2]] = 6.0
     start(beach)
     check(beach.lua.globals().shared.jobError is None, "job 2 loads without errors (%s)" % beach.lua.globals().shared.jobError)
@@ -65,6 +66,7 @@ def test_solo_loop():
     check(beach.lua.globals().shared.result is None, "submitting with required work open is refused")
 
     beach.e.occupied[zone] = 4.6
+    beach.e.occupied[beach.handle("dc_veranda_zone")] = None
     beach.e.occupied[lanes[2]] = None
     beach.e.occupied[lanes[3]] = 5.5  # the shade fell into the walkway
     beach.finish()
@@ -82,8 +84,10 @@ def test_solo_loop():
 
     replay = job(dict(beach.e.reg.items()), "beachshade", "beach-shade.xml")
     replay.e.occupied[replay.handle("dc_beach_shade_zone")] = 6.8
+    replay.e.occupied[replay.handle("dc_veranda_zone")] = 6.4
     start(replay)
     replay.e.occupied[replay.handle("dc_beach_shade_zone")] = 4.5
+    replay.e.occupied[replay.handle("dc_veranda_zone")] = None
     replay.finish()
     result = replay.lua.globals().shared.result
     check(result.points == 4 and result.best == 4 and result.gained == 1, "a full-bonus replay raises the best by 1")
@@ -100,8 +104,7 @@ def test_solo_loop():
     check(back.e.started is not None and back.e.started[1] == "demolitioncareerleeboatslot",
           "job 3 launches from the HQ")
 
-    # Job 7 launches once job 6 is done; a catalog stub (job 8) can be read once
-    # unlocked but not launched.
+    # Job 7 launches once job 6 is done; job 8 follows it.
     unlocked = ";".join("best.%s=1" % i for i in ("beachshade", "cullbus", "leeboatslot", "mallaisle",
                                                    "marinaclearance", "villaglass"))
     built = office({RECORD: "1;" + unlocked})
@@ -112,21 +115,29 @@ def test_solo_loop():
     built.tick()
     check(built.e.started is not None and built.e.started[1] == "demolitioncareermarinaboatdoor"
           and built.e.started[2] == "MOD/marinaboatdoor.xml", "job 7 launches the Boathouse scene")
-    stub = office({RECORD: "1;" + unlocked + ";best.marinaboatdoor=1"})
-    stub.e.screen = 2
-    stub.e.reg["level.democareer.office.request"] = "read:rockfishline"
-    stub.tick()
-    stub.e.reg["level.democareer.office.request"] = "launch:rockfishline"
-    stub.tick()
-    check("mail.rockfishline=1" in stub.reg(RECORD) and stub.e.started is None,
+    fish = office({RECORD: "1;" + unlocked + ";best.marinaboatdoor=1"})
+    fish.e.screen = 2
+    fish.e.reg["level.democareer.office.request"] = "read:rockfishline"
+    fish.tick()
+    fish.e.reg["level.democareer.office.request"] = "launch:rockfishline"
+    fish.tick()
+    check("mail.rockfishline=1" in fish.reg(RECORD) and fish.e.started is not None
+          and fish.e.started[2] == "MOD/rockfishline.xml", "job 8 launches the fish hall")
+    preview = office({RECORD: "1;best.mallreopen=7"})
+    preview.e.screen = 2
+    for action in ("read", "launch"):
+        preview.e.reg["level.democareer.office.request"] = action + ":quilezsignoff"
+        preview.tick()
+    check("mail.quilezsignoff=1" in preview.reg(RECORD) and preview.e.started is None,
           "an unbuilt contract can be read but not launched")
 
 
 def marina_site(registry=None):
     """Job 1 with its starting geometry: the stock picnic shed's ridge 5.3 m
-    above its floor and every column of the shed floor occupied."""
+    above its floor, market tables standing and the shed floor occupied."""
     marina = job({} if registry is None else registry, "marinaclearance", "marina-yard.xml")
     marina.e.occupied[marina.handle("dc_shed_zone")] = 16.3
+    marina.e.occupied[marina.handle("dc_market_zone")] = 11.9
     occupy_footprint(marina, "dc_shed_floor")
     start(marina)
     return marina
@@ -142,6 +153,7 @@ def test_marina_regression():
     marina.finish()
     check(marina.lua.globals().shared.result is None, "the shed standing 1 m above its floor blocks the handoff")
     marina.e.occupied[marina.handle("dc_shed_zone")] = 11.7
+    marina.e.occupied[marina.handle("dc_market_zone")] = None
     set_footprint_share(marina, "dc_shed_floor", 0.85)
     marina.finish()
     result = marina.lua.globals().shared.result
@@ -149,6 +161,7 @@ def test_marina_regression():
 
     clean = marina_site()
     clean.e.occupied[clean.handle("dc_shed_zone")] = 11.3
+    clean.e.occupied[clean.handle("dc_market_zone")] = None
     set_footprint_share(clean, "dc_shed_floor", 0.9)
     clean.finish()
     result = clean.lua.globals().shared.result

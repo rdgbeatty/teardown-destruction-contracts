@@ -9,8 +9,8 @@ CareerCatalog.leeboatslot = {
 	title = "Lee Chemicals",
 	sender = "Lee Chemicals Fishing Club",
 	subject = "Gone fishing",
-	message = "We are putting a boat slip through the old fishing house. Take the hut end off the platform, and open a slip from the water through the sign end to the land. Our fish sign and the two posts either side of the slip are worth keeping.",
-	instructions = "The posts flanking the slip stand right at its edges, and the net hangs from the sign's beam: cut carefully. No fuel refill on site.",
+	message = "Take down the hut, open the boat slip and remove the far screen and its inland upright so we can cast from the end. We pay extra for keeping the fish sign and both waterside posts in place.",
+	instructions = "Cut the screen short of the sign post. A stub beside the post can stay. Pull the boards away from the slip. No fuel refill on site.",
 	earnedTools = true,
 	-- First torch job: the crew stock from earnedTools only (20 fuel at base
 	-- capacity), no field refill and so no cabinet. The stock house is timber.
@@ -19,6 +19,7 @@ CareerCatalog.leeboatslot = {
 		{ name = "Boat slip", required = true, points = 4, conditions = {
 			{ kind = "height", name = "Fishing hut", zone = "dc_lee_hut_zone", ground = "dc_lee_floor", limit = 0.8 },
 			{ kind = "lane", name = "Boat slip", cells = "dc_lee_slip", width = 2, headroom = 2 },
+			{ kind = "height", name = "Casting end", zone = "dc_casting_zone", ground = "dc_casting_ground", limit = 0.6 },
 		} },
 		{ name = "Club sign and posts", required = false, points = 1, conditions = {
 			{ kind = "seal", name = "Sign and slip posts", seals = "dc_lee_keep", count = 3, keep = 3 },

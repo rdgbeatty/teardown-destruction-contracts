@@ -5,7 +5,7 @@ tools/core_tests/ and tools/tests/test_job_finish.py.
 Run: python3 tools/test_career.py beachshade
 """
 
-from harness import check
+from harness import RECORD, check, job, start
 from stock_layout import check_layer, check_scene, entities, inside, overlaps, tagged
 
 LAYER = "beach-shade.xml"
@@ -21,9 +21,15 @@ VERANDA_RAIL = ([60.9, 5.4, 54.6], [65.3, 6.5, 54.9])
 
 def test_layout():
     print("beachshade: job layer layout")
-    check_layer("beachshade", LAYER, [("dc_beach_shade_zone", "dc_beach_deck", 0.8, SHADE)], {"dc_abort unbreakable"})
+    check_layer("beachshade", LAYER, [("dc_beach_shade_zone", "dc_beach_deck", 0.8, SHADE),
+                                        ("dc_veranda_zone", "dc_veranda_ground", 0.5, None)], {"dc_abort unbreakable"})
     found = entities(LAYER)
     zone = tagged(found, "dc_beach_shade_zone")[0]
+    veranda = tagged(found, "dc_veranda_zone")[0]
+    check(inside([61.3, 5.6, 58.2], [64.06, 6.8, 64.4], veranda["lower"], veranda["upper"]),
+          "the veranda covers the seating through the far sunbed")
+    check(veranda["lower"][0] > 61 and veranda["upper"][2] < 64.6,
+          "the strip excludes the bungalow wall and far rail")
     deck = tagged(found, "dc_beach_deck")[0]["pos"]
     check(abs(deck[1] - DECK[1][1]) < 1e-6, "the deck marker sits on the deck top (y 4.2)")
     for name, box in (("west screen", WEST_SCREEN), ("south screen", SOUTH_SCREEN)):
@@ -51,6 +57,26 @@ def test_scene():
                 kept=['object="hanging_shade"', 'object="sunwall"'])
 
 
+def test_veranda():
+    engine = job({RECORD: "1;best.marinaclearance=2;mail.beachshade=1"}, "beachshade", LAYER)
+    deck, veranda = engine.handle("dc_beach_shade_zone"), engine.handle("dc_veranda_zone")
+    engine.e.occupied[deck] = 7.9
+    engine.e.occupied[veranda] = 6.8
+    start(engine)
+    engine.e.occupied[deck] = None
+    engine.e.occupied[veranda] = 6.2
+    check(engine.finish() is None, "the upper sunbed alone blocks handoff")
+    engine.e.occupied[veranda] = 6.0
+    engine.tick(dt=5.1)
+    check(engine.lua.globals().shared.awards[1]["pass"], "the veranda accepts 0.5 m above its own floor")
+    engine.e.occupied[veranda] = 6.8
+    check(engine.finish() is None, "a sofa dragged back in blocks handoff")
+    engine.e.occupied[veranda] = None
+    engine.e.voxels[engine.handles("dc_beach_post")[0]] = 0
+    check(engine.finish().points == 3, "both levels can pay out despite a broken post")
+
+
 def run():
+    test_veranda()
     test_layout()
     test_scene()

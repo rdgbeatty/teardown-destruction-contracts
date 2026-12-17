@@ -2,7 +2,7 @@
 
 ### Revising jobs 1–8
 
-The first seven briefs describe proposed changes to existing contracts. Each last row marked **new** joins the required bundle. Keep all earlier conditions unless the brief explicitly changes them. In job 6 move the fence seal in the same patch as the opening. Job 8 still needs its first implementation. Resolve A130 and the three design choices in the brief first.
+Jobs 1–8 are built offline. Keep each added area in the required bundle and keep the gate separate from the protected fences. Job 8 uses the three decisions in its brief. Verify A130 before accepting the entry kit.
 
 1. Record a baseline playthrough on the current build before comparing times. Use the same required-only save, default capacities and crew size for both runs. The [catalog](../MISSION_CATALOG.md#pacing-for-jobs-120) gives proposed early targets. The timing clock excludes briefing, loading, bonus work and retries.
 2. Read the embedded survey, linked layer XML and Lua together. The rectangles for 3, 4 and 5 are in the existing local frames. Preserve offsets, floor markers and the lane filter. Mark each new condition in the world and show it in the briefing. Place new height markers inside their own rectangles. For job 4 add an independent grid, then regenerate both grids.

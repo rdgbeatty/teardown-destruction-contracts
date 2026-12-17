@@ -95,6 +95,7 @@ def test_handoff_settlement():
     print("economy: handoff settlement")
     marina = marina_site()
     marina.e.occupied[marina.handle("dc_shed_zone")] = 11.7
+    marina.e.occupied[marina.handle("dc_market_zone")] = None
     set_footprint_share(marina, "dc_shed_floor", 0.85)
     marina.finish()
     r = result(marina)
@@ -111,6 +112,7 @@ def test_handoff_settlement():
     # Worse replay: equal or lower points earn nothing.
     worse = marina_site(dict(marina.e.reg.items()))
     worse.e.occupied[worse.handle("dc_shed_zone")] = 11.7
+    worse.e.occupied[worse.handle("dc_market_zone")] = None
     set_footprint_share(worse, "dc_shed_floor", 0.85)
     worse.finish()
     check(result(worse).fee == 0 and result(worse).cash == 50, "an equal replay pays nothing")
@@ -119,12 +121,14 @@ def test_handoff_settlement():
     # Improved replay: just the missing bonus.
     better = marina_site(dict(worse.e.reg.items()))
     better.e.occupied[better.handle("dc_shed_zone")] = 11.3
+    better.e.occupied[better.handle("dc_market_zone")] = None
     set_footprint_share(better, "dc_shed_floor", 0.9)
     better.finish()
     check(result(better).fee == 0 and result(better).bonusCash == 25 and result(better).cash == 75,
           "a perfect replay pays only the $25 bonus")
     again = marina_site(dict(better.e.reg.items()))
     again.e.occupied[again.handle("dc_shed_zone")] = 11.3
+    again.e.occupied[again.handle("dc_market_zone")] = None
     set_footprint_share(again, "dc_shed_floor", 0.9)
     again.finish()
     check(result(again).bonusCash == 0 and result(again).cash == 75, "repeating the perfect run pays $0")
@@ -179,6 +183,7 @@ def test_rank_cash():
     registry = {RECORD: "1;best.marinaclearance=2;best.beachshade=127;paid.marinaclearance=1;paid.beachshade=2;cash=0"}
     marina = marina_site(registry)
     marina.e.occupied[marina.handle("dc_shed_zone")] = 11.3
+    marina.e.occupied[marina.handle("dc_market_zone")] = None
     set_footprint_share(marina, "dc_shed_floor", 0.9)
     marina.finish()
     r = result(marina)
@@ -207,6 +212,7 @@ def test_bad_records():
               "%s: HQ shows an error and writes nothing" % name)
         site = marina_site({RECORD: raw})
         site.e.occupied[site.handle("dc_shed_zone")] = 11.3
+        site.e.occupied[site.handle("dc_market_zone")] = None
         set_footprint_share(site, "dc_shed_floor", 0.9)
         site.finish()
         check(site.reg(RECORD) == raw and result(site) is None, "%s: a handoff writes nothing" % name)
@@ -493,6 +499,7 @@ def test_end_to_end():
     request(hq, "launch:marinaclearance")
     marina = marina_site(dict(hq.e.reg.items()))
     marina.e.occupied[marina.handle("dc_shed_zone")] = 11.7
+    marina.e.occupied[marina.handle("dc_market_zone")] = None
     set_footprint_share(marina, "dc_shed_floor", 0.85)
     marina.finish()
     check(result(marina).points == 2 and result(marina).cash == 50, "job 1 required: 2 points, $50")
@@ -503,8 +510,10 @@ def test_end_to_end():
     zone = beach.handle("dc_beach_shade_zone")
     rails = beach.handles("dc_beach_post")
     beach.e.occupied[zone] = 6.8
+    beach.e.occupied[beach.handle("dc_veranda_zone")] = 6.4
     start(beach)
     beach.e.occupied[zone] = 4.6
+    beach.e.occupied[beach.handle("dc_veranda_zone")] = None
     beach.e.voxels[rails[0]] = int(beach.e.entities[rails[0]].voxels * 0.9)
     beach.finish()
     check(result(beach).points == 3 and result(beach).cash == 100, "job 2 required: 5 points, $100")

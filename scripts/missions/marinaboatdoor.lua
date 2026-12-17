@@ -15,12 +15,12 @@ CareerCatalog.marinaboatdoor = {
 	subject = "A boat needs daylight",
 	message = "Our boat has sat on the slipway in the old Boathouse all winter. "
 		.. "Cut a proper water door through the frontage, take down the rotten hanging frame over the slip, "
-		.. "and float the boat out to the berth west of the slipway. Then clear the walkways and the repair bay "
-		.. "for the next job. Its hull is the owner's pride.",
+		.. "and float the boat out to the berth west of the slipway. Clear the walkways and repair bay, "
+		.. "then haul the scrap away from the west wall. Extra pay if the hull stays intact.",
 	instructions = "The frontage is red sheet metal: cut the door with the blowtorch or blast it, from the waterline up to the trim. "
 		.. "Whatever falls into the slip blocks the launch channel, and wood floats. "
-		.. "The boat is driven down the slipway and out through the door; park it upright in the berth and step off. "
-		.. "A 15-fuel cabinet stands on the landward apron by the door. "
+		.. "Try launching before dropping the frame. Park the boat upright in the berth and step off. "
+		.. "Keep the outside scrap pile at or below half a metre. A 15-fuel cabinet stands on the landward apron by the door. "
 		.. "If the boat sinks or breaks up, the job cannot be completed: abandon and accept it again. "
 		.. "Bonus: bring the boat to the berth with its hull intact.",
 	earnedTools = true,
@@ -38,9 +38,10 @@ CareerCatalog.marinaboatdoor = {
 				place = "the berth", dwell = 2, tilt = 25,
 				points = { { 0.1, -0.3, -2.7 }, { -0.85, -0.3, 2.1 }, { 1.05, -0.3, 2.1 }, { 0.1, 0.9, -0.3 } } },
 		} },
-		{ name = "Repair bay", required = true, points = 2, conditions = {
+		{ name = "Repair", required = true, points = 2, conditions = {
 			{ kind = "footprint", name = "Bay and walkways", zone = "dc_mbd_bay", ground = "dc_mbd_bay_ground",
 				cutoff = 0.4, share = 0.85, cell = 0.25 },
+			{ kind = "height", name = "West scrap", zone = "dc_mbd_scrap_zone", ground = "dc_mbd_scrap_ground", limit = 0.5 },
 		} },
 		{ name = "Owner's pride", required = false, points = 2, conditions = {
 			{ kind = "deliver", name = "Hull intact", item = "dc_mbd_boat", destination = "dc_mbd_berth",

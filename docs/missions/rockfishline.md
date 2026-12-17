@@ -1,10 +1,10 @@
 # 08 · Catch of the day
 
-Hollowrock Island · `rockfishline` · After `marinaboatdoor` · **Design only, blocked on A130** · [Inbox preview](../../scripts/missions/rockfishline.lua)
+Hollowrock Island · `rockfishline` · After `marinaboatdoor` · **Built offline, A130 unverified** · [Contract](../../scripts/missions/rockfishline.lua)
 
 Hollowrock Fish Sorting landed its last catch this morning, and the hall becomes a net store. Remove the painted sorting line and the loading canopy. That means the feed and riser in the hall, the run across the roof, and the chute that hangs over the quay into the harbour. The harbour master has one condition: the public boardwalk under the chute stays open, and in one piece if the crew can manage it. One chute stand meets the deck.
 
-*Redesigned 2026-12-16 from the map. The previous brief asked for "rollers", a receiving pen, a dock and a loader lane that do not exist on Hollowrock. See [brief-review.md](brief-review.md). Nothing here is built or seen in game yet.*
+*Redesigned 2026-12-16 from the map. The previous brief asked for "rollers", a receiving pen, a dock and a loader lane that do not exist on Hollowrock. See [brief-review.md](brief-review.md). See [engine checks](../assumptions/job-rockfishline.md) before playtesting.*
 
 **Playtest target** · 15–22 min solo · 8–12 min with four · required work only
 
@@ -46,7 +46,7 @@ For a first solo attempt try roof, chute, hall, then canopy. A fourth player can
 - Time the hall, and note the fuel left at handoff (A130).
 - Check that one player can do everything in sequence.
 
-**Proposed decisions for review**
+**Implementation decisions**
 
 1. The boardwalk is a required walkway plus an intact-deck bonus. It is not a required seal, because one bad drop would then cost the whole run. Smashing the deck also clears the walkway. That loophole is accepted, because it forfeits the 3-point bonus.
 2. No delivery. The fish cages are clutter to clear, not cargo. Salvage can come back in a later job.

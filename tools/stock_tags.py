@@ -11,6 +11,10 @@ checks (seals outside every measured volume); it is not passed to the mock.
 """
 
 STOCK = {
+    "rockfishline-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_fish_deck": ""}, "pos": [-84, 2.3, -57], "voxels": 31 * 3 * 399,
+         "box": ([-84, 2.3, -60.1], [-44.1, 2.6, -57])},
+    ],
     # Job 7, tools/scenes/marinaboatdoor.py: the stock small motorboat on the
     # Boathouse slipway, inlined from its prefab with its body and hull tagged.
     # Not seals: "item" leaves them out of the seal layout checks.
@@ -26,8 +30,8 @@ STOCK = {
          "box": ([-37.7, 12.3, -1.7], [-36.5, 17.0, -1.5])},       # sign pole, sign on top
         {"kind": "voxbox", "tags": {"dc_cullbus_pole": ""}, "pos": [-40.3, 12.3, 0.3], "voxels": 600,
          "box": ([-41.3, 12.3, 0.2], [-39.3, 19.3, 0.5])},         # electric_pole1.vox
-        {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-46.0, 11.9, 1.5], "voxels": 89 * 24 * 4,
-         "box": ([-54.9, 11.9, 1.1], [-46.0, 14.3, 1.5])},         # south fence run
+        {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-54.7, 11.9, 1.2], "voxels": 89 * 24 * 4,
+         "box": ([-55.1, 11.9, 1.2], [-54.7, 14.3, 10.1])},        # west fence return
         {"kind": "voxbox", "tags": {"dc_cullbus_fence": ""}, "pos": [-38.3, 11.9, 21.0], "voxels": 68 * 24 * 4,
          "box": ([-38.3, 11.9, 14.2], [-37.9, 14.3, 21.0])},       # east fence run
     ],

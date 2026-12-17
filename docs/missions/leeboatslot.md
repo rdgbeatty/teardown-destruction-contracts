@@ -1,12 +1,12 @@
 # 03 · Gone fishing
 
-Lee Chemicals · `leeboatslot` · After `beachshade` · **Proposed revision** · [Current stock version](../../scripts/missions/leeboatslot.lua) · [Site layer](../../leeboatslot-site.xml)
+Lee Chemicals · `leeboatslot` · After `beachshade` · **Built offline** · [Contract](../../scripts/missions/leeboatslot.lua) · [Site layer](../../leeboatslot-site.xml)
 
 > We need the hut down, the slip open and the end screen gone for casting. The club wants its fish sign back in the same place.
 
-## What changes
+## Revision
 
-Add the end screen as one independent height check. It lies beyond the last side of the slip at Z 3.55. Keep the same transformed group for the trigger and its ground marker.
+The end screen has its own height check. It lies beyond the last side of the slip at Z 3.55. The trigger and its ground marker share the house transform.
 
 The far screen almost touches a protected post. A broad swing clears planks quickly. A short torch cut can stop them taking the sign support along for the ride.
 
@@ -26,7 +26,7 @@ In house coordinates the three planks #434, #437 and #440 occupy Z 4.3–4.4 up 
 
 ![Gone fishing work areas](../maps/leeboatslot.svg)
 
-| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+| Area | X | Z | Reference → cap Y | Test | Stock nodes |
 |---|---|---|---|---|---|
 | A · Hut | -1.1…3.3 | -9.3…-4.4 | 1.2…4.7 | height ≤ 0.8 | #461, #463, #466, #467, #500, #524 |
 | B · Slip | -0.8…3.1 | 1.55…3.55 | 1.2…3.2 | lane · 0.3 rubble | #417, #431, #443, #519 |
@@ -40,8 +40,8 @@ Minimum **5 points**. First torch job, 20 fuel and no refill. Free the inland po
 
 Target minutes for required work (solo / four) **8–12 / 4–6**. Untimed.
 
-## Before changing the live job
+## Playtest checklist
 
 Recheck A92. Check the trigger in the house frame and test the bonus after pulling the end boards. Drop one across the slip after it passes. If the planks tear the protected post loose every time, shorten the cut from the water end and leave a wider stub.
 
-Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.
+Check [A280](../assumptions/job-leeboatslot.md) in game. Compare required-only times with the previous build using the [revision checklist](implementation.md#revising-jobs-18).

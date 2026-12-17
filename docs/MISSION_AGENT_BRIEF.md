@@ -17,9 +17,7 @@ Read, in order:
 ## Scope for jobs 1–20
 
 For jobs 1–8 use the [revision checklist](missions/implementation.md#revising-jobs-18).
-The first seven jobs have live definitions. The revised briefs include a proposed
-change and an embedded survey in the layer’s coordinate frame. Job 8 remains a
-design pending its belt probe and design review.
+Jobs 1–8 are built offline and need in-game checks, including A130 on the fish hall conveyor.
 
 For jobs 9–20 read the linked site survey and `docs/missions/implementation.md`.
 The first step is to reproduce the targets and check the listed risks.

@@ -1,12 +1,12 @@
 # 05 · Aisle six is moving
 
-The Evertides Mall · `mallaisle` · After `villaglass` · **Proposed revision** · [Current stock version](../../scripts/missions/mallaisle.lua) · [Site layer](../../mallaisle-site.xml)
+The Evertides Mall · `mallaisle` · After `villaglass` · **Built offline** · [Contract](../../scripts/missions/mallaisle.lua) · [Site layer](../../mallaisle-site.xml)
 
 > Take out the dividing rack and open the cart route. The delivery corner needs to fit tomorrow’s load, so move the tank and pallets out of it too.
 
 ## What changes
 
-Add a separate receiving height check. Leave the cart start at X −15.2 outside it. Retain the route bend and parking bay. The three lane runs on the plan represent the existing eight cells as contiguous strips.
+The receiving pocket has its own height check. The cart starts outside at X −15.2. The route bend and parking bay are unchanged. The three lane runs on the plan represent the existing eight cells as contiguous strips.
 
 The empty corner you want for the rack is occupied by a second tank. Shifting that tank into the doorway trades one obstruction for another. The forklift helps but can be left alone.
 
@@ -26,13 +26,13 @@ The rack #616 has a back neighbour #615 that stays. Truck #729 and tank #731 sit
 
 ![Aisle six is moving work areas](../maps/mallaisle.svg)
 
-| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+| Area | X | Z | Reference → cap Y | Test | Stock nodes |
 |---|---|---|---|---|---|
 | A · Rack | -23…-17.4 | 46.65…47.85 | 6.2…9.75 | height ≤ 0.6 | #616 |
 | B · Door | -17.8…-15.8 | 38.4…43.4 | 6.2…8.2 | lane · cells 1–2 | #728 |
 | C · Bend | -21.8…-17.8 | 41.4…43.4 | 6.2…8.2 | lane · cells 3–4 | #728, #729 |
 | D · West run | -21.8…-19.8 | 43.4…49.6 | 6.2…8.2 | lane · cells 5–8 | #729, #731, #616 |
-| E · Receiving **new** | -14.45…-12.8 | 38.75…43.6 | 6.2…8.4 | height ≤ 0.45 | #653, #654, #655, #656, #728, #730 |
+| E · Receiving | -14.45…-12.8 | 38.75…43.6 | 6.2…8.4 | height ≤ 0.45 | #653, #654, #655, #656, #728, #730 |
 
 Each lane uses the existing cell bottoms and 0.3 m rubble allowance.
 
@@ -42,7 +42,9 @@ Minimum **13 points**. Torch, shotgun and 6 extra shells in the southwest corner
 
 Target minutes for required work (solo / four) **11–15 / 6–8**. Untimed.
 
-## Before changing the live job
+Dropping the rack leaves the receiving stack and tank to move.
+
+## In-game checks · [A300](../assumptions/job-mallaisle.md)
 
 Recheck A94. Try leaving the lowest two pallets flat and moving the top pair. Push the tank through the door and then back into the first route cell. Test against the pillar at the rack. If the wall scores, inset the pocket and confirm the tank still blocks it.
 

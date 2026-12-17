@@ -39,6 +39,13 @@
 			<location tags="dc_mall_rack_floor" pos="-20.2 6.2 47.25"/>
 		</group>
 
+		<group name="Receiving pocket">
+			<!-- East tank, pallet stack and tip of the door truck.
+			     Inset from the dock and recycling walls. -->
+			<trigger tags="dc_mall_receiving_zone" pos="-13.625 6.25 41.175" type="box" size="1.65 2.15 4.85"/>
+			<location tags="dc_mall_receiving_floor" pos="-13.625 6.2 41.175"/>
+		</group>
+
 		<group name="Cart route">
 			<!-- 2 m wide, 2 m headroom: in at the doorway, north past the pallet
 			     truck, west along the dock wall, then north through the tank, the

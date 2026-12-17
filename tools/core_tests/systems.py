@@ -69,6 +69,7 @@ def test_seal_loss():
     engine = Engine({RECORD: "1;best.marinaclearance=2"}, ["beach-shade.xml"], "beachshade")
     engine.load("career.lua")
     engine.e.occupied[engine.handle("dc_beach_shade_zone")] = 6.8
+    engine.e.occupied[engine.handle("dc_veranda_zone")] = 6.4
     start(engine)
     rail = engine.handles("dc_beach_post")[1]
     engine.e.entities[rail].pos = engine.lua.table_from([63.2, 0.2, 51.4])

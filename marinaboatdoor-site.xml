@@ -8,7 +8,7 @@
 
 	     Where the numbers come from (official map main.xml, transforms summed
 	     with rotations; maptools.py tree westpointmarina "#3090"). Unverified in
-	     game: docs/assumptions/job-marinaboatdoor.md, A120 to A127.
+	     game: docs/assumptions/job-marinaboatdoor.md, A120 to A129 and A320.
 	       water                 <water> at y 4.8 in the "everything" group (y -2.9):
 	                             surface y 1.9 (A121).
 	       ground                the map's heightmap (assets/heightmap/ground.png,
@@ -83,6 +83,12 @@
 			<trigger tags="dc_mbd_bay" pos="43.25 3.85 40.15" type="box" size="1.4 2.85 8.3"/>
 			<trigger tags="dc_mbd_bay" pos="51.25 3.85 40.15" type="box" size="1.2 2.85 8.3"/>
 			<location tags="dc_mbd_bay_ground" pos="47.2 3.8 46.1"/>
+		</group>
+
+		<group name="West scrap">
+			<!-- Stock scrap4 and scrap3 (#3138, #3139). Leave 0.15 m to the west wall. -->
+			<trigger tags="dc_mbd_scrap_zone" pos="40.375 3.85 47.25" type="box" size="3.35 2.15 1.7"/>
+			<location tags="dc_mbd_scrap_ground" pos="40.375 3.8 47.25"/>
 		</group>
 
 		<!-- 15-fuel cabinet on the landward apron, west of the Boathouse door. -->

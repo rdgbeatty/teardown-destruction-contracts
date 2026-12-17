@@ -1,12 +1,12 @@
 # 01 · Make room at the dock
 
-West Point Marina · `marinaclearance` · First contract · **Proposed revision** · [Current stock version](../../scripts/missions/marinaclearance.lua) · [Site layer](../../marina-yard.xml)
+West Point Marina · `marinaclearance` · First contract · **Built offline** · [Contract](../../scripts/missions/marinaclearance.lua) · [Site layer](../../marina-yard.xml)
 
 > The market opens here tomorrow. Bring down the picnic shed and give us a flat strip across the middle for the first row of stalls. We pay extra for the rest of the floor.
 
-## What changes
+## Revision
 
-The current job checks only shed height before paying the required award. Add one height check for the stall row. Keep the full-floor bonus separate. No delivery, fragile item or second building in the tutorial.
+The stall row has its own required height check. The full-floor bonus remains separate. No delivery, fragile item or second building in the tutorial.
 
 Do you pull the two tables out before dropping the roof, or let the roof break them up? Both tables stand almost a metre tall. The first swing teaches the difference between a low building and usable space.
 
@@ -26,7 +26,7 @@ The four openings are in stock wall script #3708. The roof comes from #3716 and 
 
 ![Make room at the dock work areas](../maps/marinaclearance.svg)
 
-| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+| Area | X | Z | Reference → cap Y | Test | Stock nodes |
 |---|---|---|---|---|---|
 | A · Park shed | -64.7…-54.1 | -19.8…-10.8 | 11…16.8 | height ≤ 0.8 | #3707, #3708, #3714, #3716, #3718 |
 | B · Market strip **new** | -62.15…-55.15 | -16.6…-14.6 | 11…13 | height ≤ 0.45 | #3725, #3726 |
@@ -37,8 +37,8 @@ Minimum **0 points**. Starter tools only. Keep the approach from the park platea
 
 Target minutes for required work (solo / four) **4–7 / 2–4**. Untimed.
 
-## Before changing the live job
+## Playtest checklist
 
 Recheck A90. Try the fastest roof collapse and put a 0.6 m heap back on the stripe. The stripe should fail while the shed height stays green. Test a clean slab against the rock. If the extra pass is mostly tiny scraps, narrow the stripe to the table centers before changing the whole shed tolerance.
 
-Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.
+Check [A260](../assumptions/job-marinaclearance.md) in game. Compare required-only times with the previous build using the [revision checklist](implementation.md#revising-jobs-18).

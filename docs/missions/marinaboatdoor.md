@@ -1,12 +1,12 @@
 # 07 · A boat needs daylight
 
-West Point Marina · `marinaboatdoor` · After `cullbus` · **Proposed revision** · [Current offline build](../../scripts/missions/marinaboatdoor.lua) · [Site layer](../../marinaboatdoor-site.xml)
+West Point Marina · `marinaboatdoor` · After `cullbus` · **Built offline** · [Current offline build](../../scripts/missions/marinaboatdoor.lua) · [Site layer](../../marinaboatdoor-site.xml)
 
 > Get the boat out, give the next one a taller opening and clear the repair floor. The scrap outside the west wall needs to go too. Extra pay for an undamaged hull.
 
-## What changes
+## Repair scope
 
-Add the scrap height check to Repair. Keep the original single 0.25 m footprint across three boxes. Preserve the four stepped channel cells and water door between them. Use the existing berth at X 35.5…43.5, Z 27…34, Y 0.5…4.5. No replacement boat or reset interaction exists. If the boat is lost, abandon and reaccept.
+Repair checks west scrap independently of the single 0.25 m footprint across three boxes. Preserve the four stepped channel cells and water door between them. Use the existing berth at X 35.5…43.5, Z 27…34, Y 0.5…4.5. No replacement boat or reset interaction exists. If the boat is lost, abandon and reaccept.
 
 The boat may already fit through the hole. Launching early protects it from the overhead frame but leaves floating wreckage in a channel the crew still has to clear. The west scrap pile takes away a convenient dumping spot.
 
@@ -26,7 +26,7 @@ Boathouse #3090 has an opening #3092 below the red frontage. Cut the sheet above
 
 ![A boat needs daylight work areas](../maps/marinaboatdoor.svg)
 
-| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+| Area | X | Z | Reference → cap Y | Test | Stock nodes |
 |---|---|---|---|---|---|
 | A · Water door | 45.6…48.6 | 34.9…36.1 | 1.2…6.65 | lane · full opening | #3091, #3092, #3093 |
 | B · Frame | 45.2…49.1 | 36…47.6 | 6.9…8.3 | height ≤ 0.1 | #3113, #3114, #3115, #3116 |
@@ -43,8 +43,8 @@ Minimum **23 points**. Torch, shotgun, planks, pipe bombs and 15 fuel on the apr
 
 Target minutes for required work (solo / four) **15–22 / 8–12**. Untimed.
 
-## Before changing the live job
+## First game checks
 
 Recheck A120–A129. Compare launch-first and frame-first runs. Check A129 at the cradle and put a piece below the waterline. Confirm both scrap props register and can be hauled without using the whole fuel supply. If the pocket clips the wall, inset its east edge. Record the cost of a lost boat.
 
-Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.
+Even a clean frame drop leaves the outside scrap, bay clearance and boat delivery. Compare against the previous build using the [revision checklist](implementation.md#revising-jobs-18). No baseline or revised timings have been recorded.

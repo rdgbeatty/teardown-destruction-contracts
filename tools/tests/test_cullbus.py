@@ -28,6 +28,13 @@ FRONT_SUPPORTS = [([-38.5, 12.5, -16.0], [-38.2, 16.0, -15.7]), ([-38.5, 12.5, -
 SLAB = ([-46.1, 12.1, 1.2], [-38.0, 12.5, 14.2])
 GARAGE_WALLS = ([-46.0, 12.5, 1.3], [-38.1, 16.3, 14.1])
 GARAGE_RIDGE = 17.7
+# Beige house fence (#1269): the south run #1271 carries the side gate; the
+# west return #1272 and the east run #1270 are the bonus seals.
+GATE_RUN = ([-54.9, 11.9, 1.1], [-46.0, 14.3, 1.5])
+WEST_RETURN = ([-55.1, 11.9, 1.2], [-54.7, 14.3, 10.1])
+EAST_RUN = ([-38.3, 11.9, 14.2], [-37.9, 14.3, 21.0])
+GATE_GRADE = 12.5  # the brief's grade at the gate; unconfirmed offline (A310)
+FENCE_TOP = GATE_RUN[1][1]
 
 
 def prime_footprint(engine, cleared):
@@ -41,8 +48,9 @@ def prime_footprint(engine, cleared):
 
 def site(registry=None, multiplayer=False, players=(0,), cleared=0.0):
     """The cullbus job with its starting geometry: the stock shelter's roof
-    stands 3.6 m above the pad, the garage ridge 5.2 m above its slab, and the
-    two front supports block the strip's end cells."""
+    stands 3.6 m above the pad, the garage ridge 5.2 m above its slab, the
+    two front supports block the strip's end cells and the standing fence run
+    #1271 blocks both side gate cells."""
     engine = Engine({RECORD: MIN_RECORD} if registry is None else registry, [LAYER], "cullbus",
                     multiplayer, players)
     engine.load("career.lua")
@@ -51,22 +59,41 @@ def site(registry=None, multiplayer=False, players=(0,), cleared=0.0):
     strip = cells(engine)
     engine.e.occupied[strip[0]] = 15.0
     engine.e.occupied[strip[3]] = 15.0
+    for cell in gate(engine):
+        engine.e.occupied[cell] = FENCE_TOP
     prime_footprint(engine, cleared)
     start(engine)
     return engine
 
 
+def ordered(engine, tag):
+    return sorted(engine.handles(tag), key=lambda h: int(engine.e.entities[h].tags[tag]))
+
+
 def cells(engine):
-    return sorted(engine.handles("dc_cullbus_strip"), key=lambda h: int(engine.e.entities[h].tags["dc_cullbus_strip"]))
+    return ordered(engine, "dc_cullbus_strip")
+
+
+def gate(engine):
+    return ordered(engine, "dc_cullbus_gate")
 
 
 def finish_required(engine):
-    """The required work done: shelter and garage down to 0.4 m, strip clear,
-    sign intact."""
+    """The required work done: shelter and garage down to 0.4 m, strip and
+    side gate clear, sign intact."""
     engine.e.occupied[engine.handle("dc_cullbus_shelter_zone")] = 12.9
     engine.e.occupied[engine.handle("dc_cullbus_garage_zone")] = 12.9
-    for cell in cells(engine):
+    for cell in cells(engine) + gate(engine):
         engine.e.occupied[cell] = None
+        engine.e.loose[cell] = None
+
+
+def fence_seal(engine, west):
+    """The west return #1272 (west=True) or the east run #1270, by position."""
+    for handle in engine.handles("dc_cullbus_fence"):
+        if (engine.e.entities[handle].pos[1] < -50) == west:
+            return handle
+    raise KeyError("fence seal")
 
 
 def submit(engine):
@@ -171,6 +198,35 @@ def test_layout():
     blocked = [any(overlaps(s[0], s[1], c["lower"], c["upper"]) for s in FRONT_SUPPORTS) for c in strip]
     check(blocked == [True, False, False, True], "the stock front supports start in the strip's end cells")
 
+    # The side gate: two cells tiled along Z through the middle of fence run
+    # #1271, 3 m wide, from 0.1 m above grade to 2.2 m above it.
+    gate_cells = sorted(tagged("dc_cullbus_gate"), key=lambda e: int(e["tags"]["dc_cullbus_gate"]))
+    check(len(gate_cells) == 2, "the side gate has two cells")
+    check(all(abs(c["upper"][0] - c["lower"][0] - 3.0) < 1e-6 for c in gate_cells), "every gate cell is 3 m wide")
+    check(all(abs(c["lower"][0] - gate_cells[0]["lower"][0]) < 1e-6 and
+              abs(c["upper"][0] - gate_cells[0]["upper"][0]) < 1e-6 for c in gate_cells),
+          "the gate cells span the same X")
+    check(abs(gate_cells[0]["upper"][2] - gate_cells[1]["lower"][2]) < 1e-6 and
+          gate_cells[0]["lower"][2] < gate_cells[1]["lower"][2], "the gate cells are contiguous along Z, south first")
+    check(all(abs(c["lower"][1] - (GATE_GRADE + 0.1)) < 1e-6 for c in gate_cells),
+          "the gate cells start 0.1 m above the brief's grade")
+    check(all(abs(c["upper"][1] - GATE_GRADE - 2.2) < 1e-6 for c in gate_cells),
+          "the gate cells reach 2.2 m above grade (y 14.7)")
+    check(gate_cells[0]["lower"][2] < GATE_RUN[0][2] and gate_cells[-1]["upper"][2] > GATE_RUN[1][2],
+          "the gate cells pass right through the fence's thickness")
+    check(all(overlaps(GATE_RUN[0], GATE_RUN[1], c["lower"], c["upper"]) for c in gate_cells),
+          "the standing fence run #1271 blocks every gate cell at dispatch")
+    west_end = gate_cells[0]["lower"][0] - GATE_RUN[0][0]
+    east_end = GATE_RUN[1][0] - gate_cells[0]["upper"][0]
+    check(west_end >= 2.5 - 1e-6 and east_end >= 2.5 - 1e-6,
+          "the gate leaves at least 2.5 m of fence at each end (%.1f m west, %.1f m east)" % (west_end, east_end))
+    check(not overlaps(WEST_RETURN[0], WEST_RETURN[1], gate_cells[0]["lower"], gate_cells[-1]["upper"]) and
+          not overlaps(EAST_RUN[0], EAST_RUN[1], gate_cells[0]["lower"], gate_cells[-1]["upper"]),
+          "neither side fence reaches into the gate")
+    check(not any(overlaps(c["lower"], c["upper"], v["lower"], v["upper"])
+                  for c in gate_cells for v in [zone, garage] + footprint + strip),
+          "the gate cells overlap no other work volume")
+
     # The paint marks the strip and lies below its cells.
     boxes = layer_boxes()
     paint = [b for b in boxes if b["group"] == "Boarding strip paint"]
@@ -178,12 +234,24 @@ def test_layout():
           "the strip paint lies below the gauge cells")
     check(abs(min(b["lower"][2] for b in paint) - strip[0]["lower"][2]) < 1e-6 and
           abs(max(b["upper"][2] for b in paint) - strip[-1]["upper"][2]) < 1e-6, "the paint spans the strip")
+    # The gate paint: stripes on both faces of the fence, just outside each end of the gate.
+    gate_paint = [b for b in boxes if b["group"] == "Side gate paint"]
+    check(len(gate_paint) == 4, "four gate paint stripes")
+    check(not any(overlaps(b["lower"], b["upper"], c["lower"], c["upper"]) for b in gate_paint for c in gate_cells),
+          "the gate paint stays out of the gate cells")
+    check(all(abs(b["upper"][2] - GATE_RUN[0][2]) < 1e-6 or abs(b["lower"][2] - GATE_RUN[1][2]) < 1e-6
+              for b in gate_paint), "the gate paint sits on the fence faces")
+    check(sorted({round(b["upper"][0], 3) for b in gate_paint} | {round(b["lower"][0], 3) for b in gate_paint}) ==
+          [round(gate_cells[0]["lower"][0] - 0.2, 3), round(gate_cells[0]["lower"][0] - 0.1, 3),
+           round(gate_cells[0]["upper"][0] + 0.1, 3), round(gate_cells[0]["upper"][0] + 0.2, 3)],
+          "the gate paint marks both ends of the gate, 0.1 m outside it")
     # Voxboxes directly under the root group are the fuel cabinet's.
-    check(all(b["group"] in ("Boarding strip paint", "Keep the bus running", "Career Co-op arrival") for b in boxes),
+    check(all(b["group"] in ("Boarding strip paint", "Side gate paint", "Keep the bus running", "Career Co-op arrival")
+              for b in boxes),
           "the layer builds nothing but the paint, the cabinet and the abort post")
 
     # Seals stay outside every measured volume.
-    volumes = [zone, garage] + footprint + strip
+    volumes = [zone, garage] + footprint + strip + gate_cells
     for seal in STOCK_SEALS:
         name = list(seal["tags"])[0]
         check(not any(overlaps(seal["box"][0], seal["box"][1], v["lower"], v["upper"]) for v in volumes),
@@ -218,6 +286,13 @@ def test_layout():
         counts = {tag: sum('tags="%s"' % tag in line for line in lines) for tag in tagged_edits}
         check(counts == {"dc_cullbus_sign": 1, "dc_cullbus_pole": 1, "dc_cullbus_fence": 2},
               "the built scene carries one sign, one pole and two fence tags (%s)" % counts)
+        fence_lines = {key: [line for line in lines if pattern in line] for key, pattern in (
+            ("gate", 'pos="-13.0 0.0 4.9" '), ("west", 'pos="-13.3 0.0 13.6" '),
+            ("east", 'pos="6.5 -0.0 -2.8" '))}
+        check(all(len(found) == 1 for found in fence_lines.values()), "the built scene keeps all three fence runs")
+        check("dc_cullbus_fence" not in fence_lines["gate"][0], "the gate run #1271 is not sealed")
+        check("dc_cullbus_fence" in fence_lines["west"][0] and "dc_cullbus_fence" in fence_lines["east"][0],
+              "the west return #1272 and the east run #1270 carry the fence seals")
         check(sum('<voxbox name="corner support" pos="' in line and 'prop="true"' in line for line in lines) == 4,
               "the built scene keeps the four stock shelter supports")
     else:
@@ -248,6 +323,7 @@ def test_briefing():
     check("Lower Shelter to 0.6 m" in texts, "the briefing lists the shelter height")
     check("Open Boarding strip 2.0 × 2.5 m" in texts, "the briefing lists the boarding strip")
     check("Lower Garage to 0.6 m" in texts, "the briefing lists the garage height")
+    check("Open Side gate 3.0 × 2.2 m" in texts, "the briefing lists the side gate")
     check("Keep the Bus stop sign intact" in texts, "the briefing lists the sign seal")
     check("Bonus  +2   Clean handover" in texts, "the briefing shows the bonus")
 
@@ -269,6 +345,7 @@ def test_load_kit_and_hud():
     check("Shelter  •  3.6 m high / 0.6 m limit" in texts, "the HUD shows the shelter height")
     check("Boarding strip  •  2 of 4 sections blocked" in texts, "the HUD shows the blocked strip")
     check("Garage  •  5.2 m high / 0.6 m limit" in texts, "the HUD shows the garage height")
+    check("Side gate  •  2 of 2 sections blocked" in texts, "the HUD shows the fence across the side gate")
     check("Bus stop sign  •  1 / 1 intact" in texts, "the HUD shows the sign seal")
     check("Fuel cabinet: 10 fuel" in texts, "the HUD lists the fuel cabinet")
     check("Finish every amber item. The job completes when all are green." in texts, "the HUD hint asks for the required work")
@@ -279,6 +356,7 @@ def test_load_kit_and_hud():
     check(any(abs(m.pos[2] - (sign[2] + 0.6)) < 1e-6 and abs(m.pos[3] - sign[3]) < 1e-6 for m in seal_marks),
           "a seal marker stands 0.6 m above the sign pole's corner")
     check(any(m.text == "Boarding strip blocked" for m in markers), "a marker lights the first blocked strip cell")
+    check(any(m.text == "Side gate blocked" and not m["pass"] for m in markers), "a marker lights the closed side gate")
     check(any(m.text == "Shelter" and not m["pass"] for m in markers), "a marker stands over the unfinished shelter")
     check(any(m.text == "Garage" and not m["pass"] for m in markers), "a marker stands over the unfinished garage")
 
@@ -330,6 +408,26 @@ def test_required_blocks_handoff():
     check(submit(engine) is None, "a garage pile above 0.6 m blocks the handoff")
     check(sample(engine)[1].conditions[3].text == "1.0 m high / 0.6 m limit", "the HUD shows 1.0 m left in the garage")
 
+    # Only the new work left standing: the fence still closes the north gate cell.
+    finish_required(engine)
+    side = gate(engine)
+    engine.e.occupied[side[1]] = FENCE_TOP
+    check(submit(engine) is None, "the fence still standing in the gate blocks the handoff on its own")
+    awards = sample(engine)
+    check(not awards[1]["pass"] and all(awards[1].conditions[i]["pass"] for i in (1, 2, 3, 5)),
+          "everything else in the required bundle is green")
+    check(awards[1].conditions[4].text == "1 of 2 sections blocked", "the HUD counts the blocked gate section")
+    check(shared(engine).requiredLost is False, "a closed gate is not a permanent loss")
+    marker = [m for m in shared(engine).markers.values() if m.text == "Side gate blocked"]
+    check(len(marker) == 1 and abs(marker[0].pos[3] - 1.6) < 1e-6, "the marker lights the blocked north gate cell")
+
+    # And the gate alone is not enough: open gate, standing shelter.
+    finish_required(engine)
+    engine.e.occupied[shelter] = 16.1
+    awards = sample(engine)
+    check(awards[1].conditions[4]["pass"] and not awards[1]["pass"], "an open gate alone does not pass the bundle")
+    check(submit(engine) is None, "an open gate alone does not open the handoff")
+
     finish_required(engine)
     check(sample(engine)[1]["pass"], "the required bundle passes when done")
     texts = engine.draw()
@@ -347,7 +445,7 @@ def test_sign_loss():
     check(sample(engine)[1]["pass"], "a 4% chip keeps the sign")
     engine.e.voxels[sign] = int(engine.e.entities[sign].voxels * 0.9)
     awards = sample(engine)
-    check(not awards[1]["pass"] and awards[1].conditions[4].text == "0 / 1 intact", "a 10% loss loses the sign")
+    check(not awards[1]["pass"] and awards[1].conditions[5].text == "0 / 1 intact", "a 10% loss loses the sign")
     check(shared(engine).requiredLost is True, "a lost sign is a permanent required loss")
     texts = engine.draw()
     check("Bus stop sign was lost. Abandon from the pause menu and accept the job again." in texts,
@@ -383,12 +481,22 @@ def test_bonus():
     check(not awards[2]["pass"] and shared(engine).requiredLost is False, "a lost pole fails only the bonus")
     engine.e.voxels[pole] = None
 
-    # A fence run knocked over costs the bonus too.
+    # A side fence knocked over costs the bonus too, each on its own.
     fence = engine.handles("dc_cullbus_fence")
     check(len(fence) == 2, "two fence runs are sealed")
-    engine.e.entities[fence[0]].pos = engine.lua.table_from([-46.0, 11.9, 2.4])
-    check(not sample(engine)[2]["pass"], "a fence run pushed 0.9 m fails the bonus")
-    engine.e.entities[fence[0]].pos = engine.lua.table_from([-46.0, 11.9, 1.5])
+    west = fence_seal(engine, west=True)
+    check(abs(engine.e.entities[west].pos[1] - WEST_RETURN[1][0]) < 1e-6,
+          "the west fence seal is the return #1272, not the gate run")
+    engine.e.entities[west].pos = engine.lua.table_from([-54.7, 11.9, 2.1])
+    check(not sample(engine)[2]["pass"], "the west return pushed 0.9 m fails the bonus")
+    engine.e.entities[west].pos = engine.lua.table_from([-54.7, 11.9, 1.2])
+    east = fence_seal(engine, west=False)
+    engine.e.voxels[east] = int(engine.e.entities[east].voxels * 0.9)
+    awards = sample(engine)
+    check(not awards[2]["pass"] and shared(engine).requiredLost is False,
+          "a broken east run fails only the bonus")
+    engine.e.voxels[east] = None
+    check(sample(engine)[2]["pass"], "both side fences intact again: the bonus passes")
 
     # Required-only finish: 89% of the slab is not enough for the bonus.
     prime_footprint(engine, 0.89)
@@ -407,6 +515,48 @@ def test_bonus():
     result = submit(replay)
     check(result is not None and result.points == 7 and result.best == 7 and result.gained == 2,
           "a full-bonus replay pays 7 and raises the best by 2")
+
+
+def test_gate_reblock():
+    print("cullbus: side gate, re-blocked after a pass")
+    engine = site()
+    south, north = gate(engine)
+    floor = engine.e.entities[south].lower[2]
+    check(abs(floor - (GATE_GRADE + 0.1)) < 1e-6, "the gate floor is y 12.6")
+
+    finish_required(engine)
+    awards = sample(engine)
+    check(awards[1]["pass"] and awards[1].conditions[4].text == "Open", "the cut gate reads Open and the bundle passes")
+    check(awards[2].conditions[3].text == "2 / 2 intact",
+          "cutting the gate run leaves both side fence seals intact")
+
+    # The garage roof slides into the gap after the pass: a light heap 0.4 m
+    # above the gate floor is above the 0.3 m rubble allowance.
+    engine.e.loose[south] = floor + 0.4
+    awards = sample(engine)
+    check(not awards[1]["pass"] and awards[1].conditions[4].text == "1 of 2 sections blocked",
+          "a heap dropped in the open gate blocks it again")
+    check(submit(engine) is None, "the re-blocked gate refuses the handoff")
+    check(shared(engine).requiredLost is False, "a re-blocked gate can still be cleared")
+
+    # Scraps below the allowance are forgiven.
+    engine.e.loose[south] = floor + 0.2
+    check(sample(engine)[1]["pass"], "scraps 0.2 m deep in the gate are forgiven")
+
+    # A heavy piece the demolition filter sees blocks however low it lies.
+    engine.e.loose[south] = None
+    engine.e.occupied[north] = floor + 0.1
+    check(sample(engine)[1].conditions[4].text == "1 of 2 sections blocked", "a heavy piece in the gate blocks it")
+
+    # A roof section across both cells.
+    engine.e.occupied[south] = floor + 0.8
+    engine.e.occupied[north] = floor + 0.8
+    check(sample(engine)[1].conditions[4].text == "2 of 2 sections blocked", "a fallen roof section closes both cells")
+
+    # Cleared again: the handoff opens and pays the required 5.
+    finish_required(engine)
+    result = submit(engine)
+    check(result is not None and result.points == 5, "clearing the gate again opens the handoff (pays 5)")
 
 
 def test_coop_stock():
@@ -431,4 +581,5 @@ def run():
     test_required_blocks_handoff()
     test_sign_loss()
     test_bonus()
+    test_gate_reblock()
     test_coop_stock()

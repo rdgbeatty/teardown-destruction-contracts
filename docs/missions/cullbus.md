@@ -1,6 +1,6 @@
 # 06 · Keep the bus running
 
-Cullington · `cullbus` · After `mallaisle` · **Proposed revision** · [Current stock version](../../scripts/missions/cullbus.lua) · [Site layer](../../cullbus-site.xml)
+Cullington · `cullbus` · After `mallaisle` · **Built offline** · [Current stock version](../../scripts/missions/cullbus.lua) · [Site layer](../../cullbus-site.xml)
 
 > Take down the shelter and garage, clear the boarding strip and cut a pedestrian entrance through the timber fence. Keep the stop pole standing. Buses still call here.
 
@@ -46,3 +46,12 @@ Target minutes for required work (solo / four) **13–18 / 7–10**. Untimed.
 Recheck A64–A66. Check the gate floor at both ends and center. Start the cells just above the highest ground or step them. Confirm cutting the middle of #1271 leaves both side seals valid. Try blocking the gate again with a heap. If terrain prevents a usable opening, shift the paint along that same run before changing the seals.
 
 Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.
+
+## Revision status (2026-12-16)
+
+Built in the job layer, mission file, scene spec and harness. Save ID, predecessor, kit, cabinet and 5 + 2 points are unchanged.
+
+- **Gate.** Required `lane` "Side gate" (`dc_cullbus_gate=1..2`): two cells tiled along Z, x -52…-49, z 0.7…1.3 and 1.3…1.9, y 12.6…14.7, default 0.3 m rubble. It leaves 2.9 m of #1271 to the west return and 3.0 m to the garage. It is the fourth required row, ahead of the sign. Yellow stripes on both fence faces sit 0.1 m outside each end of the gate. Briefing: "Open Side gate 3.0 × 2.2 m".
+- **Seal move.** The `dc_cullbus_fence` tag moved from #1271 to #1272 (corner -54.7 11.9 1.2, x -55.1…-54.7, z 1.2…10.1). #1270 stays tagged. The bonus row keeps its name, "Fence runs", and its 2/2 count.
+- **Harness.** The gate blocks the handoff on its own and an open gate alone does not pass. Both side seals read 2/2 with the gate open, and either one failing costs only the bonus. Re-blocking after a pass works for a heap above the allowance, a heavy piece and a fallen roof across both cells, while scraps below 0.3 m are forgiven. The built scene leaves #1271 untagged.
+- **Still open.** Terrain at the gate (A310) is not confirmed offline. The fence material (A311), the corner seal (A312) and the cell reading (A313) are in `probes/cullbus_gate.xml`. A64–A66 still need hand play. No baseline or revised timings yet.

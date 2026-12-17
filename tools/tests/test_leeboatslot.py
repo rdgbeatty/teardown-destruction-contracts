@@ -74,7 +74,13 @@ def test_layout():
           "the slip crosses the platform from the water's edge to the land")
     check(any(overlaps(w[0], w[1], slip[0][0], slip[0][1]) for w in SIGN_END_WALLS),
           "the slip's first cell starts in the sign end's water-side wall")
-    volumes = [zone] + slip
+    casting = found["dc_casting_zone"][0]
+    marker = found["dc_casting_ground"][0][0]
+    check(marker[1] == 1.2 and inside(marker, marker, *casting[:2], axes=(0, 2)),
+          "the casting marker sits on the platform inside the turned zone")
+    check(inside([0.1, 1.4, 3.9], [2.9, 3.4, 4.4], *casting[:2]) and casting[0][2] > slip[0][1][2],
+          "the casting zone catches the planks and inland upright beyond the slip")
+    volumes = [zone, casting] + slip
     for name, box in [("slip post", SLIP_POSTS[0]), ("far slip post", SLIP_POSTS[1]), ("fish sign", SIGN)]:
         check(not any(overlaps(box[0], box[1], v[0], v[1]) for v in volumes), "the %s is outside every work volume" % name)
     gaps = [slip[0][0][2] - SLIP_POSTS[0][1][2], SLIP_POSTS[1][0][2] - slip[0][1][2]]
@@ -99,6 +105,7 @@ def site(registry=None, multiplayer=False, players=(0,)):
     engine = Engine(dict(registry or REGISTRY), [LAYER], "leeboatslot", multiplayer, players)
     engine.load("career.lua")
     engine.e.occupied[engine.handle("dc_lee_hut_zone")] = 5.3
+    engine.e.occupied[engine.handle("dc_casting_zone")] = 4.5
     for cell in cells(engine)[:2]:
         engine.e.occupied[cell] = 3.5
     start(engine)
@@ -111,6 +118,7 @@ def cells(engine):
 
 def finish_required(engine):
     engine.e.occupied[engine.handle("dc_lee_hut_zone")] = 2.8  # 0.5 m of rubble on the platform
+    engine.e.occupied[engine.handle("dc_casting_zone")] = None
     for cell in cells(engine):
         engine.e.occupied[cell] = None
 
@@ -141,6 +149,7 @@ def test_briefing():
     check("Required  +4   Boat slip" in texts, "the briefing shows the required bundle")
     check("Lower Fishing hut to 0.8 m" in texts, "the briefing lists the hut height")
     check("Open Boat slip 2.0 × 2.0 m" in texts, "the briefing lists the slip")
+    check("Lower Casting end to 0.6 m" in texts, "the briefing lists the end screen")
     check("Bonus  +1   Club sign and posts" in texts, "the briefing shows the bonus")
 
 
@@ -168,6 +177,15 @@ def test_required_and_bonus():
     finish_required(engine)
     engine.e.occupied[engine.handle("dc_lee_hut_zone")] = 3.3
     check(engine.finish() is None, "the hut 1.0 m above the platform blocks the handoff")
+    finish_required(engine)
+
+    end = engine.handle("dc_casting_zone")
+    engine.e.occupied[end] = 4.5
+    check(engine.finish() is None, "the far screen alone blocks the handoff")
+    engine.e.occupied[end] = 2.9
+    check(sample(engine)[1]["pass"], "the screen passes at 0.6 m above the platform")
+    engine.e.occupied[end] = 3.0
+    check(engine.finish() is None, "a board falling back across the casting end reblocks it")
     finish_required(engine)
 
     keep = engine.handles("dc_lee_keep")

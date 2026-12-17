@@ -1,0 +1,28 @@
+<scene version="2.0.0">
+	<!-- Job 6 (cullbus) side gate revision, docs/assumptions/job-cullbus.md A311 to A313.
+	     expect: A311 A312 A313
+	     A311: the stock wood_plank fence brush (Beige house fence #1269) is soft: a
+	           soft-only hole (the sledge) removes its voxels.
+	     A312: cutting a 3 m gate through the middle of an 8.9 m run (#1271) leaves the
+	           perpendicular return it meets at one end (#1272) intact for the seal kind:
+	           valid, >= 95% voxels, within 0.25 m and 10 degrees.
+	     A313: the standing run blocks a gate cell under the demolition filter, and once
+	           the gate is cut full height the cell reads empty under both tests.
+	     The layout copies the stock corner: run 89 24 4 along X, return 89 24 4 turned
+	     -90 (local X along world +Z) overlapping the run's west end, both on the floor.
+	     Terrain grade at the real gate (A310) is not reproduced here.
+	     Script: scripts/assume/cullbus/gate.lua. Floor top is y 0. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 -4"/>
+	<voxbox pos="-8 -0.2 -4" size="160 2 160" template="concrete" tags="unbreakable"/>
+
+	<!-- #1271 stand-in: x -4.45..4.45, z 0..0.4. -->
+	<voxbox pos="-4.45 0 0" size="89 24 4" brush="BUILT-IN/brush/fence/wood_plank.vox" tags="gateprobe_run"/>
+	<!-- #1272 stand-in: corner -4.25 0 0.1, x -4.65..-4.25, z 0.1..9.0. -->
+	<voxbox pos="-4.25 0 0.1" rot="0 -90 0" size="89 24 4" brush="BUILT-IN/brush/fence/wood_plank.vox" tags="gateprobe_return"/>
+
+	<!-- One gate cell as in cullbus-site.xml, 0.1 m above the floor, 3 m wide, through the run. -->
+	<trigger tags="gateprobe_cell" pos="0 0.1 0.2" type="box" size="3 2.1 1.2"/>
+
+	<script file="MOD/scripts/assume/cullbus/gate.lua"/>
+</scene>

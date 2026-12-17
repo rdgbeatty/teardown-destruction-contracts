@@ -133,7 +133,7 @@ def launch_steps(contracts=None):
 
 # Minimum required points per job (docs/missions/score-and-supplies.md); other jobs count 1.
 REQUIRED_POINTS = {"marinaclearance": 2, "beachshade": 3, "leeboatslot": 4, "villaglass": 4,
-                   "mallaisle": 5, "cullbus": 5, "marinaboatdoor": 6}
+                   "mallaisle": 5, "cullbus": 5, "marinaboatdoor": 6, "rockfishline": 6}
 
 
 def fixture_record(contracts):
@@ -287,6 +287,12 @@ def deploy_autorun():
             target = os.path.join(AUTORUN_DIR, relative)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             shutil.copyfile(os.path.join(folder, name), target)
+    # A130 uses the installed Hollowrock brush. Keep stock assets out of git.
+    belt = os.path.join(tdlua.ROOT, "maps", "hollowrockisland", "assets", "brush", "conveyor", "conveyorbelt.vox")
+    if os.path.isfile(belt):
+        relative = os.path.join("probes", "conveyorbelt.vox")
+        wanted.add(relative)
+        shutil.copyfile(belt, os.path.join(AUTORUN_DIR, relative))
     for folder, _, files in os.walk(AUTORUN_DIR):
         for name in files:
             if os.path.relpath(os.path.join(folder, name), AUTORUN_DIR) not in wanted:

@@ -117,6 +117,7 @@ def beach(registry, contract="beachshade", players=(0,), extra_lua=BROKEN):
     ring = add_find(engine, "dc_muratoribeach_lifering", 50)
     lamp = add_find(engine, "dc_muratoribeach_lamp", 100)
     engine.e.occupied[engine.handle("dc_beach_shade_zone")] = 6.8
+    engine.e.occupied[engine.handle("dc_veranda_zone")] = 6.4
     start(engine)
     return engine, ring, lamp
 
@@ -155,6 +156,7 @@ def test_pickups():
     engine3.tick()
     engine3.e.aim[0] = 0
     engine3.e.occupied[engine3.handle("dc_beach_shade_zone")] = 4.5
+    engine3.e.occupied[engine3.handle("dc_veranda_zone")] = None
     result = engine3.finish()
     check(result is not None and result.fee == 50 and result.bonusCash == 25 and result.cash == 175,
           "a find then a perfect handoff: $50 + $50 + $75 = $175 (got %s)" % (result and result.cash))

@@ -18,11 +18,13 @@ SCENE = {
         # on top are a compound, whose children cannot be tagged, A61).
         {"tag": r'<voxbox name="sign pole" pos="-0\.1 0\.0 -0\.1" ', "tags": "dc_cullbus_sign"},
         # Bonus seals: the power pole south of the garage, whose line to the house
-        # runs over the garage, and the two Beige house fence runs that meet the
-        # garage's corners (south run x -54.9..-46.0, east run z 14.2..21).
+        # runs over the garage, and the two Beige house side fences: the west
+        # return #1272 (x -55.1..-54.7, z 1.2..10.1) and the east run #1270
+        # (z 14.2..21). The south run #1271 between them carries the side gate,
+        # so it is deliberately left untagged.
         {"tag": r'<vox pos="-23\.9 4\.3 1\.8" rot="0\.0 0\.0 0\.0" file="BUILT-IN/vox/prop/industrial/electric_pole1\.vox">',
          "tags": "dc_cullbus_pole"},
-        {"tag": r'<voxbox pos="-13\.0 0\.0 4\.9" rot="0\.0 -90\.0 0\.0" size="89 24 4" ', "tags": "dc_cullbus_fence"},
+        {"tag": r'<voxbox pos="-13\.3 0\.0 13\.6" rot="0\.0 0\.0 0\.0" size="89 24 4" ', "tags": "dc_cullbus_fence"},
         {"tag": r'<voxbox pos="6\.5 -0\.0 -2\.8" rot="0\.0 -180\.0 0\.0" size="68 24 4" ', "tags": "dc_cullbus_fence"},
 
         {"append": [

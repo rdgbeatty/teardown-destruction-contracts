@@ -13,3 +13,9 @@ own assumption is A92 in [stock-rework.md](stock-rework.md).
 | A33 | In play, the sledge does not remove `template="metal"` voxels and the blowtorch cuts a 0.1 × 0.1 m strap in about 1 to 1.5 fuel. | Unverified | tool texts as for A30 | hand check by the lead (tools cannot be fired from a script): in leeboatslot, swing the sledge at a strap, then torch one strap end and read the fuel | leeboatslot balance (20 fuel, no refill); the job stays completable by sledge if this is wrong |
 | A34a | `IsTriggerEmpty(cell, true)` counts a loose 0.6 × 0.4 × 0.4 m wood crate (`<body dynamic="true">`) as blocking, not as small debris. | **False** 2026-12-02 | run 20261202-081131: the loose crate's cell reads empty under the demolition filter (A18) | probe `A34a` (`probes/leeboatslot_fittings.xml`) | leeboatslot difficulty only: the fish crates must be carried out of the gauge |
 | A34b | `IsTriggerEmpty(cell, true)` counts a loose 2 m × 0.1 × 0.1 m steel strap piece as blocking. | **False** 2026-12-02 | run 20261202-081131: the loose 2 m strap's cell reads empty under the demolition filter (A18) | probe `A34b` (`probes/leeboatslot_fittings.xml`) | leeboatslot difficulty only: freed straps and bars must be carried out |
+
+## A280 · Casting end · Unverified
+
+The turned casting zone sees the end planks and inland upright while allowing a stub beside the sign post. The [site survey](../missions/leeboatslot.md) and layer checks establish the bounds offline. This uses the same pile measurement as [A92](stock-rework.md).
+
+Probe `leeboatslot_casting` compares a representative 2.2 m target with a 0 m control in matching boxes. Confirm the actual props on the stock map with `tools/run_ingame.py jobs --jobs leeboatslot`. Check for a clean job load and a red Casting end marker at dispatch. Cut the planks 0.4 m from the protected post, check all three seals and drop a plank back across the slip. Confirm handoff after clearing the obstruction.

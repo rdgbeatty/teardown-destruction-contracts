@@ -545,7 +545,7 @@ earned tools. Reworked 2026-12-15 from a contract-built shelter to the stock
 one plus a stock garage. Read these files in full when you need detail.
 
 1. **Spec** (`docs/missions/cullbus.md`): take down the stock bus shelter and
-   the Beige house garage, clear the boarding strip, keep the stock bus stop
+   the Beige house garage, clear the boarding strip and side gate, keep the stock bus stop
    sign. Bonus: clear the garage slab, keep the power pole and two fence runs.
    Required 5, bonus 2.
 2. **Site** (`maptools.py find cullington "bus stop"`, then `tree`, `audit`
@@ -567,6 +567,7 @@ one plus a stock garage. Read these files in full when you need detail.
    		{ kind = "height", name = "Shelter", zone = "dc_cullbus_shelter_zone", ground = "dc_cullbus_ground", limit = 0.6 },
    		{ kind = "lane", name = "Boarding strip", cells = "dc_cullbus_strip", width = 2, headroom = 2.5 },
    		{ kind = "height", name = "Garage", zone = "dc_cullbus_garage_zone", ground = "dc_cullbus_lot_ground", limit = 0.6 },
+           { kind = "lane", name = "Side gate", cells = "dc_cullbus_gate", width = 3, headroom = 2.2 },
    		{ kind = "seal", name = "Bus stop sign", seals = "dc_cullbus_sign", count = 1, keep = 1 },
    	} },
    	{ name = "Clean handover", required = false, points = 2, conditions = {
@@ -586,6 +587,8 @@ one plus a stock garage. Read these files in full when you need detail.
    <trigger tags="dc_cullbus_shelter_zone" pos="-39.7 12.55 -12.1" type="box" size="4.2 3.85 8.4"/>
    <location tags="dc_cullbus_ground" pos="-39.7 12.5 -12.1"/>          <!-- pad top -->
    <trigger tags="dc_cullbus_strip=1" pos="-37.8 12.65 -14.95" type="box" size="2 2.35 2.1"/>  <!-- ... =4 -->
+   <trigger tags="dc_cullbus_gate=1" pos="-50.5 12.6 1.0" type="box" size="3 2.1 0.6"/>
+   <trigger tags="dc_cullbus_gate=2" pos="-50.5 12.6 1.6" type="box" size="3 2.1 0.6"/>
    <trigger tags="dc_cullbus_garage_zone" pos="-41.85 12.55 7.575" type="box" size="8.2 5.45 13.15"/>
    <trigger tags="dc_cullbus_lot_footprint" pos="-41.95 12.55 7.65" type="box" size="7.9 5.45 12.9"/>
    <location tags="dc_cullbus_lot_ground" pos="-41.9 12.5 7.6"/>        <!-- slab top -->
@@ -604,7 +607,7 @@ one plus a stock garage. Read these files in full when you need detail.
    stock structure. Four `tag` edits mark the seals where they stand: the sign
    pole voxbox (`dc_cullbus_sign`; the sign plates are a compound, A61), the
    electric pole vox (`dc_cullbus_pole`) and two fence brush voxboxes
-   (`dc_cullbus_fence`). It then appends the arrival spawn
+   (`dc_cullbus_fence`). Protect #1270 and #1272 so #1271 can be cut. It then appends the arrival spawn
    `pos="-39.6 12.5 -2.6"`, the instance and the controller with
    `param0="scene=cullbus"`. `.gitignore` lists `/cullbus.xml`.
 6. **Generate**:

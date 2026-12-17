@@ -4,7 +4,7 @@ Unlock each email on a successful handoff of the previous job. Balance for one p
 
 ## Build status · 2026-12-16
 
-Jobs 1–7 have implementations and **proposed revisions**. Their Lua, scenes and inboxes still describe the earlier work. The revised briefs show the changes and link back to the current versions. Job 7 still needs its first game run. Job 8 is **blocked on A130 and its design decisions**. Jobs 9–20 are **designed from offline surveys** with matching inbox previews. Each is available for a builder to prototype. None has passed a game check. See [acceptance and framework dependencies](missions/implementation.md).
+Jobs 1–8 are **built offline**. The revised jobs still need playtests. Start job 8 with [A130](assumptions/job-rockfishline.md) to check belt breakability before relying on the minimum kit. Jobs 9–20 have offline surveys and inbox previews. See [acceptance and framework dependencies](missions/implementation.md).
 
 | Job | Player decision | Survey | First question to settle |
 |---|---|---|---|

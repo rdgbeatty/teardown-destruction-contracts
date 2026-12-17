@@ -34,15 +34,22 @@
 	         also inside          two wood-plated windows (to x -46.4 and -37.7), two
 	                              stock doors, a light, and the SANDBOX green muscle car
 	                              (vehicles are never measured, A88/A89).
-	       Beige house "fence"   wood_plank brush voxboxes; the south run x -54.9..-46.0,
-	                              z 1.1..1.5 meets the garage's south-west corner, the
-	                              east run x -38.3..-37.9, z 14.2..21 its north-east
-	                              corner: bonus seals (dc_cullbus_fence).
+	       Beige house "fence"   (#1269; house group at world -47.1 11.8 35.1 yaw 180,
+	                              fence group at local -6.0 0.1 20.6 yaw 90): three
+	                              wood_plank brush voxboxes, 0.4 m thick, y 11.9..14.3.
+	         #1270 east run       68 24 4, x -38.3..-37.9, z 14.2..21.0, meets the garage's
+	                              north-east corner: bonus seal (dc_cullbus_fence).
+	         #1271 south run      89 24 4, x -54.9..-46.0, z 1.1..1.5, from the garage's
+	                              south-west corner to the west return: the side gate is
+	                              cut through its middle, so it is not sealed.
+	         #1272 west return    89 24 4 at local -13.3 0 13.6, yaw 270 in world: corner
+	                              -54.7 11.9 1.2, x -55.1..-54.7, z 1.2..10.1: bonus seal
+	                              (dc_cullbus_fence).
 	       electric pole         electric_pole1.vox at world -40.3 12.3 0.3, x -41.3..-39.3,
 	                              z 0.2..0.5, 0.4 m south of the garage eave; its line to
 	                              the house runs over the garage at about y 19.5: bonus
 	                              seal (dc_cullbus_pole).
-	     The garage volumes stop at x -45.95 and z 14.15 so neither fence run is
+	     The garage volumes stop at x -45.95 and z 14.15 so no fence run is
 	     inside them. The hill west of the pad pokes slightly through the pad's west
 	     strip (x -41.4 and west), far below the 0.6 m limit.
 	     Box triggers are centred in X/Z and extend upward from their position. -->
@@ -79,6 +86,29 @@
 			<trigger tags="dc_cullbus_garage_zone" pos="-41.85 12.55 7.575" type="box" size="8.2 5.45 13.15"/>
 			<trigger tags="dc_cullbus_lot_footprint" pos="-41.95 12.55 7.65" type="box" size="7.9 5.45 12.9"/>
 			<location tags="dc_cullbus_lot_ground" pos="-41.9 12.5 7.6"/>
+		</group>
+
+		<group name="Side gate">
+			<!-- A 3 m pedestrian opening through the middle of the south fence run #1271
+			     (x -54.9..-46.0, z 1.1..1.5): x -52.0..-49.0 leaves 2.9 m of fence to the
+			     west return and 3.0 m to the garage. Two cells tiled along Z (through the
+			     fence), z 0.7..1.9, from y 12.6 (0.1 m above the brief's 12.5 grade) to
+			     14.7 (2.2 m above grade). The fence stands in both cells at dispatch.
+			     Grade is NOT confirmed offline: the terrain is terrain.vox (A310). If the
+			     ground pokes above 12.6 anywhere in the gate, raise or step these cells,
+			     or shift the gate and its paint along #1271, before changing the seals. -->
+			<trigger tags="dc_cullbus_gate=1" pos="-50.5 12.6 1.0" type="box" size="3 2.1 0.6"/>
+			<trigger tags="dc_cullbus_gate=2" pos="-50.5 12.6 1.6" type="box" size="3 2.1 0.6"/>
+		</group>
+
+		<group name="Side gate paint">
+			<!-- Upright stripes on both faces of #1271, 0.1 m outside each end of the
+			     gate so they never sit in its cells: x -52.2..-52.1 and -48.9..-48.8,
+			     south face z 1.0..1.1, north face z 1.5..1.6, y 12.5..14.3 (fence top). -->
+			<voxbox pos="-52.2 12.5 1.0" size="1 18 1" material="wood" color=".93 .78 .24"/>
+			<voxbox pos="-52.2 12.5 1.5" size="1 18 1" material="wood" color=".93 .78 .24"/>
+			<voxbox pos="-48.9 12.5 1.0" size="1 18 1" material="wood" color=".93 .78 .24"/>
+			<voxbox pos="-48.9 12.5 1.5" size="1 18 1" material="wood" color=".93 .78 .24"/>
 		</group>
 
 		<!-- 10-fuel cabinet across the street, on the grass corner north of the side

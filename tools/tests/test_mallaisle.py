@@ -116,6 +116,11 @@ def test_layout():
     check(zone["high"][1] < WALKWAY_FLOOR and not overlaps(zone, pillar), "the rack zone stays under the walkway and off the pillar")
     check(not any(overlaps(zone, b) for b in (TRUCK_WEST, BACK_RACK)), "the rack zone holds nothing but the rack line")
 
+    pocket = tagged(boxes, "dc_mall_receiving_zone")[0]
+    check(all(overlaps(pocket, b) for b in (TANK_EAST, PALLETS, TRUCK_EAST)),
+          "the receiving pocket catches the second tank, stack and truck")
+    check(pocket["high"][0] < -12.5 and pocket["low"][2] > 38.3 and not any(overlaps(pocket, b) for b in lane),
+          "the pocket misses both walls and the cart route")
     bay = tagged(boxes, "dc_mall_bay")[0]
     tape = [b for b in boxes if b["kind"] == "voxbox" and "End bay" in b["path"]]
     check(len(tape) == 4 and not any(overlaps(t, bay) or overlaps(t, c) for t in tape for c in lane),
@@ -124,17 +129,18 @@ def test_layout():
           "the end bay starts just past the end of the route")
 
     cart = [b for b in boxes if b["kind"] == "voxbox" and "Stock cart" in b["path"]]
-    zones = tagged(boxes, "dc_mall_rack_zone")
+    zones = tagged(boxes, "dc_mall_rack_zone") + [pocket]
     cart_box = {"low": [min(p["low"][i] for p in cart) for i in range(3)], "high": [max(p["high"][i] for p in cart) for i in range(3)]}
     check(not any(overlaps(cart_box, b) for b in (TRUCK_EAST, TANK_EAST, PALLETS)),
           "the cart starts clear of the stock clutter by the door")
     fixed = tagged(boxes, "dc_abort") + tagged(boxes, "dc_mall_shells") + tagged(boxes, "dc_spawn")
     check(not any(overlaps_xz(p, z) or overlaps_xz(p, c) for p in cart for z in zones + [bay] for c in lane),
-          "the cart starts outside the rack zone, the lane and the bay")
+          "the cart starts outside the receiving pocket, the rack zone, the lane and the bay")
     posts = [b for b in boxes if b["kind"] == "voxbox" and any(n in b["path"] for n in ("Abandon contract post", "Shell cabinet"))]
     check(not any(overlaps_xz(p, z) for p in posts + fixed for z in zones + lane + [bay]),
           "posts, cabinet and spawns stand outside the work areas")
-    check_layer("mallaisle", LAYER, [("dc_mall_rack_zone", "dc_mall_rack_floor", 0.6, (RACK["low"], RACK["high"]))],
+    check_layer("mallaisle", LAYER, [("dc_mall_rack_zone", "dc_mall_rack_floor", 0.6, (RACK["low"], RACK["high"])),
+                                    ("dc_mall_receiving_zone", "dc_mall_receiving_floor", 0.45, None)],
                 {"dc_abort unbreakable", "dc_mall_shells unbreakable", "dc_mall_cart", "End bay"})
     return boxes
 
@@ -152,6 +158,7 @@ def job_engine(registry=None):
     cart = engine.handle("dc_mall_cart", "body")
     engine.e.shapeBody[engine.handle("dc_mall_cart_core")] = cart
     engine.e.occupied[engine.handle("dc_mall_rack_zone")] = 9.5  # the standing rack
+    engine.e.occupied[engine.handle("dc_mall_receiving_zone")] = TANK_EAST["high"][1]
     return engine, cart
 
 
@@ -208,18 +215,31 @@ def test_contract():
     check(list(g.shared.supplies.values()) == ["Shell cabinet: 6 shells"],
           "the shell cabinet offers 6 shells (%s)" % list(g.shared.supplies.values()))
     briefing = briefing_lines(engine, "mallaisle")
+    check("Lower Receiving pocket to 0.45 m" in briefing, "briefing gives the exact receiving limit")
     check("Open Cart route 2.0 × 2.0 m" in briefing and "Park Stock cart in the end bay" in briefing,
           "briefing lines (%s)" % briefing)
 
     engine.tick(300)
     texts = engine.draw()
     check("Pallet rack  •  3.3 m high / 0.6 m limit" in texts, "HUD shows the rack height")
+    check("Receiving pocket  •  1.8 m high / 0.45 m limit" in texts, "HUD shows the pocket height")
     check("Cart route  •  4 of 8 sections blocked" in texts, "HUD shows the blocked route")
     check(any("from the end bay" in t for t in texts), "HUD shows the cart's distance to the bay")
     check(submit(engine) is None, "nothing done: the handoff is refused")
 
     for index in (1, 4, 5, 6):
         engine.e.occupied[cells[index]] = None
+    pocket = engine.handle("dc_mall_receiving_zone")
+    set_rack(engine, None)
+    check(submit(engine) is None, "the second tank alone blocks handoff")
+    engine.e.occupied[pocket] = FLOOR + 0.45
+    engine.tick(90)
+    check(g.shared.awards[1]["pass"], "a pile at the receiving limit passes")
+    engine.e.occupied[pocket] = FLOOR + 0.46
+    engine.tick(90)
+    check("Receiving pocket  •  0.46 m high / 0.45 m limit" in engine.draw(), "HUD distinguishes a centimetre over")
+    check(submit(engine) is None, "a new obstruction above 0.45 m blocks handoff again")
+    engine.e.occupied[pocket] = FLOOR + 0.45
     set_rack(engine, FLOOR + 0.9)  # the rack's bottom level still standing
     check(submit(engine) is None, "a rack 0.9 m high blocks the handoff")
     set_rack(engine, FLOOR + 0.5)
@@ -233,6 +253,7 @@ def test_contract():
     bonus, cart = job_engine()
     start(bonus)
     set_rack(bonus, None)
+    bonus.e.occupied[bonus.handle("dc_mall_receiving_zone")] = None
     park(bonus, cart)
     result = submit(bonus)
     check(result is not None and result.points == 7, "the parked, intact cart adds the 2-point bonus")
@@ -240,6 +261,7 @@ def test_contract():
     damaged, cart = job_engine()
     start(damaged)
     set_rack(damaged, None)
+    damaged.e.occupied[damaged.handle("dc_mall_receiving_zone")] = None
     damaged.e.voxels[damaged.handle("dc_mall_cart_core")] = 50  # of 60 deck voxels
     park(damaged, cart)
     result = submit(damaged)

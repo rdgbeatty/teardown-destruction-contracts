@@ -1,0 +1,9 @@
+<scene version="2.0.0">
+	<!-- expect: A130
+	     The runner supplies one repeat of the installed conveyor brush. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 3"/>
+	<voxbox pos="-5 -0.2 -5" size="100 2 100" template="concrete" tags="unbreakable"/>
+	<voxbox tags="fish_sample" pos="-.5 0 -1.5" size="10 9 15" brush="MOD/probes/conveyorbelt.vox"/>
+	<script file="MOD/scripts/assume/rockfishline/belt.lua"/>
+</scene>

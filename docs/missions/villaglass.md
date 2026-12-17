@@ -1,12 +1,12 @@
 # 04 · Glass allowance
 
-Villa Gordon · `villaglass` · After `leeboatslot` · **Proposed revision** · [Current stock version](../../scripts/missions/villaglass.lua) · [Site layer](../../villaglass-site.xml)
+Villa Gordon · `villaglass` · After `leeboatslot` · **Built offline** · [Contract](../../scripts/missions/villaglass.lua) · [Site layer](../../villaglass-site.xml)
 
 > Clear the north planting beds and the first three benches along the south wall. Our nursery stock is staying on the middle table between them.
 
 ## What changes
 
-Add a second footprint with its own grid and baseline. The proposed strip generates 75 columns before occupancy sampling. Reusing one percentage would let the ten northern tables subsidize an untouched portion of the smaller row. The remaining south beds have no clearance requirement.
+The second footprint checks the south starter row with its own grid and baseline. The strip generates 75 columns before occupancy sampling. Reusing one percentage would let the ten northern tables subsidize an untouched portion of the smaller row. The remaining south beds have no clearance requirement.
 
 The easiest place to pile the north beds is now a second work site. The four valuable planters sit between the two jobs. Players can carry tables round the side or dismantle them in place.
 
@@ -26,10 +26,10 @@ South table instances #3935, #3934 and #3936 stand at layer X 52.2, 55.6 and 59.
 
 ![Glass allowance work areas](../maps/villaglass.svg)
 
-| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+| Area | X | Z | Reference → cap Y | Test | Stock nodes |
 |---|---|---|---|---|---|
 | A · North beds | 49.6…68.4 | 84.4…92.8 | 27.4…28.3 | footprint 85% · 0.4 | #3994, #4011, #3954, #3955, #3965, #3966 |
-| B · Starter row **new** | 50.65…60.55 | 73.55…74.55 | 27.4…28.3 | footprint 85% · 0.4 | #3935, #3934, #3936, #3940, #3945, #3946, #3947, #3948, #3949 |
+| B · Starter row | 50.65…60.55 | 73.55…74.55 | 27.4…28.3 | footprint 85% · 0.4 | #3935, #3934, #3936, #3940, #3945, #3946, #3947, #3948, #3949 |
 
 ## Dispatch and pacing
 
@@ -37,7 +37,9 @@ Minimum **9 points**. Torch and sledge, plus 10 fuel by the west door. Work the 
 
 Target minutes for required work (solo / four) **9–13 / 5–7**. Untimed.
 
-## Before changing the live job
+Moving or breaking the north tables leaves all three south tables to clear.
+
+## In-game checks · [A290](../assumptions/job-villaglass.md)
 
 Recheck A93. Verify all three tabletops contribute to the new baseline and the wall contributes nothing. Knock a table into the other row and recheck both. If the inset misses the boards, reshape the strip around the actual table legs. Do not raise the ceiling into the rib.
 
