@@ -36,6 +36,10 @@ def run():
         '\t\t<vox prop="false" tags="old dc_amp_core" object="amp"/>',
         '\t</body>'], "cargo inherits the stock pose once and keeps its core at local origin")
     jointed = [amp.replace("/>", ">"), '\t\t<joint pos="1 0 0"/>', "\t</vox>"]
+    pallets = ['<group name="west">', amp, '</group>', '<group name="east">', amp, '</group>']
+    chosen = career_scene.apply_edit(pallets, dict(cargo, parent='name="east"'))
+    check(chosen[:4] == pallets[:4] and 'tags="dc_amp"' in chosen[4],
+          "a parent selector identifies exactly one of two identical loads")
     lines = career_scene.apply_edit(jointed, dict(cargo, joints=1))
     check(lines[2:4] == ['\t\t\t<joint pos="1 0 0"/>', "\t\t</vox>"],
           "a declared joint stays in the cargo core's local frame")

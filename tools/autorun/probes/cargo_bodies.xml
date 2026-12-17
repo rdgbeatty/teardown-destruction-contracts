@@ -1,0 +1,14 @@
+<scene version="2.0.0">
+	<!-- expect: A140 A250
+	     The runner supplies both stock models from the local imports. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 5"/>
+	<voxbox pos="-8 -0.2 -8" size="160 2 160" template="concrete" tags="unbreakable"/>
+	<body tags="probe_amp" dynamic="true" pos="-2 0.02 0" rot="0 -5.4 0">
+		<vox tags="probe_amp_core" prop="false" file="MOD/probes/stage_and_instruments.vox" object="amp"/>
+	</body>
+	<body tags="probe_container" dynamic="true" pos="2 0.02 0" rot="0 65 0">
+		<vox tags="probe_container_core" prop="false" file="MOD/probes/containers_overhead.vox" object="Container"/>
+	</body>
+	<script file="MOD/scripts/assume/cargo/bodies.lua"/>
+</scene>

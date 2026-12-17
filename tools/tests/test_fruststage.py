@@ -4,9 +4,7 @@ Run: python3 tools/test_career.py fruststage
 
 Mocked: occupancy of the rig, front-row and deck volumes, and the stand-ins for
 the stock shapes the scene spec tags (the pool table seal, the amp cargo body and
-its core). The stand-ins are added here rather than in tools/stock_tags.py so
-this job touches only its own files; move them there when integrating (the shared
-seal layout check then sees the pool table too). Voxel counts are synthetic.
+its core). The local fixtures use voxel counts from the installed models.
 Nothing here models the rig's collapse, the light bar's contact with slab #2450,
 footing on the club floor or the amp's real extents (A140 to A147,
 docs/assumptions/job-fruststage.md).

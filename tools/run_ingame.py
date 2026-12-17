@@ -296,6 +296,12 @@ def deploy_autorun():
         "quilezsecurity/assets/vox/factory_conveyor_machines.vox",
         "quilezsecurity/assets/vox/safe_factory_machinery.vox",
         "leechemicals/assets/platform_office.vox",
+        "hollowrockisland/assets/vox/crate_medium_fish_bluepop.vox",
+        "evertidesmall/assets/brush/jk_floor_black_marble.vox",
+        "evertidesmall/assets/brush/floor_striped.vox",
+        "evertidesmall/assets/brush/floor/floor_parquet_diag.vox",
+        "quilezsecurity/assets/vox/containers_overhead.vox",
+        "frustrum/assets/vox/stage_and_instruments.vox",
         "muratoribeach/assets/vox/scurvy_tom.vox",
     ):
         source = os.path.join(tdlua.ROOT, "maps", asset)

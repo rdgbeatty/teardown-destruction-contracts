@@ -1,6 +1,7 @@
 """Core tests: script syntax, the mission catalog, scene specs and job layers."""
 
 import os
+import re
 
 from harness import Engine, MOD, check
 
@@ -37,6 +38,8 @@ def test_catalog():
 	""")
     check(totals == (144, 204, 20), "20 contracts, 144 required and 204 total points (got %s)" % (totals,))
     import run_ingame
+    check([name for name, _ in run_ingame.playable_contracts()] == run_ingame.contract_order(),
+          "all twenty contracts have playable definitions in unlock order")
     points = engine.lua.eval("_T.contractPoints")
     catalog = engine.lua.eval("_T.contracts")
     check(run_ingame.REQUIRED_POINTS == {key: points(catalog[key])[0] for key in engine.lua.eval("_T.contractOrder").values()},
@@ -84,8 +87,11 @@ def test_scene_specs():
             print("  skip  %s: maps/%s not imported" % (name, scene["namespace"]))
             continue
         try:
-            career_scene.build(scene, write=False)
-            check(True, "%s applies to maps/%s" % (name, scene["namespace"]))
+            lines = career_scene.build(scene, write=False)
+            paths = set(re.findall(r'(?:file|brush)="MOD/([^"]+)"', "\n".join(lines)))
+            missing = sorted(path for path in paths if not os.path.isfile(os.path.join(MOD, path)))
+            check(not missing, "%s applies to maps/%s with no missing files or brushes %s"
+                  % (name, scene["namespace"], missing))
         except career_scene.SpecError as error:
             check(False, "%s: %s" % (name, error))
 

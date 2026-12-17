@@ -25,8 +25,7 @@ A node name or a proposed rectangle alone cannot prove a route or physics.
 Record contradictions and resolve them against the stock map before building.
 Use the probe range in your brief. Keep untested assumptions visible.
 
-Use the updated job brief for the full required checklist. The Lua stub is
-only an inbox preview. Mark official structures in place (reference §6).
+Use the updated job brief for the full required checklist. The Lua definitions now include scoring and customer mail. Mark official structures in place (reference §6).
 Survey each proposed area against the map and record any substitutions.
 Report separate solo and four-player estimates for required work, including
 which tasks can overlap and what remains after the fastest collapse.

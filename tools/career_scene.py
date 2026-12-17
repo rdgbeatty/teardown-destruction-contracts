@@ -39,6 +39,7 @@ game update that moves things fails loudly instead of silently.
         delivery. Move its pose to the body so delivery points are local to
         the stock model. For a jointed prop specify "joints": count to
         preserve exactly that many direct joint children on the core.
+        Optional "parent" matches the immediate group when identical props recur.
     {"find": pattern, "id": id, "value": cash, "name": description}   # wraps
         the one loose prop vox (prop="true") opening on the matched line in a
         dynamic <body tags="valuable=<id> value=<cash>" desc=<name>>, as the stock
@@ -322,6 +323,8 @@ def apply_edit(lines, edit):
         return result
     if "cargo" in edit:
         found = matches(lines, edit["cargo"])
+        if "parent" in edit:
+            found = [i for i in found if re.search(edit["parent"], next(iter(ancestors(lines, i)), ""))]
         expect(found, 1, edit)
         return wrap_cargo(lines, found[0], edit)
     if "find" in edit:

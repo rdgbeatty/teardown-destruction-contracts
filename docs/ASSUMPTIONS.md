@@ -62,3 +62,8 @@ from its reserved range, so parallel work does not collide. Status starts as
 | [Job 14 · villapitlane](assumptions/job-villapitlane.md) | A190 to A198 |
 | [Job 15 · cullhalfhouse](assumptions/job-cullhalfhouse.md) | A200 to A202 |
 | [Job 9 · fruststage](assumptions/job-fruststage.md) | A140 to A147 |
+| [Job 16 · islaslipway](assumptions/job-islaslipway.md) | A210 to A213 |
+| [Job 17 · frustmarket](assumptions/job-frustmarket.md) | A220 to A228 |
+| [Job 18 · rockthreeshifts](assumptions/job-rockthreeshifts.md) | A230 and A231 |
+| [Job 19 · mallreopen](assumptions/job-mallreopen.md) | A240 to A243 |
+| [Job 20 · quilezsignoff](assumptions/job-quilezsignoff.md) | A250 to A254 |

@@ -11,6 +11,38 @@ checks (seals outside every measured volume); it is not passed to the mock.
 """
 
 STOCK = {
+    "frustmarket-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_market_window": ""}, "pos": [-58.9, 6.6, -26.1], "voxels": 3855,
+         "box": ([-59.3, 6.6, -27.1], [-58.6, 9.5, -25.2])},
+    ],
+    "mallreopen-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_reopen_tv": ""}, "pos": [-34, 11.2, 38.2], "voxels": 396,
+         "box": ([-34.9, 11.2, 38.1], [-33.1, 12.3, 38.3])},
+        {"kind": "voxbox", "tags": {"dc_reopen_tv": ""}, "pos": [-26.5, 11.2, 45.5], "voxels": 396,
+         "box": ([-26.6, 11.2, 44.6], [-26.4, 12.3, 46.4])},
+        {"kind": "voxbox", "tags": {"dc_reopen_tv": ""}, "pos": [-29.8, 14.3, 31.4], "voxels": 1745,
+         "box": ([-31.7, 14.3, 31.3], [-28, 17.4, 31.6])},
+    ],
+    "rockthreeshifts-site.xml": [
+        {"kind": "body", "tags": {"dc_shift_fish": ""}, "pos": [-41.6, 5.4, 8], "item": True,
+         "box": ([-42.43, 5.4, 7.37], [-40.97, 6.4, 8.64])},
+        {"kind": "voxbox", "tags": {"dc_shift_fish_core": ""}, "pos": [-41.6, 5.4, 8], "voxels": 944, "item": True,
+         "box": ([-42.43, 5.4, 7.37], [-40.97, 6.4, 8.64])},
+        {"kind": "body", "tags": {"dc_shift_medium": ""}, "pos": [-26.7, 5.6, 8.4], "item": True,
+         "box": ([-27.3, 5.6, 7.7], [-26.1, 6.6, 9.1])},
+        {"kind": "voxbox", "tags": {"dc_shift_medium_core": ""}, "pos": [-26.7, 5.6, 8.4], "voxels": 824, "item": True,
+         "box": ([-27.3, 5.6, 7.7], [-26.1, 6.6, 9.1])},
+    ],
+    "quilezsignoff-site.xml": [
+        {"kind": "body", "tags": {"dc_night_box": ""}, "pos": [-47.3, 10, -22.59], "item": True,
+         "box": ([-48.35, 10, -24.07], [-46.35, 11.9, -21.15])},
+        {"kind": "voxbox", "tags": {"dc_night_core": ""}, "pos": [-47.3, 10, -22.59], "voxels": 897, "item": True,
+         "box": ([-48.35, 10, -24.07], [-46.35, 11.9, -21.15])},
+    ],
+    "islaslipway-site.xml": [
+        {"kind": "voxbox", "tags": {"dc_slip_hull": ""}, "pos": [-27.95, 12.4, -74.93], "voxels": 2866,
+         "box": ([-29.22, 10.8, -77.6], [-26.58, 12.4, -72.26])},
+    ],
     "cullhalfhouse-site.xml": [
         {"kind": "voxbox", "tags": {"dc_half_light": ""}, "pos": [9.9, 12.5, -19.6], "voxels": 463,
          "box": ([9.16, 12.5, -20.46], [10.77, 15.8, -18.78])},

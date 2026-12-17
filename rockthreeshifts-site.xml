@@ -1,0 +1,56 @@
+<prefab version="2.0.0">
+	<!-- World frame. The two gauges start just beyond the quay backing.
+	     Keep the bank off the adjacent red container and the east stack
+	     clear of the raised edge courses. The apron is at Y 4.2. -->
+	<group name="Three shifts at Hollowrock">
+		<group name="Low awning">
+			<trigger tags="dc_shift_low" pos="-38.775 4.25 8.7" type="box" size="6.45 5.05 3.9"/>
+			<location tags="dc_shift_low_floor" pos="-38.775 4.2 8.7"/>
+		</group>
+		<group name="High awning">
+			<trigger tags="dc_shift_high" pos="-31.65 4.25 8.7" type="box" size="6.4 6.85 3.9"/>
+			<location tags="dc_shift_high_floor" pos="-31.65 4.2 8.7"/>
+		</group>
+		<group name="Pallet bank">
+			<trigger tags="dc_shift_bank" pos="-41.8 4.25 10.075" type="box" size="2.1 2.55 5.85"/>
+			<location tags="dc_shift_bank_floor" pos="-41.8 4.2 10.075"/>
+		</group>
+		<group name="East stack">
+			<trigger tags="dc_shift_east" pos="-26.725 4.25 8.2" type="box" size="2.35 2.55 3.2"/>
+			<location tags="dc_shift_east_floor" pos="-26.725 4.2 8.2"/>
+		</group>
+		<group name="Dispatch">
+			<trigger tags="dc_shift_dispatch" pos="-47.375 4.25 18.2" type="box" size="3.85 2.55 2.4"/>
+			<location tags="dc_shift_dispatch_floor" pos="-47.375 4.2 18.2"/>
+		</group>
+		<group name="Blue square">
+			<trigger tags="dc_shift_blue" pos="-49.5 4.15 14.9" type="box" size="3 2.25 3"/>
+			<voxbox pos="-51.1 4.2 13.3" size="32 1 1" template="metal" color=".10 .55 .98" tags="unbreakable"/>
+			<voxbox pos="-51.1 4.2 16.4" size="32 1 1" template="metal" color=".10 .55 .98" tags="unbreakable"/>
+			<voxbox pos="-51.1 4.2 13.4" size="1 1 30" template="metal" color=".10 .55 .98" tags="unbreakable"/>
+			<voxbox pos="-48.0 4.2 13.4" size="1 1 30" template="metal" color=".10 .55 .98" tags="unbreakable"/>
+		</group>
+		<group name="Yellow square">
+			<trigger tags="dc_shift_yellow" pos="-46 4.15 14.9" type="box" size="3 2.25 3"/>
+			<voxbox pos="-47.6 4.2 13.3" size="32 1 1" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox pos="-47.6 4.2 16.4" size="32 1 1" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox pos="-47.6 4.2 13.4" size="1 1 30" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+			<voxbox pos="-44.5 4.2 13.4" size="1 1 30" template="metal" color=".98 .80 .10" tags="unbreakable"/>
+		</group>
+		<body name="Dock cabinet" tags="dc_shift_supply unbreakable" pos="-42.1 4.2 14.6">
+			<voxbox pos="-.35 0 -.25" size="7 12 5" template="metal" color=".62 .20 .16"/>
+			<voxbox pos="-.3 1.2 -.26" size="6 1 1" template="metal" color=".98 .80 .10" pbr="0 0 0 2"/>
+		</body>
+		<group name="Career Co-op arrival" layer="careercoop">
+			<location tags="dc_spawn" pos="-43.8 4.2 15.3" rot="0 -35 0"/>
+			<location tags="dc_spawn" pos="-43 4.2 15.3" rot="0 -35 0"/>
+			<location tags="dc_spawn" pos="-43.8 4.2 16.1" rot="0 -35 0"/>
+			<location tags="dc_spawn" pos="-43 4.2 16.1" rot="0 -35 0"/>
+			<body name="Abandon contract post" tags="dc_abort unbreakable" pos="-42.1 4.2 16.1">
+				<voxbox pos="-.45 0 -.35" size="9 2 7" template="concrete" color=".28 .34 .32"/>
+				<voxbox pos="-.15 .2 -.15" size="3 9 3" template="metal" color=".29 .23 .22"/>
+				<voxbox pos="-.35 1.05 -.27" size="7 5 5" template="metal" color=".57 .28 .23"/>
+			</body>
+		</group>
+	</group>
+</prefab>

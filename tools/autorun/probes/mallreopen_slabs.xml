@@ -1,0 +1,18 @@
+<scene version="2.0.0">
+	<!-- expect: A240 A241
+	     Relative to the electronics floor. The runner stages the actual marble,
+	     striped floor and parquet brushes. The fragments test uses a 0.6 m cube. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 4"/>
+	<voxbox pos="-5 -0.3 -5" size="100 3 100" template="concrete" tags="unbreakable"/>
+	<voxbox pos="-1.5 8.3 -1.5" size="30 3 30" brush="MOD/probes/jk_floor_black_marble.vox"/>
+	<voxbox pos="-1.5 4 -1.5" size="30 3 30" brush="MOD/probes/floor_striped.vox"/>
+	<voxbox pos="-1.5 4.2 -1.5" size="30 1 30" brush="MOD/probes/floor_parquet_diag.vox"/>
+	<trigger tags="mr_marble" type="box" pos="0 8.32 0" size="1 0.25 1"/>
+	<trigger tags="mr_parquet" type="box" pos="0 4.02 0" size="1 0.25 1"/>
+	<trigger tags="mr_window" type="box" pos="0 0.05 0" size="4.75 2.25 1.2"/>
+	<body tags="mr_drop" pos="0 9.8 0" dynamic="true">
+		<voxbox pos="-0.3 0 -0.3" size="6 6 6" material="wood" tags="unbreakable"/>
+	</body>
+	<script file="MOD/scripts/assume/mallreopen/slabs.lua"/>
+</scene>

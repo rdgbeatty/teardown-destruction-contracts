@@ -1,0 +1,15 @@
+<scene version="2.0.0">
+	<!-- expect: A230 A231
+	     Both original assets in the same wrappers as the scene generator.
+	     Start just above the concrete so their resting positions can be checked. -->
+	<environment template="sunny"/>
+	<spawnpoint pos="0 0 4"/>
+	<voxbox pos="-5 -0.2 -5" size="100 2 100" template="concrete" tags="unbreakable"/>
+	<body tags="probe_fish" dynamic="true" pos="-2 0.2 0" rot="0 183 0">
+		<vox tags="probe_fish_core" prop="false" file="MOD/probes/crate_medium_fish_bluepop.vox"/>
+	</body>
+	<body tags="probe_medium" dynamic="true" pos="2 0.2 0" rot="0 90 0">
+		<vox tags="probe_medium_core" prop="false" file="BUILT-IN/vox/prop/crate_set.vox" object="medium"/>
+	</body>
+	<script file="MOD/scripts/assume/rockthreeshifts/cargo.lua"/>
+</scene>

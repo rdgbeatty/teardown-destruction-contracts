@@ -1,4 +1,4 @@
-# Handoff: state as of 2026-12-16
+# Handoff: state as of 2026-12-17
 
 Read this first, then `docs/ASSUMPTIONS.md` (index of `docs/assumptions/`). The
 mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
@@ -6,9 +6,15 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
-## Jobs 1–8 tuning pass
+## All 20 jobs built offline
 
-Jobs 1–15 are built offline. Run the new probes and test each revised site in game. Start with [A130](assumptions/job-rockfishline.md) before timing job 8. The deck is optional, cages are clutter and the cave stays outside the work. Check the club amplifier and pool table in job 9. Job 16 is next. Earlier notes below describe previous builds.
+Jobs 1–8 follow the revised briefs. Jobs 9–20 now have scenes and awards. The offline tests cover progression, clearance, optional awards and the 144/204 point totals. Rebuild a fresh checkout with `~/.demolition-career-venv/bin/python tools/career_scene.py --import`. The generated scenes and installed map assets stay outside Git.
+
+**Next up is in-game verification.** No revised mission has been timed or played. Start with `rockfishline_belt` for [A130](assumptions/job-rockfishline.md). Test the stock kit before relying on the conveyor cuts. In the fish hall the deck is optional, the cages count as clutter and the cave stays outside the work. Run `cargo_bodies` for the amp and warehouse container, then check the real joints, drops, vehicle circuit, fire spread and clearance baselines on site. Follow [the checklist](missions/implementation.md) with a solo player and a four-player crew. Use commit `926eca9` for the original jobs 1–7 timing baseline.
+
+## Historical notes
+
+The entries below describe earlier builds and design work.
 
 ## Jobs 9–20 redesigned offline (2026-12-16)
 

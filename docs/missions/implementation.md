@@ -11,7 +11,7 @@ Jobs 1–8 are built offline. Keep each added area in the required bundle and ke
 
 ### Handoff for jobs 9–20
 
-Start with the [catalog](../MISSION_CATALOG.md), linked site sheet, brief and [reference](../MISSION_REFERENCE.md). Preserve the save ID, predecessor, required and bonus budgets and economy entries. The short Lua preview is customer mail. A site sheet is evidence about the installed stock map. The brief defines scoring. When these disagree, reproduce the geometry, correct the brief and update the preview together.
+Start with the [catalog](../MISSION_CATALOG.md), linked site sheet, brief and [reference](../MISSION_REFERENCE.md). Preserve the save ID, predecessor, required and bonus budgets and economy entries. Keep the customer mail consistent with the live conditions. A site sheet is evidence about the installed stock map. The brief defines scoring. When these disagree, reproduce the geometry, correct the brief and update the contract together.
 
 **Designed** means the site and proposed tests have been compared offline. **Blocked** means a named prerequisite prevents the design from working. Mark **Ready to implement** after reproducing the site, resolving critical probes and reviewing the proposed tests. Mark **Built offline** after scene generation, harness and static checks. Mark **Playtested** with build, player count, timing, entry kit and outstanding issues. Keep the catalog and job header together.
 

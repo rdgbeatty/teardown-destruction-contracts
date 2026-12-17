@@ -2,9 +2,9 @@
 
 Unlock each email on a successful handoff of the previous job. Balance for one player at the required-only score and default capacity. Friends can divide the same work. There is no mission countdown.
 
-## Build status · 2026-12-16
+## Build status · 2026-12-17
 
-Jobs 1–15 are **built offline**. The revised jobs still need playtests. Start job 8 with [A130](assumptions/job-rockfishline.md) to check belt breakability before relying on the minimum kit. Jobs 16–20 have offline surveys and inbox previews. See [acceptance and framework dependencies](missions/implementation.md).
+All 20 contracts are **built offline**. Each has a launchable scene, a required award, optional work and a handoff test. None of the revised builds has passed a playtest yet. Start with the [belt probe for job 8](assumptions/job-rockfishline.md), then check the [acceptance list](missions/implementation.md) for each site. Times below are estimates.
 
 | Job | Player decision | Survey | First question to settle |
 |---|---|---|---|
