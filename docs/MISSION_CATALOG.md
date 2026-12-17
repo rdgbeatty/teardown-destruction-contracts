@@ -1,13 +1,21 @@
-# Demolition Career missions 2 through 20
+# Demolition Career missions 1 through 20
 
-Keep **Make room at the dock** (`marinaclearance`) as mission 1. Since 2026-12-15 it targets the stock picnic shed in the harbour park: the shed pays two required points and a cleared shed floor one optional point ([spec](missions/marinaclearance.md)). Unlock each subsequent email on a successful handoff of the previous job. The player can finish all twenty jobs solo, with the equipment earned on required work alone. Friends can divide the same work. There is no mission countdown.
+Unlock each email on a successful handoff of the previous job. Balance for one player at the required-only score and default capacity. Friends can divide the same work. There is no mission countdown.
 
 ## Build status · 2026-12-16
 
-Jobs 1–7 have implementations. Job 7 still needs its first game run. Job 8 is **blocked on A130 and its design decisions**. Jobs 9–20 are **designed from offline surveys** with matching inbox previews. Each is available for a builder to prototype. None has passed a game check. See [acceptance and framework dependencies](missions/implementation.md).
+Jobs 1–7 have implementations and **proposed revisions**. Their Lua, scenes and inboxes still describe the earlier work. The revised briefs show the changes and link back to the current versions. Job 7 still needs its first game run. Job 8 is **blocked on A130 and its design decisions**. Jobs 9–20 are **designed from offline surveys** with matching inbox previews. Each is available for a builder to prototype. None has passed a game check. See [acceptance and framework dependencies](missions/implementation.md).
 
 | Job | Player decision | Survey | First question to settle |
 |---|---|---|---|
+| 01 | Haul the picnic tables out before the roof falls? | [Shed](missions/marinaclearance.md) | Is the new market strip forgiving with a sledge? |
+| 02 | Clear the veranda first or risk burying the lower walk? | [Bungalow](missions/beachshade.md) | Can the crew clear both levels without damaging a post? |
+| 03 | Where should the end screen fall? | [Fishing house](missions/leeboatslot.md) | Can the last cut spare the sign post? |
+| 04 | Where do ten tables go when the south row also needs clearing? | [Greenhouse](missions/villaglass.md) | Does each grid see its own tables? |
+| 05 | Where can the second tank go without blocking the cart? | [Stock room](missions/mallaisle.md) | Does the new pocket exclude the wall? |
+| 06 | Open the fence before dropping the garage? | [Stop and lot](missions/cullbus.md) | Can both side fences survive the gate cut? |
+| 07 | Launch before cutting the frame? | [Boathouse](missions/marinaboatdoor.md) | Can a solo player move the outside scrap? |
+| 08 | Use the loading bay for staging or drop its canopy first? | [Fish hall](missions/rockfishline.md) | Can the entry kit break belt material 159? |
 | 09 | Save the amp before dropping the rig? | [Club](maps/frustrum.md#fruststage) | Where does the light bar meet the ceiling? |
 | 10 | Which half of the roof should land first? | [Field lab](maps/islaestocastica.md#islatents) | Does the refiner survive import? |
 | 11 | How close can you cut to a working press? | [Factory](maps/quilezsecurity.md#quilezbypass) | Can the entry kit separate the belt ends? |
@@ -21,12 +29,18 @@ Jobs 1–7 have implementations. Job 7 still needs its first game run. Job 8 is 
 | 19 | Work sideways on each floor or drop through all three? | [Shops](maps/evertidesmall.md#mallreopen) | Can the crew open the intermediate slabs? |
 | 20 | Empty the rack or let its contents catch the fall? | [Warehouse](maps/quilezsecurity.md#quilezsignoff) | Can the rack come out beneath the high load? |
 
-## Pacing for jobs 7–20
+## Pacing for jobs 1–20
 
-These are design targets for the first successful run on required work alone. The longer briefs respond to feedback that earlier jobs ended too quickly. Times still need playtesting.
+These are design targets for the first successful run on required work alone. The targets for jobs 1–6 are proposed. Jobs 7–20 keep their previous targets. Times still need playtesting.
 
 | Jobs | Solo | Four players | Main source of work |
 | --- | --- | --- | --- |
+| 1 | 4–7 min | 2–4 min | Learn coarse demolition and selective cleanup |
+| 2 | 6–9 min | 3–5 min | Split work across two levels |
+| 3 | 8–12 min | 4–6 min | Try precision cuts beside protected timber |
+| 4 | 9–13 min | 5–7 min | Clear two separate occupied areas |
+| 5 | 11–15 min | 6–8 min | Make room while keeping a route usable |
+| 6 | 13–18 min | 7–10 min | Combine two collapses with a critical sign and gate |
 | 7–11 | 15–22 min | 8–12 min | Strip several parts of one site and restore access |
 | 12–16 | 22–30 min | 12–17 min | Manage where debris lands across adjoining work areas |
 | 17–20 | 30–40 min | 17–24 min | Reopen a whole site and keep earlier work usable |

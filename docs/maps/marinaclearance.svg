@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" width="800" height="422">
+<title>Make room at the dock · proposed clearance zones</title>
+<rect width="800" height="422" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="28" y="34" font-size="19">Make room at the dock   ·   World X →   Z ↓</text>
+<rect x="34.0" y="62.0" width="353.3" height="300.0" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".19"/>
+<text x="210.7" y="127.0" text-anchor="middle" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="474" y="78" fill="#48d6bd" font-size="17">A   Park shed</text><text x="498" y="98" font-size="14">Y 11…16.8 m</text>
+<rect x="119.0" y="168.7" width="233.3" height="66.7" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".19"/>
+<text x="235.7" y="207.0" text-anchor="middle" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="474" y="129" fill="#ffaf51" font-size="17">B   Market strip</text><text x="498" y="149" font-size="14">Y 11…13 m</text>
+<text x="474" y="399" font-size="14">Work areas only · gaps untested</text>
+<path d="M34 395 h100.0" stroke="white" stroke-width="3"/><text x="144.0" y="400">3 m</text></g></svg>

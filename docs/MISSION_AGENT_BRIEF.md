@@ -14,7 +14,12 @@ Read, in order:
 3. Only if your work touches them: the topic files in `docs/assumptions/`, and
    `docs/HANDOFF.md` for project state.
 
-## Scope for jobs 7–20
+## Scope for jobs 1–20
+
+For jobs 1–8 use the [revision checklist](missions/implementation.md#revising-jobs-18).
+The first seven jobs have live definitions. The revised briefs include a proposed
+change and an embedded survey in the layer’s coordinate frame. Job 8 remains a
+design pending its belt probe and design review.
 
 For jobs 9–20 read the linked site survey and `docs/missions/implementation.md`.
 The first step is to reproduce the targets and check the listed risks.

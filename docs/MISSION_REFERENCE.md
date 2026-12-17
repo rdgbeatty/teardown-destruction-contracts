@@ -137,8 +137,8 @@ The starter kit is always present. Balance the job at its entry score with
 stock ammo, plus the cabinets the brief names. Keep a margin of about 25% on
 the main consumable.
 
-**Sizing.** Use the [catalog pacing table](MISSION_CATALOG.md#pacing-for-jobs-720)
-and the assigned brief for jobs 7–20. Budget for required work alone at the
+**Sizing.** Use the [catalog pacing table](MISSION_CATALOG.md#pacing-for-jobs-120)
+and the assigned brief for jobs 1–20. Budget for required work alone at the
 entry score, both solo and with four players.
 
 ## 4. Condition kinds

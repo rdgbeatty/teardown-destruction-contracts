@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" width="800" height="422">
+<title>Catch of the day · hall and upper level · proposed clearance zones</title>
+<rect width="800" height="422" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="28" y="34" font-size="19">Catch of the day · hall and upper level   ·   World X →   Z ↓</text>
+<rect x="80.4" y="82.1" width="124.5" height="196.4" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".19"/>
+<text x="142.6" y="185.3" text-anchor="middle" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="474" y="78" fill="#48d6bd" font-size="17">A   Hall main</text><text x="498" y="98" font-size="14">Y 3.9…7.8 m</text>
+<rect x="152.3" y="278.5" width="52.6" height="83.5" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".19"/>
+<text x="178.6" y="325.2" text-anchor="middle" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="474" y="129" fill="#ffaf51" font-size="17">B   Feed end</text><text x="498" y="149" font-size="14">Y 3.9…7.8 m</text>
+<rect x="194.1" y="317.9" width="17.8" height="42.5" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".19"/>
+<text x="202.9" y="344.2" text-anchor="middle" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="474" y="180" fill="#8ebaff" font-size="17">C   Oil corner</text><text x="498" y="200" font-size="14">Y 3.9…5.6 m</text>
+<rect x="34.0" y="62.8" width="30.2" height="151.5" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".19"/>
+<text x="49.1" y="143.5" text-anchor="middle" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="474" y="231" fill="#f889b4" font-size="17">D   Loading canopy</text><text x="498" y="251" font-size="14">Y 3.9…8.6 m</text>
+<rect x="78.1" y="216.6" width="72.7" height="75.8" stroke="#e7e389" stroke-width="2" fill="#e7e389" fill-opacity=".19"/>
+<text x="114.4" y="259.5" text-anchor="middle" fill="#e7e389" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">E</text>
+<text x="474" y="282" fill="#e7e389" font-size="17">E   Upper room</text><text x="498" y="302" font-size="14">Y 8.6…12 m</text>
+<rect x="113.6" y="62.0" width="38.7" height="126.8" stroke="#c6a8ff" stroke-width="2" fill="#c6a8ff" fill-opacity=".19"/>
+<text x="133.0" y="130.4" text-anchor="middle" fill="#c6a8ff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">F</text>
+<text x="474" y="333" fill="#c6a8ff" font-size="17">F   Roof run</text><text x="498" y="353" font-size="14">Y 8.6…11 m</text>
+<text x="474" y="399" font-size="14">Work areas only · gaps untested</text>
+<path d="M34 395 h46.4" stroke="white" stroke-width="3"/><text x="90.4" y="400">3 m</text></g></svg>

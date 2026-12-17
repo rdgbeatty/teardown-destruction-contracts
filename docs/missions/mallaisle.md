@@ -1,5 +1,49 @@
-**05 · Aisle six is moving** — The Evertides Mall · `mallaisle`  
-The grocery tenant is merging the two aisles of its stock room (the `loading bay` behind `grocery_store`). Every target is official map geometry: the stock pallet rack, its crates, the pallet trucks and the liquid tank stay where the map has them. The job layer adds only the triggers, the orange stock cart, the parking-bay tape, a shell cabinet and the arrival (reworked 2026-12-15: the old layer removed the rack, pallets, trucks, a tank and the forklift and built two wooden shelf runs instead).  
-**Required +5.** Take the steel pallet rack that splits the west side (x -22.9..-17.5, z 46.7..47.8, 3.3 m) and its crates down to 0.6 m, and open a continuous 2 × 2 m cart route from the doorway, past the east pallet truck, west along the dock wall, and north through the west truck, the tank and the rack line to the back aisle.  
-**Bonus +2.** Park the intact stock cart in the end bay in front of the back rack.  
-**Supply.** One 6-shell refill from the cabinet in the room's south-west corner. The rack is a static storage-shelf voxbox, very likely metal: the torch or shotgun cuts its uprights, not the sledge. The parked electric forklift can shift the trucks and the tank.
+# 05 · Aisle six is moving
+
+The Evertides Mall · `mallaisle` · After `villaglass` · **Proposed revision** · [Current stock version](../../scripts/missions/mallaisle.lua) · [Site layer](../../mallaisle-site.xml)
+
+> Take out the dividing rack and open the cart route. The delivery corner needs to fit tomorrow’s load, so move the tank and pallets out of it too.
+
+## What changes
+
+Add a separate receiving height check. Leave the cart start at X −15.2 outside it. Retain the route bend and parking bay. The three lane runs on the plan represent the existing eight cells as contiguous strips.
+
+The empty corner you want for the rack is occupied by a second tank. Shifting that tank into the doorway trades one obstruction for another. The forklift helps but can be left alone.
+
+## Required +5
+
+Lower the rack to 0.6 m. Open the continuous 2 × 2 m cart route through the eight existing cells. Lower the receiving pocket to 0.45 m so a flat pallet may stay but the stack cannot.
+
+## Bonus +2
+
+Park the orange job-layer cart intact in its existing bay just beyond the route. Keep all five delivery points inside for 2 s at rest, core ≥95% and tilt ≤25°. The tank and forklift earn no delivery credit.
+
+## Site and measurement
+
+[Official map](map-sources.md) · `evertidesmall/main.xml` · **Mall layer under the 180° scene root. Negate world X and Z, keep Y**. Coordinates in metres. Surveyed offline.
+
+The rack #616 has a back neighbour #615 that stays. Truck #729 and tank #731 sit west. Truck #728 reaches into the new pocket beside four pallet props #653–656 and the other tank #730. Leave space at the recycling wall, X −12.5, and dock wall, Z 38.3. The orange cart is authored in the site XML.
+
+![Aisle six is moving work areas](../maps/mallaisle.svg)
+
+| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+|---|---|---|---|---|---|
+| A · Rack | -23…-17.4 | 46.65…47.85 | 6.2…9.75 | height ≤ 0.6 | #616 |
+| B · Door | -17.8…-15.8 | 38.4…43.4 | 6.2…8.2 | lane · cells 1–2 | #728 |
+| C · Bend | -21.8…-17.8 | 41.4…43.4 | 6.2…8.2 | lane · cells 3–4 | #728, #729 |
+| D · West run | -21.8…-19.8 | 43.4…49.6 | 6.2…8.2 | lane · cells 5–8 | #729, #731, #616 |
+| E · Receiving **new** | -14.45…-12.8 | 38.75…43.6 | 6.2…8.4 | height ≤ 0.45 | #653, #654, #655, #656, #728, #730 |
+
+Each lane uses the existing cell bottoms and 0.3 m rubble allowance.
+
+## Dispatch and pacing
+
+Minimum **13 points**. Torch, shotgun and 6 extra shells in the southwest corner. Move the loose stock before felling the rack. Divide tank and pallets, west truck, rack and cart route. Handoff still checks the entire route after parking.
+
+Target minutes for required work (solo / four) **11–15 / 6–8**. Untimed.
+
+## Before changing the live job
+
+Recheck A94. Try leaving the lowest two pallets flat and moving the top pair. Push the tank through the door and then back into the first route cell. Test against the pillar at the rack. If the wall scores, inset the pocket and confirm the tank still blocks it.
+
+Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.

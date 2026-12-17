@@ -6,6 +6,10 @@ mission specs are indexed in `docs/MISSION_CATALOG.md` (one file per job in
 Files, interfaces, harness, map tools and pitfalls are in
 `docs/MISSION_REFERENCE.md`.
 
+## Jobs 1–8 tuning pass
+
+The [catalog](MISSION_CATALOG.md) now links the early revision briefs and proposed pacing. Jobs 1–7 retain their previous gameplay until their individual revisions are built. Job 7’s brief now follows the actual boat, hull check and restart behaviour. Job 8 adds the loading canopy and corrects the survey. It remains blocked on A130 and the listed choices. See the [revision checklist](missions/implementation.md#revising-jobs-18) before assigning work.
+
 ## Jobs 9–20 redesigned offline (2026-12-16)
 
 Start at the [catalog](MISSION_CATALOG.md) and [implementation checklist](missions/implementation.md). Twelve site-based designs replace the old briefs. Nine map sheets, zone diagrams and updated inbox previews accompany them. No playable jobs were added. The job 8 material probe and design decisions still come first. Use job 9 to prove loose prop delivery before taking on the jointed sign in job 12. The previous notes below describe earlier states.

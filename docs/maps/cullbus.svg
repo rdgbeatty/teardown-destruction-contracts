@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" width="800" height="422">
+<title>Keep the bus running · proposed clearance zones</title>
+<rect width="800" height="422" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="28" y="34" font-size="19">Keep the bus running   ·   World X →   Z ↓</text>
+<rect x="134.5" y="62.0" width="41.4" height="82.8" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".19"/>
+<text x="155.2" y="108.4" text-anchor="middle" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="474" y="78" fill="#48d6bd" font-size="17">A   Shelter</text><text x="498" y="98" font-size="14">Y 12.5…16.4 m</text>
+<rect x="164.0" y="65.0" width="19.7" height="82.8" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".19"/>
+<text x="173.9" y="111.3" text-anchor="middle" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="474" y="129" fill="#ffaf51" font-size="17">B   Boarding</text><text x="498" y="149" font-size="14">Y 12.5…15 m</text>
+<rect x="93.6" y="232.4" width="80.8" height="129.6" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".19"/>
+<text x="134.0" y="302.2" text-anchor="middle" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="474" y="180" fill="#8ebaff" font-size="17">C   Garage</text><text x="498" y="200" font-size="14">Y 12.5…18 m</text>
+<rect x="34.0" y="229.5" width="29.6" height="11.8" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".19"/>
+<text x="48.8" y="240.4" text-anchor="middle" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="474" y="231" fill="#f889b4" font-size="17">D   Side gate</text><text x="498" y="251" font-size="14">Y 12.5…14.7 m</text>
+<text x="474" y="399" font-size="14">Work areas only · gaps untested</text>
+<path d="M34 395 h29.6" stroke="white" stroke-width="3"/><text x="73.6" y="400">3 m</text></g></svg>

@@ -1,29 +1,50 @@
-**07 · A boat needs daylight** — West Point Marina · `marinaboatdoor`
+# 07 · A boat needs daylight
 
-The marina needs the boat afloat and the Boathouse ready for the next repair. The obvious place to dump the door is the water the boat needs to cross.
+West Point Marina · `marinaboatdoor` · After `cullbus` · **Proposed revision** · [Current offline build](../../scripts/missions/marinaboatdoor.lua) · [Site layer](../../marinaboatdoor-site.xml)
 
-**Playtest target** · 15–22 min solo · 8–12 min with four · required work only
+> Get the boat out, give the next one a taller opening and clear the repair floor. The scrap outside the west wall needs to go too. Extra pay for an undamaged hull.
 
-**Required +6.** All of the following must pass at handoff.
+## What changes
 
-1. Open the full 3 × 3 m water door through the existing Boathouse frontage. Keep a boat-width channel clear from the cradle through the threshold to open water. Survey the submerged draft as well as the headroom.
-2. Strip the marked crosspieces of the stock `boat hanging structure` to 0.5 m above the sill. Float the tagged boat upright into the outside berth, beyond the channel.
-3. Empty the engine repair bay on the landward side. Clear 85% of its occupied floor above 0.4 m and open a continuous 2 × 2.5 m service aisle from the apron to the cradle. Include the engine blocks in the survey. Leave room to move them outside the aisle.
+Add the scrap height check to Repair. Keep the original single 0.25 m footprint across three boxes. Preserve the four stepped channel cells and water door between them. Use the existing berth at X 35.5…43.5, Z 27…34, Y 0.5…4.5. No replacement boat or reset interaction exists. If the boat is lost, abandon and reaccept.
 
-**Bonus +2.** Deliver the boat with its two varnished trim seals intact.
+The boat may already fit through the hole. Launching early protects it from the overhead frame but leaves floating wreckage in a channel the crew still has to clear. The west scrap pile takes away a convenient dumping spot.
 
-**Supply.** Stage a small stock boat in the cradle. One 15-fuel refill on the landward apron. Give the boat a reset-to-cradle interaction with a fresh hull if lost. Reset also resets its bonus seals and berth credit, with the bonus forfeited for that run.
+## Required +6
 
-**Crew split.** Work the frontage, hanging frame, engine bay and apron from separate sides. The boat handler checks the channel before release.
+Water door (+2) requires the existing door gauge and the high frame band clear. Launch (+2) requires the live channel and upright boat in the berth. Repair (+2) requires 85% of the occupied bay and walkways above 0.4 m cleared, plus the new scrap pocket at or below 0.5 m. All three awards are required.
 
-**Playtest.** Try a door panel lodged below the waterline and a block left on the aisle. Verify a reset after the frame is gone puts the boat in a usable starting pose without rebuilding the frame.
+## Bonus +2
 
-**As built (2026-12-16, offline, not yet run in game).** `scripts/missions/marinaboatdoor.lua`, `marinaboatdoor-site.xml`, `tools/scenes/marinaboatdoor.py`, tests in `tools/tests/test_marinaboatdoor.py`, assumptions A120 to A129 in [job-marinaboatdoor.md](../assumptions/job-marinaboatdoor.md). The survey changed the brief in five places. Each change is for the designer to confirm or revert:
+Keep the same boat parked with hull core ≥95% (+2). The job measures four body points, 2 s at rest and tilt ≤25° for both deliveries. Only the bonus requires the intact core. There are no separate trim seals.
 
-1. **The door.** The stock frontage is not closed. It stands 1.9 m above the water, and the stock `hole` at its foot is 6.8 m wide. The boat already fits under it (A125). The door gauge is 3 m wide and runs from 0.7 m below the waterline to just under the trim, which is the full wall height above the walkways. The crew cuts about 3 × 1.45 m of red sheet metal above the stock hole.
-2. **The frame.** The required condition takes the whole hanging frame off its band (y 6.9 to 8.3 over the slip), not "crosspieces to 0.5 m above the sill". The frame is four jointed beams with no sill. Where it lands is the job: in the slip it blocks the channel and wood floats (A128); on the boat it costs the bonus.
-3. **The bay.** One footprint covers the landward repair bay and both walkways along the slip: an engine block, a propeller, a ladder, three shelves, four barrels and two cones. The crew must clear 85% above 0.4 m. The walkway props are the ones that fall into the slip. The separate service aisle was dropped: the bay is 3.6 m deep, and its footprint already covers the aisle.
-4. **The boat.** It is the stock small motorboat already on the slipway, inlined from its prefab so the job can tag it (A120). The berth is open water west of the slipway, 8 × 7 m, so the boat fits either way round. The stock boat has no separate varnished trim pieces, so the bonus is "hull intact" (95% of its voxels) instead of two trim seals.
-5. **Not built yet.** There is no reset-to-cradle interaction. A boat that sinks or breaks up fails the job; the crew abandons it and accepts it again, as with a lost seal. The item-reset framework is still open, and jobs 14 and 16 need it too.
+## Site and measurement
 
-Points: required 6 (water door and frame 2, launch channel and boat 2, repair bay 2), bonus 2 (hull intact). Kit at the 23-point minimum: sledge, spray can, extinguisher, 20-fuel torch, shotgun, planks, pipe bombs, plus the 15-fuel cabinet on the landward apron.
+[Official map](map-sources.md) · `westpointmarina/main.xml` · **World**. Coordinates in metres. Surveyed offline.
+
+Boathouse #3090 has an opening #3092 below the red frontage. Cut the sheet above it up to the trim. Frame #3113–3116 hangs at Y 7.4–7.8. Motorboat #3805 is stock. The inside engine #3149 and propeller #3143 stay in the footprint. Outside, scrap #3138 and #3139 stands 1.4 m high on the west apron. Stop short of the west wall at X 42.2 and clear of edge post #30.
+
+![A boat needs daylight work areas](../maps/marinaboatdoor.svg)
+
+| Area | X | Z | Reference → cap Y | Proposed test | Stock nodes |
+|---|---|---|---|---|---|
+| A · Water door | 45.6…48.6 | 34.9…36.1 | 1.2…6.65 | lane · full opening | #3091, #3092, #3093 |
+| B · Frame | 45.2…49.1 | 36…47.6 | 6.9…8.3 | height ≤ 0.1 | #3113, #3114, #3115, #3116 |
+| C · Repair bay | 42.55…51.85 | 44.3…47.9 | 3.8…6.7 | footprint 85% · 0.4 | #3109, #3143, #3149 |
+| D · West walk | 42.55…43.95 | 36…44.3 | 3.8…6.7 | same footprint | #3102, #3103, #3106, #3111 |
+| E · East walk | 50.65…51.85 | 36…44.3 | 3.8…6.7 | same footprint | #3104, #3105, #3110 |
+| F · West scrap **new** | 38.7…42.05 | 46.4…48.1 | 3.8…6 | height ≤ 0.5 | #3138, #3139 |
+
+The diagram shows the building work and new pocket. Keep the channel at X 45.9…48.5 from Z 40 to 30.1, interrupted by the wider water door. Read the four stepped bottoms in the XML. Water is provisionally at Y 1.9. The frame uses a reference stripe at Y 6.9 above the deck.
+
+## Dispatch and pacing
+
+Minimum **23 points**. Torch, shotgun, planks, pipe bombs and 15 fuel on the apron. Try the launch before cutting the frame. Split the door, rails, repair floor and outside pile. The boat handler can clear scrap during the sheet cut.
+
+Target minutes for required work (solo / four) **15–22 / 8–12**. Untimed.
+
+## Before changing the live job
+
+Recheck A120–A129. Compare launch-first and frame-first runs. Check A129 at the cradle and put a piece below the waterline. Confirm both scrap props register and can be hauled without using the whole fuel supply. If the pocket clips the wall, inset its east edge. Record the cost of a lost boat.
+
+Follow the [revision checklist](implementation.md#revising-jobs-18). Keep the existing score and save ID.

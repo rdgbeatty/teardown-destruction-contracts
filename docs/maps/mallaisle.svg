@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 422" width="800" height="422">
+<title>Aisle six is moving · proposed clearance zones</title>
+<rect width="800" height="422" rx="12" fill="#102331"/>
+<g font-family="sans-serif" fill="#edf6f9">
+<text x="28" y="34" font-size="19">Aisle six is moving   ·   Layer X →   Z ↓</text>
+<rect x="34.0" y="283.0" width="150.0" height="32.1" stroke="#48d6bd" stroke-width="2" fill="#48d6bd" fill-opacity=".19"/>
+<text x="109.0" y="304.1" text-anchor="middle" fill="#48d6bd" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">A</text>
+<text x="474" y="78" fill="#48d6bd" font-size="17">A   Rack</text><text x="498" y="98" font-size="14">Y 6.2…9.75 m</text>
+<rect x="173.3" y="62.0" width="53.6" height="133.9" stroke="#ffaf51" stroke-width="2" fill="#ffaf51" fill-opacity=".19"/>
+<text x="200.1" y="134.0" text-anchor="middle" fill="#ffaf51" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">B</text>
+<text x="474" y="129" fill="#ffaf51" font-size="17">B   Door</text><text x="498" y="149" font-size="14">Y 6.2…8.2 m</text>
+<rect x="66.1" y="142.4" width="107.1" height="53.6" stroke="#8ebaff" stroke-width="2" fill="#8ebaff" fill-opacity=".19"/>
+<text x="119.7" y="174.1" text-anchor="middle" fill="#8ebaff" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">C</text>
+<text x="474" y="180" fill="#8ebaff" font-size="17">C   Bend</text><text x="498" y="200" font-size="14">Y 6.2…8.2 m</text>
+<rect x="66.1" y="195.9" width="53.6" height="166.1" stroke="#f889b4" stroke-width="2" fill="#f889b4" fill-opacity=".19"/>
+<text x="92.9" y="284.0" text-anchor="middle" fill="#f889b4" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">D</text>
+<text x="474" y="231" fill="#f889b4" font-size="17">D   West run</text><text x="498" y="251" font-size="14">Y 6.2…8.2 m</text>
+<rect x="263.0" y="71.4" width="44.2" height="129.9" stroke="#e7e389" stroke-width="2" fill="#e7e389" fill-opacity=".19"/>
+<text x="285.1" y="141.3" text-anchor="middle" fill="#e7e389" stroke="#102331" stroke-width="3" paint-order="stroke" font-weight="bold">E</text>
+<text x="474" y="282" fill="#e7e389" font-size="17">E   Receiving</text><text x="498" y="302" font-size="14">Y 6.2…8.4 m</text>
+<text x="474" y="399" font-size="14">Work areas only · gaps untested</text>
+<path d="M34 395 h80.4" stroke="white" stroke-width="3"/><text x="124.4" y="400">3 m</text></g></svg>
