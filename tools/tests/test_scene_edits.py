@@ -28,6 +28,21 @@ def edited(edit):
 
 
 def run():
+    cargo = {"cargo": 'object="amp"', "body": "dc_amp", "core": "dc_amp_core"}
+    amp = '\t<vox pos="-2.48029 0.60001 0.85746" rot="0 -5.4 0" prop="true" tags="old" object="amp"/>'
+    lines = career_scene.apply_edit(["<group>", amp, "</group>"], cargo)
+    check(lines[1:4] == [
+        '\t<body tags="dc_amp" dynamic="true" pos="-2.48029 0.60001 0.85746" rot="0 -5.4 0">',
+        '\t\t<vox prop="false" tags="old dc_amp_core" object="amp"/>',
+        '\t</body>'], "cargo inherits the stock pose once and keeps its core at local origin")
+    for source in ([amp, amp], ["<body>", amp, "</body>"], [amp.replace("/>", ">"), "\t</vox>"]):
+        try:
+            career_scene.apply_edit(source, cargo)
+        except career_scene.SpecError:
+            check(True, "ambiguous, nested or joint-capable cargo rejected")
+        else:
+            check(False, "unsafe cargo accepted")
+
     lines = edited({"tag": r'name="pad"', "tags": "dc_pad"})
     check(lines[1] == '\t\t<voxbox tags="dc_pad" name="pad" size="10 2 10"/>', "tag adds a tags attribute")
     lines = edited({"tag": r'name="roof"', "tags": "dc_roof old"})

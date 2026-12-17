@@ -34,6 +34,10 @@ game update that moves things fails loudly instead of silently.
         instead (a whole stock structure), skipping shapes inside a <compound>,
         whose tags the game does not find (A61). Tagging one such shape fails. Lets a job measure or seal official
         geometry where it stands (docs/assumptions/stock-structures.md).
+    {"cargo": pattern, "body": "dc_amp", "core": "dc_amp_core"}
+        Wrap a single self-closing loose vox in a tagged dynamic body for
+        delivery. Move its pose to the body so delivery points are local to
+        the stock model. Jointed props need a separate attachment review.
     {"find": pattern, "id": id, "value": cash, "name": description}   # wraps
         the one loose prop vox (prop="true") opening on the matched line in a
         dynamic <body tags="valuable=<id> value=<cash>" desc=<name>>, as the stock
@@ -182,6 +186,24 @@ def ancestors(lines, index):
     return found
 
 
+def wrap_cargo(lines, index, edit):
+    line = lines[index]
+    if not re.fullmatch(r'\s*<vox\s+[^>]+/>\s*', line) or 'prop="true"' not in line:
+        raise SpecError("cargo must be a self-closing loose vox on line %d" % (index + 1))
+    if any(re.match(r"\s*<(body|compound)\b", parent) for parent in ancestors(lines, index)):
+        raise SpecError("cargo already belongs to a body or compound on line %d" % (index + 1))
+    body, core = edit["body"], edit["core"]
+    if body == core or not all(re.fullmatch(r"dc_[a-z0-9_]+", tag) for tag in (body, core)):
+        raise SpecError("cargo needs distinct body and core tags")
+    indent = line[:len(line) - len(line.lstrip())]
+    transform = r'\s+(?:pos|rot)="[^"]*"'
+    pose = "".join(re.findall(transform, line))
+    shape = re.sub(transform, "", line).replace('prop="true"', 'prop="false"')
+    wrapped = [f'{indent}<body tags="{body}" dynamic="true"{pose}>',
+               "\t" + add_tags(shape, core), indent + "</body>"]
+    return lines[:index] + wrapped + lines[index + 1:]
+
+
 def wrap_find(lines, index, edit):
     line = lines[index]
     if not re.match(r"\s*<vox\b", line) or 'prop="true"' not in line:
@@ -283,6 +305,10 @@ def apply_edit(lines, edit):
             for index in shapes:
                 result[index] = tag_line(result, index, edit["tags"])
         return result
+    if "cargo" in edit:
+        found = matches(lines, edit["cargo"])
+        expect(found, 1, edit)
+        return wrap_cargo(lines, found[0], edit)
     if "find" in edit:
         found = matches(lines, edit["find"])
         expect(found, 1, edit)

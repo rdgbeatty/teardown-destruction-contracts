@@ -40,6 +40,6 @@ First-success estimate in minutes (solo / four) **14–19 / 7–10**. Time requi
 
 The two named speakers are in house11’s attic (#4048–4049). House13 has a real amp. No street haul, dolly or inspection lock. The 2.7 m gauge is relative to the club floor, even above the raised stage.
 
-**Probe and playtest** · Reserve A140–A149. Check the gap between the light bar and slab #2450, the floor under #2540 and a flat pad beside #2472. Try a hanging light at 8.6 m and a snapped amp. If the amp cannot be tagged, keep only the pool-table bonus.
+**Probe and playtest** · Reserve A140–A149. Check the gap between the light bar and slab #2450, the floor under #2540 and a flat pad beside #2472. Try a hanging light at 8.6 m and a snapped amp. Use the `cargo` edit in `tools/career_scene.py` for the loose amp (match `stage_and_instruments.vox` and `object="amp"`). The body inherits its pose. If the amp cannot be tagged, keep only the pool-table bonus.
 
 Use the [shared acceptance checks](implementation.md). Bonus loss leaves the required award available. Record any substitution in this brief and update the inbox before shipping.
